@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230047ab'/%3E%3Cpath d='M8 23L24 9M17 9h7v7' stroke='%23fff' stroke-width='3.5' fill='none'/%3E%3C/svg%3E">
+<title>Getting Started with Claude | Moraine Valley Community College</title>
+<meta name="description" content="Course homepage for Getting Started with Claude, a 16-hour, in-person, non-credit workshop for people who have never used Claude.">
+<style>
+:root{color-scheme:light;--bg:#fff;--soft:#eef3fb;--ink:#17233a;--mute:#4a5872;--line:#c3cfe2;--edge:#6d7d99;--link:#0047ab;--btn:#0047ab;--btn-ink:#fff;--hero:#0047ab;--foot:#0b2550;--ok:#e3f5ed;--ok-line:#00704a;--ok-ink:#00583a;--focus:#0047ab;
+--start:#2e7d32;--start-bg:#e8f5e9;--start-fill:#43a047;--prompts:#1565c0;--prompts-bg:#e6f1fc;--prompts-fill:#1976d2;--settings:#b03e00;--settings-bg:#fdeee4;--settings-fill:#e65100;--create:#7b1fa2;--create-bg:#f6eafa;--create-fill:#7b1fa2}
+[data-mode=dark]{color-scheme:dark;--bg:#0e1626;--soft:#17233a;--ink:#e9eef8;--mute:#b4c0d6;--line:#33435f;--edge:#8495b3;--link:#9cc3ff;--btn:#9cc3ff;--btn-ink:#0b1a33;--hero:#00327a;--foot:#091020;--ok:#0d3328;--ok-line:#4fd3a2;--ok-ink:#a5ecd0;--focus:#ffd166;
+--start:#8fd694;--start-bg:#16321b;--start-fill:#43a047;--prompts:#9acbfb;--prompts-bg:#12304f;--prompts-fill:#4a9ae8;--settings:#ffb685;--settings-bg:#40220f;--settings-fill:#ee6a1f;--create:#e0a9ee;--create-bg:#371c43;--create-fill:#b35fd0}
+[data-domain=start]{--d:var(--start);--db:var(--start-bg);--df:var(--start-fill)}
+[data-domain=prompts]{--d:var(--prompts);--db:var(--prompts-bg);--df:var(--prompts-fill)}
+[data-domain=settings]{--d:var(--settings);--db:var(--settings-bg);--df:var(--settings-fill)}
+[data-domain=create]{--d:var(--create);--db:var(--create-bg);--df:var(--create-fill)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:6rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.6 Arial,Helvetica,sans-serif;overflow-wrap:anywhere}
+h1,h2,h3,.title{font-family:Georgia,"Times New Roman",serif;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(2rem,1.4rem + 2.6vw,3.25rem);margin:0 0 1rem;line-height:1.1}
+h2{font-size:clamp(1.6rem,1.3rem + 1.2vw,2.15rem);margin:0 0 .75rem}
+h3{font-size:1.3rem;margin:0 0 .4rem}
+h4{font-size:.95rem;margin:0 0 .4rem}
+p{margin:0 0 .75rem}
+ul,ol{margin:0;padding:0}
+ul,.bars,.grid,.begin ol{list-style:none}
+a{color:var(--link);text-underline-offset:.15em}
+a:hover{text-decoration-thickness:.15em}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:3px}
+main:focus{outline:none}
+[hidden]{display:none!important}
+.wrap{width:min(100% - 2rem,76rem);margin-inline:auto}
+section.wrap{padding-block:3.25rem 0}
+#references{padding-bottom:3.5rem}
+.lead{max-width:44rem;color:var(--mute)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ic{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+abbr{text-decoration:none}
+.skip{position:absolute;left:1rem;top:-10rem;z-index:3;background:var(--bg);padding:.6rem 1rem}
+.skip:focus{top:.6rem}
+.bar{background:var(--bg);border-bottom:1px solid var(--line);z-index:2}
+.bar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1rem;padding-block:.6rem}
+.bar p{margin:0}
+.name{flex:1 1 12rem}
+.bar .title{font-size:1.2rem;font-weight:700}
+.line{font-size:.875rem;color:var(--mute);line-height:1.35}
+.code{background:var(--btn);color:var(--btn-ink);font-weight:700;font-size:.875rem;padding:.3rem .7rem;border-radius:4px}
+button{font:inherit;font-size:.95rem;color:var(--ink);background:var(--bg);border:1px solid var(--edge);border-radius:6px;min-height:2.75rem;padding:.4rem .9rem;display:inline-flex;align-items:center;gap:.5rem;cursor:pointer;text-align:start}
+button:hover{background:var(--soft)}
+button[aria-pressed=true]{background:var(--btn);color:var(--btn-ink);border-color:var(--btn);font-weight:700}
+.toc{border-bottom:1px solid var(--line)}
+.toc ul{display:flex;flex-wrap:wrap;gap:0 1.5rem;padding-block:.25rem}
+.toc a{display:inline-block;padding:.4rem 0}
+.hero{background:var(--hero);color:#fff;padding-block:3rem}
+.hero .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr));gap:2rem;align-items:center}
+.hero p{max-width:40rem;font-size:1.125rem}
+.hero .tagline{font:italic 1.5rem/1.3 Georgia,serif}
+.facts{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.25rem}
+.facts li{background:#fff;color:#0b2550;border-radius:4px;padding:.3rem .7rem;font-size:.95rem}
+.art{width:100%;height:auto;max-height:24rem}
+.art text{font:700 20px Georgia,serif;fill:#17233a}
+.art .s{font-size:18px}
+.bars{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem}
+.bars>li{background:var(--db);border-top:10px solid var(--df);padding:1rem}
+.bars h3{display:flex;align-items:center;gap:.5rem;color:var(--d);font-size:1.15rem}
+.bars p{margin-bottom:.5rem;color:var(--ink);font-size:.95rem}
+.bars a{display:flex;align-items:center;gap:.6rem;padding:.35rem 0;color:var(--ink)}
+.num{display:inline-grid;place-items:center;flex:none;width:2.1rem;height:2.1rem;border-radius:50%;background:var(--d);color:var(--bg);font:700 1.05rem Georgia,serif}
+.begin{background:var(--ok);border-block:2px solid var(--ok-line);margin-top:3.25rem;padding-block:2rem}
+.begin h2{color:var(--ok-ink)}
+.begin ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1.25rem 2rem;counter-reset:s}
+.begin li{counter-increment:s;display:block;padding-inline-start:3rem;position:relative}
+.begin li::before{content:counter(s);position:absolute;inset:0 auto auto 0;width:2.2rem;height:2.2rem;display:grid;place-items:center;border-radius:50%;border:2px solid var(--ok-line);color:var(--ok-ink);font:700 1.15rem Georgia,serif}
+h2 button{font:inherit;border:0;background:none;padding:0;color:inherit;gap:.6rem}
+h2 button:hover{background:none;text-decoration:underline;text-decoration-thickness:2px}
+h2 .ic{width:.8em;height:.8em;transition:transform .15s}
+h2 [aria-expanded=false] .ic{transform:rotate(-90deg)}
+.tools{background:var(--soft);border-radius:8px;padding:1.25rem;margin-block:1.25rem;display:grid;gap:1rem}
+.tools p{margin:0}
+.tools label,legend{font-weight:700;margin-bottom:.35rem;display:block;padding:0}
+#q{font:inherit;width:min(100%,30rem);min-height:2.75rem;padding:.4rem .75rem;border:1px solid var(--edge);border-radius:6px;background:var(--bg);color:var(--ink)}
+#q-help{font-size:.9rem;color:var(--mute);margin-top:.35rem}
+fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
+.result{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr));gap:1.25rem}
+.grid[data-kind=module]{grid-template-columns:repeat(auto-fill,minmax(min(100%,28rem),1fr))}
+.card{border:1px solid var(--line);border-radius:8px;padding:1.25rem;display:flex;flex-direction:column;align-items:flex-start;background:var(--bg)}
+.card .btn{margin-top:auto}
+.module{padding-top:0;overflow:hidden}
+.top{align-self:stretch;margin:0 -1.25rem 1rem;padding:.8rem 1.25rem;background:var(--db);border-top:6px solid var(--df);display:grid;grid-template-columns:auto 1fr;gap:0 .8rem;align-items:center}
+.top .num{width:2.9rem;height:2.9rem;font-size:1.4rem;grid-row:span 2}
+.top p{margin:0}
+.kind{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;font-weight:700;font-size:.95rem}
+.hrs{font-weight:400}
+.tag{display:flex;align-items:center;gap:.4rem;color:var(--d);font-weight:700;font-size:.9rem}
+.sub{font-family:Georgia,serif;font-style:italic;color:var(--mute)}
+.activity .kind,.lab .kind{padding:.35rem .7rem;border-radius:6px}
+.activity .kind{background:var(--ok);color:var(--ok-ink)}
+.lab{background:var(--soft);border:2px dashed var(--edge)}
+.lab .kind{background:var(--ink);color:var(--bg)}
+.from{font-size:.9rem;color:var(--mute)}
+.card .from{margin-bottom:.25rem}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1rem}
+.chips li{background:var(--soft);border-radius:4px;padding:.15rem .6rem;font-size:.875rem}
+.out li,.badge{background:var(--bg);border:1.5px solid var(--link);color:var(--link);font-weight:700}
+.out .c,.badge.c{background:var(--btn);color:var(--btn-ink)}
+.btn{display:inline-flex;align-items:center;min-height:2.75rem;padding:.4rem 1.1rem;border-radius:6px;background:var(--btn);color:var(--btn-ink);font-weight:700;text-decoration:none}
+.btn:hover{text-decoration:underline}
+.also{margin-top:.75rem;font-size:.95rem}
+.also a{display:flex;gap:.5rem;padding:.3rem 0;line-height:1.4}
+.none{padding:1.25rem;background:var(--soft);border-radius:8px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr));gap:2rem 3rem}
+.outs li{display:flex;gap:1rem;padding-block:1rem;border-top:1px solid var(--line)}
+.outs p{margin-bottom:.35rem}
+.badge{align-self:flex-start;flex:none;border-radius:4px;padding:.25rem .6rem;font-size:.95rem}
+.outs h4{font-size:1.0625rem}
+.access{background:var(--soft);margin-top:3.25rem;padding-block:3rem}
+.access h3:not(:first-child){margin-top:1.5rem}
+.verify{border:2px dashed var(--settings);color:var(--settings);font-weight:700;padding:.5rem .8rem;border-radius:6px;background:var(--bg)}
+.steps{padding-inline-start:1.4rem}
+.steps li{margin-bottom:.4rem}
+address{font-style:normal;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:1rem 1.25rem;margin-top:1rem;line-height:1.8}
+address a,.refs a,footer a{display:inline-block;padding-block:.2rem}
+.refs{margin-bottom:1.5rem;display:grid;gap:.75rem}
+.refs span{font-size:.95rem;color:var(--mute)}
+footer{background:var(--foot);color:#fff;padding-block:2rem;border-top:6px solid #00a86b}
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1rem 2rem}
+footer p{margin:0 0 .35rem;font-size:.95rem}
+footer .title{font-size:1.2rem;font-weight:700}
+footer a{color:#b9d4ff}
+footer{--focus:#ffd166}
+@media(min-height:30rem){.bar{position:sticky;top:0}}
+@media(max-width:36rem){html{scroll-padding-top:8rem}.bar .title{font-size:1.1rem}.code{order:1}#theme{order:2;margin-inline-start:auto}.name{order:3;flex-basis:100%}.line{display:block}}
+@media(max-height:29.99rem){html{scroll-padding-top:1rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{.tools,.toc,#theme{display:none}.bar{position:static}}
+</style>
+<script>try{document.documentElement.dataset.mode=localStorage.getItem("theme")==="dark"?"dark":"light"}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="bar"><div class="wrap">
+<span class="code">Course code: <abbr title="to be announced">TBA</abbr></span>
+<div class="name"><p class="title">Getting Started with Claude</p><p class="line">In person. Section and dates TBA.</p></div>
+<button type="button" id="theme" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 019.5 4 8.5 8.5 0 1020 14.5z"/></svg>Dark mode</button>
+</div></header>
+<nav class="toc" aria-label="On this page"><ul class="wrap">
+<li><a href="#begin">How to begin</a></li>
+<li><a href="#modules">Modules</a></li>
+<li><a href="#activities">Activities</a></li>
+<li><a href="#labs">Labs</a></li>
+<li><a href="#outcomes">Outcomes</a></li>
+<li><a href="#accessibility">Accessibility</a></li>
+<li><a href="#references">References</a></li>
+</ul></nav>
+<main id="main" tabindex="-1">
+<section class="hero" aria-labelledby="h-hero"><div class="wrap">
+<div><h1 id="h-hero">Getting Started with Claude</h1>
+<p class="tagline">Bring one real task. Finish it with Claude.</p>
+<p>This 16-hour workshop is for people who have never used Claude. You will learn your way around the menus, set up your account, choose a suitable model, and write clear prompts. You will also build a project, create and share an artifact, and check Claude’s work responsibly. You need no technical background.</p>
+<ul class="facts"><li><strong>In person</strong> delivery</li><li><strong>16</strong> contact hours</li><li><strong>8</strong> modules</li><li><strong>8</strong> activities</li><li><strong>4</strong> labs</li><li><strong>No</strong> exams</li></ul></div>
+<svg class="art" viewBox="0 0 560 330" role="img" aria-labelledby="art-t"><title id="art-t">A path climbs through eight numbered modules. It starts with a handwritten note labeled “Your task” and ends at a finished page labeled “Your capstone.”</title>
+<g transform="rotate(-4 90 180)"><rect x="24" y="130" width="124" height="88" rx="4" fill="#fff3c4"/><path d="M40 178h84M40 194h60" stroke="#6b5a1e" stroke-width="3" stroke-linecap="round"/><text x="40" y="160" class="s">Your task</text></g>
+<g><path d="M392 178h142v138H392z" fill="#fff"/><path d="M408 226h110M408 242h110M408 258h74" stroke="#5b6b85" stroke-width="3" stroke-linecap="round"/><text x="408" y="206" class="s">Your capstone</text><circle cx="506" cy="288" r="16" fill="#00704a"/><path d="M498 288l6 6 11-12" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<path d="M504 118v46m-9-9l9 10 9-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M70 262 L132 238 L194 214 L256 190 L318 166 L380 142 L442 118 L504 94" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/><circle cx="70" cy="262" r="21" fill="#a5e0a8"/><text x="70" y="269" text-anchor="middle">1</text><circle cx="132" cy="238" r="21" fill="#a5e0a8"/><text x="132" y="245" text-anchor="middle">2</text><circle cx="194" cy="214" r="21" fill="#b5d8fb"/><text x="194" y="221" text-anchor="middle">3</text><circle cx="256" cy="190" r="21" fill="#b5d8fb"/><text x="256" y="197" text-anchor="middle">4</text><circle cx="318" cy="166" r="21" fill="#ffc59a"/><text x="318" y="173" text-anchor="middle">5</text><circle cx="380" cy="142" r="21" fill="#ffc59a"/><text x="380" y="149" text-anchor="middle">6</text><circle cx="442" cy="118" r="21" fill="#e6bdf0"/><text x="442" y="125" text-anchor="middle">7</text><circle cx="504" cy="94" r="21" fill="#e6bdf0"/><text x="504" y="101" text-anchor="middle">8</text></svg>
+</div></section>
+<section class="wrap" id="domains" aria-labelledby="h-domains">
+<h2 id="h-domains">Four domains, eight modules</h2>
+<p class="lead">Each module takes two hours, including a 10-minute break. The workshop runs as two full days, four half days, or eight weekly sessions.</p>
+<ol class="bars">
+<li data-domain="start"><h3><svg class="ic " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v18M12 4h7l-2 3 2 3h-7"/></svg>Getting Started</h3><p>Modules 1–2</p>
+<ul><li><a href="#module-1"><span class="num" aria-hidden="true">1</span><span><span class="vh">Module 1: </span>Meeting Claude</span></a></li><li><a href="#module-2"><span class="num" aria-hidden="true">2</span><span><span class="vh">Module 2: </span>Navigating the menus</span></a></li></ul></li>
+<li data-domain="prompts"><h3><svg class="ic " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg>Prompts and Models</h3><p>Modules 3–4</p>
+<ul><li><a href="#module-3"><span class="num" aria-hidden="true">3</span><span><span class="vh">Module 3: </span>The message box and good prompts</span></a></li><li><a href="#module-4"><span class="num" aria-hidden="true">4</span><span><span class="vh">Module 4: </span>Choosing a model</span></a></li></ul></li>
+<li data-domain="settings"><h3><svg class="ic " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h9m4 0h3M4 17h3m4 0h9M15 4.5v5M9 14.5v5"/></svg>Settings and Organization</h3><p>Modules 5–6</p>
+<ul><li><a href="#module-5"><span class="num" aria-hidden="true">5</span><span><span class="vh">Module 5: </span>Settings and your account</span></a></li><li><a href="#module-6"><span class="num" aria-hidden="true">6</span><span><span class="vh">Module 6: </span>Projects and memory</span></a></li></ul></li>
+<li data-domain="create"><h3><svg class="ic " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l2.4 6.6L21 12l-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4z"/></svg>Creating and Extending</h3><p>Modules 7–8</p>
+<ul><li><a href="#module-7"><span class="num" aria-hidden="true">7</span><span><span class="vh">Module 7: </span>Creating with artifacts</span></a></li><li><a href="#module-8"><span class="num" aria-hidden="true">8</span><span><span class="vh">Module 8: </span>Extending Claude and the capstone</span></a></li></ul></li>
+</ol></section>
+<section class="begin" id="begin" aria-labelledby="h-begin"><div class="wrap">
+<h2 id="h-begin">How to begin</h2>
+<ol>
+<li><strong>Pick one real task</strong> you would like help with, such as a letter, a lesson, or a plan. Leave out private or confidential information.</li>
+<li><strong>Check your account.</strong> You must be 18 or older. Sign in or sign up at <a href="https://claude.ai">claude.ai</a> before the first session.</li>
+<li><strong>Open the first lesson.</strong> <a href="lesson01.html">Start Module 1: Meeting Claude</a>.</li>
+</ol></div></section>
+<section class="wrap" id="modules" aria-labelledby="h-modules">
+<h2 id="h-modules" data-fold>Course modules</h2>
+<div>
+<p class="lead">Take the modules in order, because each one builds on your own task. Badges show the Common Learning Outcomes (CLOs) and Program Learning Outcomes (PLOs) each module supports. <a href="#outcomes">Read the learning outcomes</a>.</p>
+<form class="tools" id="tools" role="search" aria-label="Find modules, activities, and labs" hidden>
+<div class="find"><label for="q">Search all cards</label><input id="q" type="search" autocomplete="off" aria-describedby="q-help"><p id="q-help">Try a word such as “privacy” or “project.” Search and filters apply to modules, activities, and labs.</p></div>
+<fieldset><legend>Filter by domain</legend><button type="button" aria-pressed="true" data-filter="">All domains</button>
+<button type="button" aria-pressed="false" data-filter="start"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v18M12 4h7l-2 3 2 3h-7"/></svg>Getting Started</button>
+<button type="button" aria-pressed="false" data-filter="prompts"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg>Prompts and Models</button>
+<button type="button" aria-pressed="false" data-filter="settings"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h9m4 0h3M4 17h3m4 0h9M15 4.5v5M9 14.5v5"/></svg>Settings and Organization</button>
+<button type="button" aria-pressed="false" data-filter="create"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l2.4 6.6L21 12l-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4z"/></svg>Creating and Extending</button>
+</fieldset>
+<p class="result"><span id="status" role="status">Showing all 8 modules, 8 activities, and 4 labs.</span> <button type="reset" id="clear" hidden>Clear search and filter</button></p>
+</form>
+<ol class="grid" data-kind="module">
+<li class="card module" id="module-1" data-domain="start">
+<div class="top"><span class="num" aria-hidden="true">1</span><p class="kind"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 6c-2-1.6-5-2-9-2v14c4 0 7 .4 9 2 2-1.6 5-2 9-2V4c-4 0-7 .4-9 2zm0 0v14"/></svg>Module 1 <span class="hrs">Hours 1–2</span></p><p class="tag"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v18M12 4h7l-2 3 2 3h-7"/></svg>Getting Started</p></div>
+<h3>Meeting Claude</h3>
+<p class="sub">Signing in, what Claude is and is not, and the first conversation</p>
+<p>Sign in to Claude, an artificial intelligence (AI) assistant made by Anthropic, and hold your first conversation. You will see how Claude differs from a search engine and why a confident answer can still be wrong. You will also choose the task you will work on all the way to the capstone.</p>
+<h4>Key terms</h4>
+<ul class="chips"><li>AI assistant</li><li>Prompt</li><li>Chat</li><li>Fact-checking</li></ul>
+<h4>Outcomes supported</h4>
+<ul class="chips out"><li class="c">CLO 2</li><li class="c">CLO 4</li><li>PLO 1</li><li>PLO 2</li><li>PLO 6</li></ul>
+<a class="btn" href="lesson01.html">Open Module 1<span class="vh">: Meeting Claude</span></a>
+<ul class="also">
+<li><a href="activity01.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20l1-5L16 4l4 4L9 19zM13.5 6.5l4 4"/></svg><span>Activity 1: First conversation and spot-the-error check</span></a></li>
+</ul>
+</li>
+<li class="card module" id="module-2" data-domain="start">
+<div class="top"><span class="num" aria-hidden="true">2</span><p class="kind"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 6c-2-1.6-5-2-9-2v14c4 0 7 .4 9 2 2-1.6 5-2 9-2V4c-4 0-7 .4-9 2zm0 0v14"/></svg>Module 2 <span class="hrs">Hours 3–4</span></p><p class="tag"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v18M12 4h7l-2 3 2 3h-7"/></svg>Getting Started</p></div>
+<h3>Navigating the menus</h3>
+<p class="sub">New chat, Create, Recents, Search, Pinned, Sections, Projects, library, Explore, and the account menu</p>
+<p>Open each item in the sidebar and account menu and learn what it is for. You will start, find, pin, and organize chats. Menu names and locations can differ by plan and device, so you will also learn how to find your way when your screen looks different.</p>
+<h4>Key terms</h4>
+<ul class="chips"><li>Sidebar</li><li>Recents</li><li>Pinned</li><li>Library</li><li>Account menu</li></ul>
+<h4>Outcomes supported</h4>
+<ul class="chips out"><li class="c">CLO 4</li><li>PLO 1</li><li>PLO 6</li></ul>
+<a class="btn" href="lesson02.html">Open Module 2<span class="vh">: Navigating the menus</span></a>
+<ul class="also">
+<li><a href="activity02.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20l1-5L16 4l4 4L9 19zM13.5 6.5l4 4"/></svg><span>Activity 2: Menu scavenger hunt and labeled reference sheet</span></a></li>
+</ul>
+</li>
+<li class="card module" id="module-3" data-domain="prompts">
+<div class="top"><span class="num" aria-hidden="true">3</span><p class="kind"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 6c-2-1.6-5-2-9-2v14c4 0 7 .4 9 2 2-1.6 5-2 9-2V4c-4 0-7 .4-9 2zm0 0v14"/></svg>Module 3 <span class="hrs">Hours 5–6</span></p><p class="tag"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg>Prompts and Models</p></div>
+<h3>The message box and good prompts</h3>
+<p class="sub">Message box controls, four-part prompts, files, images, and web sources</p>
+<p>Get to know the controls around the message box, then learn to write a prompt in four parts: task, context, format, and an example or limit. You will practice with a document, an image, and a web search. You will open the sources Claude cites to confirm what they say.</p>
+<h4>Key terms</h4>
+<ul class="chips"><li>Task</li><li>Context</li><li>Format</li><li>Example or limit</li><li>Citation</li></ul>
+<h4>Outcomes supported</h4>
+<ul class="chips out"><li class="c">CLO 1</li><li class="c">CLO 2</li><li class="c">CLO 4</li><li>PLO 2</li><li>PLO 6</li></ul>
+<a class="btn" href="lesson03.html">Open Module 3<span class="vh">: The message box and good prompts</span></a>
+<ul class="also">
+<li><a href="activity03.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20l1-5L16 4l4 4L9 19zM13.5 6.5l4 4"/></svg><span>Activity 3: Four-part prompt workshop</span></a></li>
+</ul>
+</li>
+<li class="card module" id="module-4" data-domain="prompts">
+<div class="top"><span class="num" aria-hidden="true">4</span><p class="kind"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 6c-2-1.6-5-2-9-2v14c4 0 7 .4 9 2 2-1.6 5-2 9-2V4c-4 0-7 .4-9 2zm0 0v14"/></svg>Module 4 <span class="hrs">Hours 7–8</span></p><p class="tag"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg>Prompts and Models</p></div>
+<h3>Choosing a model</h3>
+<p class="sub">Haiku, Sonnet, Opus, and Fable, plus plans, effort, and thinking</p>
+<p>Compare four Claude models, Haiku, Sonnet, Opus, and Fable, and learn what kind of work suits each one. You will see how the effort setting changes how much thinking Claude puts into a reply. The models you can open depend on your plan.</p>
+<h4>Key terms</h4>
+<ul class="chips"><li>Model</li><li>Effort</li><li>Thinking</li><li>Plan</li><li>Usage limit</li></ul>
+<h4>Outcomes supported</h4>
+<ul class="chips out"><li class="c">CLO 2</li><li class="c">CLO 4</li><li>PLO 3</li><li>PLO 6</li></ul>
+<a class="btn" href="lesson04.html">Open Module 4<span class="vh">: Choosing a model</span></a>
+<ul class="also">
+<li><a href="activity04.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20l1-5L16 4l4 4L9 19zM13.5 6.5l4 4"/></svg><span>Activity 4: Choose a model: six scenarios</span></a></li>
+<li><a href="lab04.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 006 21h12a1.7 1.7 0 001.5-2.5L14 9V3M7.5 15h9"/></svg><span>Lab 4: Model comparison lab</span></a></li>
+</ul>
+</li>
+<li class="card module" id="module-5" data-domain="settings">
+<div class="top"><span class="num" aria-hidden="true">5</span><p class="kind"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 6c-2-1.6-5-2-9-2v14c4 0 7 .4 9 2 2-1.6 5-2 9-2V4c-4 0-7 .4-9 2zm0 0v14"/></svg>Module 5 <span class="hrs">Hours 9–10</span></p><p class="tag"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h9m4 0h3M4 17h3m4 0h9M15 4.5v5M9 14.5v5"/></svg>Settings and Organization</p></div>
+<h3>Settings and your account</h3>
+<p class="sub">Account, Appearance, Notifications, Your Claude, Capabilities, Privacy, and Usage</p>
+<p>Visit the main settings pages and set up Claude the way you want it. You will write personal instructions, review what Claude remembers, and make your own privacy choices. You will also learn where to check how much of your usage limit is left.</p>
+<h4>Key terms</h4>
+<ul class="chips"><li>Personal instructions</li><li>Memory</li><li>Privacy</li><li>Two-step verification</li></ul>
+<h4>Outcomes supported</h4>
+<ul class="chips out"><li class="c">CLO 4</li><li>PLO 4</li><li>PLO 6</li></ul>
+<a class="btn" href="lesson05.html">Open Module 5<span class="vh">: Settings and your account</span></a>
+<ul class="also">
+<li><a href="activity05.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20l1-5L16 4l4 4L9 19zM13.5 6.5l4 4"/></svg><span>Activity 5: Personal settings checklist</span></a></li>
+</ul>
+</li>
+<li class="card module" id="module-6" data-domain="settings">
+<div class="top"><span class="num" aria-hidden="true">6</span><p class="kind"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 6c-2-1.6-5-2-9-2v14c4 0 7 .4 9 2 2-1.6 5-2 9-2V4c-4 0-7 .4-9 2zm0 0v14"/></svg>Module 6 <span class="hrs">Hours 11–12</span></p><p class="tag"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h9m4 0h3M4 17h3m4 0h9M15 4.5v5M9 14.5v5"/></svg>Settings and Organization</p></div>
+<h3>Projects and memory</h3>
+<p class="sub">Project instructions, project files, and four kinds of context</p>
+<p>Build a project so you no longer have to explain the background in every chat. You will write instructions, add files, and test whether Claude uses them. You will also compare four places information can live: a chat, a project, personal instructions, and memory.</p>
+<h4>Key terms</h4>
+<ul class="chips"><li>Project</li><li>Instructions</li><li>Project files</li><li>Context</li><li>Memory</li></ul>
+<h4>Outcomes supported</h4>
+<ul class="chips out"><li class="c">CLO 4</li><li>PLO 5</li><li>PLO 6</li></ul>
+<a class="btn" href="lesson06.html">Open Module 6<span class="vh">: Projects and memory</span></a>
+<ul class="also">
+<li><a href="activity06.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20l1-5L16 4l4 4L9 19zM13.5 6.5l4 4"/></svg><span>Activity 6: Where does it live? Context sorting</span></a></li>
+<li><a href="lab06.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 006 21h12a1.7 1.7 0 001.5-2.5L14 9V3M7.5 15h9"/></svg><span>Lab 6: Build and improve a project</span></a></li>
+</ul>
+</li>
+<li class="card module" id="module-7" data-domain="create">
+<div class="top"><span class="num" aria-hidden="true">7</span><p class="kind"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 6c-2-1.6-5-2-9-2v14c4 0 7 .4 9 2 2-1.6 5-2 9-2V4c-4 0-7 .4-9 2zm0 0v14"/></svg>Module 7 <span class="hrs">Hours 13–14</span></p><p class="tag"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l2.4 6.6L21 12l-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4z"/></svg>Creating and Extending</p></div>
+<h3>Creating with artifacts</h3>
+<p class="sub">Documents, slides, and interactive pages: revising, sharing, and checking</p>
+<p>Turn a conversation into an artifact, a finished piece of work such as a document, a slide deck, or an interactive page. You will revise it with specific requests and check it for accuracy and accessibility. Before you share it, you will learn how to control who can open it.</p>
+<h4>Key terms</h4>
+<ul class="chips"><li>Artifact</li><li>Revision</li><li>Sharing</li><li>Reading order</li></ul>
+<h4>Outcomes supported</h4>
+<ul class="chips out"><li class="c">CLO 1</li><li class="c">CLO 4</li><li>PLO 5</li><li>PLO 6</li></ul>
+<a class="btn" href="lesson07.html">Open Module 7<span class="vh">: Creating with artifacts</span></a>
+<ul class="also">
+<li><a href="activity07.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20l1-5L16 4l4 4L9 19zM13.5 6.5l4 4"/></svg><span>Activity 7: Artifact gallery review</span></a></li>
+<li><a href="lab07.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 006 21h12a1.7 1.7 0 001.5-2.5L14 9V3M7.5 15h9"/></svg><span>Lab 7: Create and revise an artifact</span></a></li>
+</ul>
+</li>
+<li class="card module" id="module-8" data-domain="create">
+<div class="top"><span class="num" aria-hidden="true">8</span><p class="kind"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 6c-2-1.6-5-2-9-2v14c4 0 7 .4 9 2 2-1.6 5-2 9-2V4c-4 0-7 .4-9 2zm0 0v14"/></svg>Module 8 <span class="hrs">Hours 15–16</span></p><p class="tag"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l2.4 6.6L21 12l-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4z"/></svg>Creating and Extending</p></div>
+<h3>Extending Claude and the capstone</h3>
+<p class="sub">Connectors, skills, plugins, scheduled tasks, and the capstone project</p>
+<p>See how connectors, skills, plugins, and scheduled tasks extend what Claude can do, and how to decide when to connect another app. Then complete the task you chose in Module 1. You will check the result against reliable sources and reflect on what you corrected.</p>
+<h4>Key terms</h4>
+<ul class="chips"><li>Connector</li><li>Skill</li><li>Plugin</li><li>Scheduled task</li><li>Capstone</li></ul>
+<h4>Outcomes supported</h4>
+<ul class="chips out"><li class="c">CLO 1</li><li class="c">CLO 2</li><li class="c">CLO 4</li><li>PLO 6</li></ul>
+<a class="btn" href="lesson08.html">Open Module 8<span class="vh">: Extending Claude and the capstone</span></a>
+<ul class="also">
+<li><a href="activity08.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20l1-5L16 4l4 4L9 19zM13.5 6.5l4 4"/></svg><span>Activity 8: Showcase and 30-day plan</span></a></li>
+<li><a href="lab08.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 006 21h12a1.7 1.7 0 001.5-2.5L14 9V3M7.5 15h9"/></svg><span>Lab 8: Capstone: complete your own task</span></a></li>
+</ul>
+</li>
+</ol><p class="none" hidden>No modules match your search and filter.</p></div></section>
+<section class="wrap" id="activities" aria-labelledby="h-activities">
+<h2 id="h-activities" data-fold>Student activities</h2>
+<div><p class="lead">Every module has one activity. You can revise your work until it meets the objective.</p>
+<ul class="grid" data-kind="activity">
+<li class="card activity" data-domain="start">
+<p class="kind"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20l1-5L16 4l4 4L9 19zM13.5 6.5l4 4"/></svg>Activity 1</p>
+<h3>First conversation and spot-the-error check</h3>
+<p>Chat with Claude about a subject you know well, then look for anything wrong, missing, or overstated.</p>
+<p class="from">Module 1: Meeting Claude</p>
+<p class="tag"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v18M12 4h7l-2 3 2 3h-7"/></svg>Getting Started</p>
+<a class="btn" href="activity01.html">Open Activity 1<span class="vh">: First conversation and spot-the-error check</span></a>
+</li>
+<li class="card activity" data-domain="start">
+<p class="kind"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20l1-5L16 4l4 4L9 19zM13.5 6.5l4 4"/></svg>Activity 2</p>
+<h3>Menu scavenger hunt and labeled reference sheet</h3>
+<p>Find each menu item, try it, and label a reference sheet you can keep. An untimed version is available.</p>
+<p class="from">Module 2: Navigating the menus</p>
+<p class="tag"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v18M12 4h7l-2 3 2 3h-7"/></svg>Getting Started</p>
+<a class="btn" href="activity02.html">Open Activity 2<span class="vh">: Menu scavenger hunt and labeled reference sheet</span></a>
+</li>
+<li class="card activity" data-domain="prompts">
+<p class="kind"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20l1-5L16 4l4 4L9 19zM13.5 6.5l4 4"/></svg>Activity 3</p>
+<h3>Four-part prompt workshop</h3>
+<p>Improve a weak prompt one part at a time, then trade feedback with a partner.</p>
+<p class="from">Module 3: The message box and good prompts</p>
+<p class="tag"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg>Prompts and Models</p>
+<a class="btn" href="activity03.html">Open Activity 3<span class="vh">: Four-part prompt workshop</span></a>
+</li>
+<li class="card activity" data-domain="prompts">
+<p class="kind"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20l1-5L16 4l4 4L9 19zM13.5 6.5l4 4"/></svg>Activity 4</p>
+<h3>Choose a model: six scenarios</h3>
+<p>Pick a model and effort level for six short scenarios and give a one-sentence reason for each.</p>
+<p class="from">Module 4: Choosing a model</p>
+<p class="tag"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg>Prompts and Models</p>
+<a class="btn" href="activity04.html">Open Activity 4<span class="vh">: Choose a model: six scenarios</span></a>
+</li>
+<li class="card activity" data-domain="settings">
+<p class="kind"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20l1-5L16 4l4 4L9 19zM13.5 6.5l4 4"/></svg>Activity 5</p>
+<h3>Personal settings checklist</h3>
+<p>Work through your settings one at a time and record each choice. You never have to share private details.</p>
+<p class="from">Module 5: Settings and your account</p>
+<p class="tag"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h9m4 0h3M4 17h3m4 0h9M15 4.5v5M9 14.5v5"/></svg>Settings and Organization</p>
+<a class="btn" href="activity05.html">Open Activity 5<span class="vh">: Personal settings checklist</span></a>
+</li>
+<li class="card activity" data-domain="settings">
+<p class="kind"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20l1-5L16 4l4 4L9 19zM13.5 6.5l4 4"/></svg>Activity 6</p>
+<h3>Where does it live? Context sorting</h3>
+<p>Sort example items into chat, project, personal instructions, or memory.</p>
+<p class="from">Module 6: Projects and memory</p>
+<p class="tag"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h9m4 0h3M4 17h3m4 0h9M15 4.5v5M9 14.5v5"/></svg>Settings and Organization</p>
+<a class="btn" href="activity06.html">Open Activity 6<span class="vh">: Where does it live? Context sorting</span></a>
+</li>
+<li class="card activity" data-domain="create">
+<p class="kind"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20l1-5L16 4l4 4L9 19zM13.5 6.5l4 4"/></svg>Activity 7</p>
+<h3>Artifact gallery review</h3>
+<p>Share one finished artifact and leave a strength and a suggestion on two others.</p>
+<p class="from">Module 7: Creating with artifacts</p>
+<p class="tag"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l2.4 6.6L21 12l-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4z"/></svg>Creating and Extending</p>
+<a class="btn" href="activity07.html">Open Activity 7<span class="vh">: Artifact gallery review</span></a>
+</li>
+<li class="card activity" data-domain="create">
+<p class="kind"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20l1-5L16 4l4 4L9 19zM13.5 6.5l4 4"/></svg>Activity 8</p>
+<h3>Showcase and 30-day plan</h3>
+<p>Show a small group what you made, then plan how you will use Claude over the next 30 days.</p>
+<p class="from">Module 8: Extending Claude and the capstone</p>
+<p class="tag"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l2.4 6.6L21 12l-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4z"/></svg>Creating and Extending</p>
+<a class="btn" href="activity08.html">Open Activity 8<span class="vh">: Showcase and 30-day plan</span></a>
+</li>
+</ul><p class="none" hidden>No activities match your search and filter.</p></div></section>
+<section class="wrap" id="labs" aria-labelledby="h-labs">
+<h2 id="h-labs" data-fold>Labs</h2>
+<div><p class="lead">Labs are longer hands-on sessions in Modules 4, 6, 7, and 8. Practice files contain no personal or student data.</p>
+<ul class="grid" data-kind="lab">
+<li class="card lab" data-domain="prompts">
+<p class="kind"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 006 21h12a1.7 1.7 0 001.5-2.5L14 9V3M7.5 15h9"/></svg>Lab 4</p>
+<h3>Model comparison lab</h3>
+<p>Run the same prompt on two models, then change only the effort level, and compare the results.</p>
+<p class="from">Module 4: Choosing a model</p>
+<p class="tag"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg>Prompts and Models</p>
+<a class="btn" href="lab04.html">Open Lab 4<span class="vh">: Model comparison lab</span></a>
+</li>
+<li class="card lab" data-domain="settings">
+<p class="kind"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 006 21h12a1.7 1.7 0 001.5-2.5L14 9V3M7.5 15h9"/></svg>Lab 6</p>
+<h3>Build and improve a project</h3>
+<p>Set up a project for your own task, test it, and revise one instruction to get a better answer.</p>
+<p class="from">Module 6: Projects and memory</p>
+<p class="tag"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h9m4 0h3M4 17h3m4 0h9M15 4.5v5M9 14.5v5"/></svg>Settings and Organization</p>
+<a class="btn" href="lab06.html">Open Lab 6<span class="vh">: Build and improve a project</span></a>
+</li>
+<li class="card lab" data-domain="create">
+<p class="kind"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 006 21h12a1.7 1.7 0 001.5-2.5L14 9V3M7.5 15h9"/></svg>Lab 7</p>
+<h3>Create and revise an artifact</h3>
+<p>Make a one-page document from your project, revise it, and check it before you share it.</p>
+<p class="from">Module 7: Creating with artifacts</p>
+<p class="tag"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l2.4 6.6L21 12l-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4z"/></svg>Creating and Extending</p>
+<a class="btn" href="lab07.html">Open Lab 7<span class="vh">: Create and revise an artifact</span></a>
+</li>
+<li class="card lab" data-domain="create">
+<p class="kind"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 006 21h12a1.7 1.7 0 001.5-2.5L14 9V3M7.5 15h9"/></svg>Lab 8</p>
+<h3>Capstone: complete your own task</h3>
+<p>Finish your task in 45 minutes of class time, check the result, and write a short reflection. Extra time can be arranged.</p>
+<p class="from">Module 8: Extending Claude and the capstone</p>
+<p class="tag"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l2.4 6.6L21 12l-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4z"/></svg>Creating and Extending</p>
+<a class="btn" href="lab08.html">Open Lab 8<span class="vh">: Capstone: complete your own task</span></a>
+</li>
+</ul><p class="none" hidden>No labs match your search and filter.</p></div></section>
+<section class="wrap" id="outcomes" aria-labelledby="h-outcomes">
+<h2 id="h-outcomes" data-fold>Learning outcomes</h2>
+<div class="two">
+<div><h3>Common Learning Outcomes (CLOs)</h3>
+<p>The college has five CLOs. This workshop develops three of them.</p>
+<ul class="outs"><li><span class="badge c">CLO 1</span><div><h4>Communication</h4><p>You will write and refine prompts for a stated audience, purpose, and format, give peer feedback, and present a finished artifact.</p><p class="from">Modules 3, 7, and 8</p></div></li>
+<li><span class="badge c">CLO 2</span><div><h4>Critical Thinking</h4><p>You will check Claude’s answers against reliable sources, compare models, and justify your choices.</p><p class="from">Modules 1, 3, 4, and 8</p></div></li>
+<li><span class="badge c">CLO 4</span><div><h4>Information and Technology Literacy</h4><p>You will navigate and configure Claude, manage privacy and memory, organize projects, and create and share digital work responsibly.</p><p class="from">Modules 1, 2, 3, 4, 5, 6, 7, and 8</p></div></li>
+</ul></div>
+<div><h3>Program Learning Outcomes (PLOs)</h3>
+<p>By the end of the workshop, participants will be able to do the following.</p>
+<ul class="outs"><li><span class="badge">PLO 1</span><div><p>Identify each sidebar and account menu item to navigate the Claude interface, and explain in plain language what each one does.</p><p class="from">Modules 1 and 2</p></div></li>
+<li><span class="badge">PLO 2</span><div><p>Compose and refine effective prompts that state the task, context, and desired format, using attached files where they help.</p><p class="from">Modules 1 and 3</p></div></li>
+<li><span class="badge">PLO 3</span><div><p>Select a model and effort level: compare Haiku, Sonnet, Opus, and Fable, and justify a choice for a given task.</p><p class="from">Module 4</p></div></li>
+<li><span class="badge">PLO 4</span><div><p>Configure a Claude account: adjust appearance, personal instructions, memory, privacy, notification, and security settings to suit their own needs.</p><p class="from">Module 5</p></div></li>
+<li><span class="badge">PLO 5</span><div><p>Organize and create work: build a project with instructions and files, and produce, revise, and share an artifact.</p><p class="from">Modules 6 and 7</p></div></li>
+<li><span class="badge">PLO 6</span><div><p>Evaluate and use Claude responsibly: check Claude’s output against reliable sources, protect sensitive information, and decide when to connect other apps.</p><p class="from">Modules 1, 2, 3, 4, 5, 6, 7, and 8</p></div></li>
+</ul></div>
+</div></section>
+<section class="access" id="accessibility" aria-labelledby="h-access"><div class="wrap">
+<h2 id="h-access" data-fold>Accessibility and accommodations</h2>
+<div class="two">
+<div><h3>Accessibility statement</h3>
+<p class="verify">[VERIFY] Draft statement. The college will replace it with approved wording.</p>
+<p>You belong in this workshop, and we want you to be able to take part fully. This page is designed to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at Level AA. If you have a disability and may need an accommodation, please contact the Center for Disability Services as early as you can. You never need to share a diagnosis with your instructor.</p>
+<h3>What to expect in class</h3>
+<p>Activities and labs involve reading a screen, typing or dictating, and talking with a partner or small group. You can use your own assistive technology. Interface screenshots come with a text version, and the scavenger hunt has an untimed version. The Center for Disability Services can help arrange other options, such as live captioning, a sign language interpreter, or extra time.</p></div>
+<div><h3>Request an accommodation</h3>
+<ol class="steps">
+<li>Contact the Center for Disability Services before the workshop starts, if you can.</li>
+<li>Complete the center’s Accommodation Request Form and meet with a staff member. The center will tell you what documentation it needs.</li>
+<li>Give your instructor the accommodation letter the center provides.</li>
+</ol>
+<address><strong>Center for Disability Services</strong><br>Building S, Room S114<br>Phone: <a href="tel:+17089745711">(708) 974-5711</a><br>Email: <a href="mailto:disability.services@morainevalley.edu">disability.services@morainevalley.edu</a><br>Web: <a href="https://morainevalley.edu/cds">morainevalley.edu/cds</a></address>
+<h3>Report a barrier on this site</h3>
+<p>If something on this site does not work for you, email <a href="mailto:website@morainevalley.edu">website@morainevalley.edu</a> or call <a href="tel:+17089745376">(708) 974-5376</a>. Tell us the page, what you were trying to do, and the browser or assistive technology you use, if you wish. You can also ask for the content in another format.</p></div>
+</div></div></section>
+<section class="wrap" id="references" aria-labelledby="h-references">
+<h2 id="h-references" data-fold>References and resources</h2>
+<div><p class="lead">Claude’s menus and models change often. If your screen does not match the lesson, check these pages for the latest details.</p>
+<h3>Claude help and tutorials</h3>
+<ul class="refs"><li><a href="https://support.claude.com/en/articles/8114491-get-started-with-claude">Get started with Claude</a><br><span>Anthropic Help Center. Modules 1 and 3.</span></li>
+<li><a href="https://support.claude.com/en/articles/18694317-get-started-with-the-new-look-in-claude">Get started with the new look in Claude</a><br><span>Anthropic Help Center. Module 2.</span></li>
+<li><a href="https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings">Change the model, effort, and thinking settings</a><br><span>Anthropic Help Center. Module 4.</span></li>
+<li><a href="https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects">How can I create and manage projects?</a><br><span>Anthropic Help Center. Module 6.</span></li>
+<li><a href="https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them">What are artifacts and how do I use them?</a><br><span>Anthropic Help Center. Module 7.</span></li>
+</ul>
+<h3>Accessibility and support</h3>
+<ul class="refs"><li><a href="https://morainevalley.edu/cds">Center for Disability Services</a><br><span>Moraine Valley Community College. Accommodations.</span></li>
+<li><a href="https://www.w3.org/TR/WCAG22/">Web Content Accessibility Guidelines (WCAG) 2.2</a><br><span>World Wide Web Consortium (W3C). The standard this page is designed to meet.</span></li>
+</ul>
+</div></section>
+</main>
+<footer><div class="wrap">
+<div><p class="title">Getting Started with Claude</p><p>Course code: to be announced (TBA) [VERIFY]</p></div>
+<div><p>Moraine Valley Community College</p><p>Department: Continuing Education [VERIFY]</p></div>
+<div><p>In person, 16 contact hours, non-credit</p><p>8 modules, 8 activities, 4 labs, no exams</p></div>
+<div><p><a href="#accessibility">Accessibility and accommodations</a></p><p><a href="mailto:disability.services@morainevalley.edu">Email the Center for Disability Services</a></p></div>
+</div></footer>
+<script>
+{
+const $ = (s, root = document) => root.querySelector(s);
+const $$ = (s, root = document) => [...root.querySelectorAll(s)];
+
+// Theme: light by default, choice saved in this browser
+const root = document.documentElement, theme = $("#theme");
+const setTheme = dark => {
+  root.dataset.mode = dark ? "dark" : "light";
+  theme.setAttribute("aria-pressed", dark);
+};
+setTheme(root.dataset.mode === "dark");
+theme.addEventListener("click", () => {
+  setTheme(root.dataset.mode !== "dark");
+  try { localStorage.setItem("theme", root.dataset.mode); } catch (e) { /* storage is off */ }
+});
+
+// Collapsible sections: each marked heading becomes a button for the block after it
+const open = (button, show) => {
+  button.setAttribute("aria-expanded", show);
+  button.closest("h2").nextElementSibling.hidden = !show;
+};
+$$("h2[data-fold]").forEach(h => {
+  h.innerHTML = `<button type="button" aria-expanded="true">${h.textContent}<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 9l7 7 7-7"/></svg></button>`;
+  const button = h.firstElementChild;
+  button.addEventListener("click", () => open(button, button.getAttribute("aria-expanded") === "false"));
+});
+// A link into a collapsed section opens it first
+document.addEventListener("click", e => {
+  const link = e.target.closest('a[href^="#"]');
+  const button = link && $(link.hash)?.closest("section")?.querySelector("h2 button");
+  if (button) open(button, true);
+});
+
+// Search and domain filter
+const q = $("#q"), status = $("#status"), clear = $("#clear"), filters = $$("[data-filter]");
+const plural = { module: "modules", activity: "activities", lab: "labs" };
+let domain = "", timer;
+const cards = $$(".card").map(el => ({ el, text: el.textContent.toLowerCase().replace(/\s+/g, " ") }));
+const apply = () => {
+  const words = q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  cards.forEach(({ el, text }) => {
+    el.hidden = !((!domain || el.dataset.domain === domain) && words.every(w => text.includes(w)));
+  });
+  const counts = $$("[data-kind]").map(grid => {
+    const n = $$(".card:not([hidden])", grid).length, kind = grid.dataset.kind;
+    grid.hidden = !n;
+    grid.nextElementSibling.hidden = !!n;
+    return `${n} ${n === 1 ? kind : plural[kind]}`;
+  });
+  const active = domain || words.length;
+  clear.hidden = !active;
+  clearTimeout(timer);
+  timer = setTimeout(() => {
+    status.textContent = `Showing ${active ? "" : "all "}${counts[0]}, ${counts[1]}, and ${counts[2]}.`;
+  }, 300);
+};
+const pick = value => {
+  domain = value;
+  filters.forEach(b => b.setAttribute("aria-pressed", b.dataset.filter === value));
+  apply();
+};
+filters.forEach(b => b.addEventListener("click", () => pick(b.dataset.filter)));
+q.addEventListener("input", apply);
+$("#tools").addEventListener("submit", e => e.preventDefault());
+clear.addEventListener("click", e => {
+  e.preventDefault();
+  q.value = "";
+  pick("");
+  q.focus();
+});
+$("#tools").hidden = false;
+}
+</script>
+</body>
+</html>
