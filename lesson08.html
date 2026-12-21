@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230047ab'/%3E%3Cpath d='M8 23L24 9M17 9h7v7' stroke='%23fff' stroke-width='3.5' fill='none'/%3E%3C/svg%3E">
+<title>Module 8: Extending Claude and the capstone | Getting Started with Claude</title>
+<meta name="description" content="Interactive lesson for Module 8 of Getting Started with Claude: Extending Claude and the capstone.">
+<style>
+:root{color-scheme:light;--bg:#fff;--soft:#eef3fb;--ink:#17233a;--mute:#4a5872;--line:#c3cfe2;--edge:#6d7d99;--link:#0047ab;--btn:#0047ab;--btn-ink:#fff;--hero:#0047ab;--foot:#0b2550;--ok:#e3f5ed;--ok-line:#00704a;--ok-ink:#00583a;--bad:#fdecea;--bad-line:#b3261e;--bad-ink:#8c1d18;--focus:#0047ab;
+--start:#2e7d32;--start-bg:#e8f5e9;--start-fill:#43a047;--prompts:#1565c0;--prompts-bg:#e6f1fc;--prompts-fill:#1976d2;--settings:#b03e00;--settings-bg:#fdeee4;--settings-fill:#e65100;--create:#7b1fa2;--create-bg:#f6eafa;--create-fill:#7b1fa2}
+[data-mode=dark]{color-scheme:dark;--bg:#0e1626;--soft:#17233a;--ink:#e9eef8;--mute:#b4c0d6;--line:#33435f;--edge:#8495b3;--link:#9cc3ff;--btn:#9cc3ff;--btn-ink:#0b1a33;--hero:#00327a;--foot:#091020;--ok:#0d3328;--ok-line:#4fd3a2;--ok-ink:#a5ecd0;--bad:#3d1a18;--bad-line:#ff9a90;--bad-ink:#ffc9c3;--focus:#ffd166;
+--start:#8fd694;--start-bg:#16321b;--start-fill:#43a047;--prompts:#9acbfb;--prompts-bg:#12304f;--prompts-fill:#4a9ae8;--settings:#ffb685;--settings-bg:#40220f;--settings-fill:#ee6a1f;--create:#e0a9ee;--create-bg:#371c43;--create-fill:#b35fd0}
+[data-domain=start]{--d:var(--start);--db:var(--start-bg);--df:var(--start-fill)}
+[data-domain=prompts]{--d:var(--prompts);--db:var(--prompts-bg);--df:var(--prompts-fill)}
+[data-domain=settings]{--d:var(--settings);--db:var(--settings-bg);--df:var(--settings-fill)}
+[data-domain=create]{--d:var(--create);--db:var(--create-bg);--df:var(--create-fill)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:6.5rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.6 Arial,Helvetica,sans-serif;overflow-wrap:anywhere}
+h1,h2,h3,.title{font-family:Georgia,"Times New Roman",serif;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(2rem,1.4rem + 2.6vw,3.25rem);margin:0 0 .75rem;line-height:1.1}
+h2{font-size:clamp(1.5rem,1.25rem + 1.1vw,2.05rem);margin:0}
+h3{font-size:1.3rem;margin:1.75rem 0 .5rem}
+h4{font-size:1rem;margin:0 0 .4rem}
+p{margin:0 0 .85rem}
+ul,ol{margin:0 0 1rem;padding-inline-start:1.4rem}
+li{margin-bottom:.35rem}
+ul.plain,ol.plain,.facts,.chips{list-style:none;padding:0}
+a{color:var(--link);text-underline-offset:.15em}
+a:hover{text-decoration-thickness:.15em}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:3px}
+main:focus,section:focus{outline:none}
+[hidden]{display:none!important}
+.wrap{width:min(100% - 2rem,76rem);margin-inline:auto}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ic{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.skip{position:absolute;left:1rem;top:-10rem;z-index:5;background:var(--bg);padding:.6rem 1rem}
+.skip:focus{top:.6rem}
+button,.btn{font:inherit;font-size:.95rem;color:var(--ink);background:var(--bg);border:1px solid var(--edge);border-radius:6px;min-height:2.75rem;padding:.4rem .9rem;display:inline-flex;align-items:center;gap:.5rem;cursor:pointer;text-align:start}
+button:hover{background:var(--soft)}
+button[aria-pressed=true]{background:var(--btn);color:var(--btn-ink);border-color:var(--btn);font-weight:700}
+.btn{background:var(--btn);color:var(--btn-ink);border-color:var(--btn);font-weight:700;padding-inline:1.1rem;text-decoration:none}
+.btn:hover{background:var(--btn);text-decoration:underline}
+input[type=text],input[type=date],textarea,select{font:inherit;width:100%;min-height:2.75rem;padding:.5rem .75rem;border:1px solid var(--edge);border-radius:6px;background:var(--bg);color:var(--ink)}
+textarea{min-height:6rem;resize:vertical;display:block}
+label.l{font-weight:700;display:block;margin:.75rem 0 .3rem}
+.bar{background:var(--bg);border-bottom:1px solid var(--line);z-index:3}
+.bar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1rem;padding-block:.6rem}
+.bar p{margin:0}
+.name{flex:1 1 12rem}
+.bar .title{font-size:1.2rem;font-weight:700}
+.line{font-size:.875rem;color:var(--mute);line-height:1.35}
+.code{background:var(--btn);color:var(--btn-ink);font-weight:700;font-size:.875rem;padding:.3rem .7rem;border-radius:4px}
+abbr{text-decoration:none}
+.meter{height:.55rem;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--df);transition:width .4s}
+.crumb{border-bottom:1px solid var(--line);font-size:.95rem}
+.crumb .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.25rem 1.5rem;padding-block:.3rem}
+.crumb ol,.crumb ul{display:flex;flex-wrap:wrap;list-style:none;padding:0;margin:0;gap:0 .6rem}
+.crumb ul{gap:0 1.25rem}
+.crumb li{margin:0;padding:.35rem 0}
+.crumb ol li+li::before{content:"›";margin-inline-end:.6rem;color:var(--mute)}
+.crumb a{display:inline-block}
+.hero{background:var(--hero);color:#fff;padding-block:2.75rem}
+.hero .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,25rem),1fr));gap:2rem;align-items:center}
+.hero p{max-width:40rem;font-size:1.1rem}
+.hero .sub{font:italic 1.35rem/1.35 Georgia,serif}
+.hero .where{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;font-weight:700;margin-bottom:1rem;font-size:1rem}
+.hero .big{display:grid;place-items:center;width:3rem;height:3rem;border-radius:50%;background:#fff;color:#0b2550;font:700 1.5rem Georgia,serif}
+.pill{background:#fff;color:#0b2550;border-radius:4px;padding:.25rem .65rem;font-size:.92rem;font-weight:700;display:inline-flex;gap:.4rem;align-items:center}
+.facts{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
+.facts li{background:#fff;color:#0b2550;border-radius:4px;padding:.3rem .7rem;font-size:.95rem;margin:0}
+.hero h2{font:700 1rem Arial,Helvetica,sans-serif;margin-bottom:.4rem}
+.hero .out{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;padding:0;margin:0}
+.hero .out li{border:1.5px solid #fff;border-radius:4px;padding:.15rem .6rem;font-weight:700;font-size:.875rem;margin:0}
+.hero .out .c{background:#fff;color:#0047ab}
+.art{width:100%;height:auto;max-height:23rem}
+.art text{font:700 18px Georgia,serif;fill:#17233a}.art .w{fill:#fff}.art .s{font-size:15px}.art .a{font-family:Arial,Helvetica,sans-serif;font-weight:400;font-size:14px}
+.who{background:var(--ok);border-bottom:2px solid var(--ok-line)}
+.who .wrap{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;align-items:center;justify-content:space-between;padding-block:.8rem}
+.who p{margin:0;color:var(--ok-ink)}
+.who .acts,.acts{display:flex;flex-wrap:wrap;gap:.5rem}
+.shell{display:grid;grid-template-columns:16.5rem minmax(0,1fr);gap:3rem;padding-block:2.5rem 3rem;align-items:start}
+.road{position:sticky;top:6.5rem;max-height:calc(100vh - 7.5rem);overflow:auto;padding:.25rem}
+.road h2{font-size:1.2rem;margin-bottom:.5rem}
+.road ol{list-style:none;padding:0;margin:.75rem 0 0}
+.road li{margin:0}
+.road a{display:grid;grid-template-columns:1.8rem 1fr;gap:.6rem;align-items:center;padding:.35rem 0;text-decoration:none;color:var(--ink);font-size:.95rem;line-height:1.3}
+.road a:hover{text-decoration:underline}
+.road .n{display:grid;place-items:center;width:1.8rem;height:1.8rem;border-radius:50%;border:2px solid var(--d);color:var(--d);font-weight:700;font-size:.85rem}
+.road .is .n{background:var(--d);color:var(--bg)}
+.road .meter{border-radius:9px}
+.road p{font-size:.92rem;margin:.4rem 0 0}
+.sec{padding-bottom:2.5rem;margin-bottom:2.5rem;border-bottom:1px solid var(--line)}
+.sec>.h{display:grid;grid-template-columns:auto 1fr;gap:.9rem;align-items:center;margin-bottom:1.1rem}
+.num{display:grid;place-items:center;flex:none;width:2.7rem;height:2.7rem;border-radius:50%;background:var(--d);color:var(--bg);font:700 1.25rem Georgia,serif}
+.sec>p,.sec>ul,.sec>ol{max-width:46rem}
+.sec>.flow,.sec>.cards,.sec>.score,.sec>.obj{max-width:none}
+.fin{display:flex;gap:.75rem;align-items:center;margin-top:1.75rem;padding:.75rem 1rem;border:2px solid var(--d);border-radius:8px;font-weight:700;cursor:pointer;width:fit-content;max-width:100%}
+.fin:has(:checked){background:var(--db)}
+input[type=checkbox],input[type=radio]{width:1.35rem;height:1.35rem;flex:none;accent-color:var(--btn);margin:0}
+.scene{background:var(--db);border-top:10px solid var(--df);padding:1.25rem 1.4rem;margin-bottom:1.25rem}
+.scene h3{margin-top:0;color:var(--d)}.scene p:last-child{margin:0}
+details{border:1px solid var(--line);border-radius:8px;margin-bottom:.6rem}
+summary{cursor:pointer;padding:.7rem 1rem;font-weight:700}
+details p{padding:0 1rem;margin-bottom:.8rem}
+.obj{counter-reset:o;list-style:none;padding:0}
+.obj li{counter-increment:o;display:grid;grid-template-columns:2rem 1fr;gap:.6rem;padding:.6rem 0;border-top:1px solid var(--line);margin:0}
+.obj li::before{content:counter(o);font:700 1.3rem Georgia,serif;color:var(--d)}
+.obj small{display:block;color:var(--mute);font-size:.9rem}
+.call{border-radius:8px;padding:1rem 1.2rem;margin:1.25rem 0;background:var(--soft);display:grid;grid-template-columns:auto 1fr;gap:.2rem .8rem}
+.call h3,.cards h3{font:700 1.05rem/1.35 Arial,Helvetica,sans-serif;margin:0 0 .35rem}
+.call .ic{margin-top:.2em;width:1.4em;height:1.4em}
+.call>div>:last-child{margin-bottom:0}
+.call.good{background:var(--ok);color:var(--ok-ink)}.call.oops{background:var(--bad);color:var(--bad-ink)}
+.call a{color:inherit}
+.scroll{overflow-x:auto;margin:1.25rem 0}
+table{border-collapse:collapse;width:100%;font-size:1rem}
+caption{text-align:start;font-weight:700;padding-bottom:.5rem}
+th,td{text-align:start;vertical-align:top;padding:.65rem .75rem;border-bottom:1px solid var(--line)}
+th,td{overflow-wrap:normal}
+.call,.flow li{break-inside:avoid}
+.after h2{margin-bottom:.8rem}
+thead th{background:var(--db);color:var(--d);border-bottom:3px solid var(--df)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:1rem;margin:1.25rem 0;padding:0;list-style:none}
+.cards>*{border:1px solid var(--line);border-radius:8px;padding:1.1rem;margin:0}
+.cards h3,.cards h4{margin-top:0}.cards p:last-child{margin:0}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5rem),1fr));gap:.6rem;list-style:none;padding:0;margin:1.25rem 0;counter-reset:f}
+.flow li{counter-increment:f;background:var(--db);border-top:6px solid var(--df);padding:.8rem;margin:0;font-size:.97rem}
+.flow li::before{content:counter(f);display:block;font:700 1.4rem Georgia,serif;color:var(--d)}
+.flow b{display:block}
+.lab{border:2px solid var(--df);border-radius:10px;margin:1.75rem 0;overflow:hidden}
+.lab>header{background:var(--db);padding:.9rem 1.2rem;color:var(--ink)}
+.lab>header p{margin:0}
+.lab>header .kind{display:flex;gap:.5rem;align-items:center;font-weight:700;font-size:.95rem;color:var(--d)}
+.lab>header h3{margin:.15rem 0 .35rem}
+.lab .in{padding:1.2rem}
+.mis{list-style:none;padding:.9rem 1.2rem;margin:0;background:var(--soft);display:grid;gap:.35rem}
+.mis li{margin:0;display:flex;gap:.6rem;font-size:.97rem}
+.mis li::before{content:"○";font-weight:700}
+.mis li.y::before{content:"✓";color:var(--ok-ink)}
+.mis li.y{color:var(--ok-ink);font-weight:700}
+.mish{background:var(--soft);padding:.9rem 1.2rem 0;margin:0;font-weight:700}
+.fb{margin:.9rem 0 0}
+.fb:empty{display:none}
+.fb.ok,.fb.no{padding:.75rem 1rem;border-radius:6px;border-inline-start:6px solid}
+.fb.ok{background:var(--ok);border-color:var(--ok-line);color:var(--ok-ink)}
+.fb.no{background:var(--bad);border-color:var(--bad-line);color:var(--bad-ink)}
+fieldset{border:0;margin:0;padding:0}
+legend{font-weight:700;padding:0;margin-bottom:.6rem}
+.opt{display:flex;gap:.75rem;align-items:center;padding:.6rem .8rem;border:1px solid var(--line);border-radius:6px;margin-bottom:.5rem;cursor:pointer;background:var(--bg)}
+.opt:hover{background:var(--soft)}
+.opt:has(:checked){border-color:var(--btn);box-shadow:inset 0 0 0 1px var(--btn)}
+.try{background:var(--soft);border-radius:8px;padding:1.2rem;margin-top:1.75rem}
+.try .opt:hover{background:var(--bg)}
+.try h3{margin-top:0}
+.q{padding:1.25rem 0;border-top:1px solid var(--line)}
+.q legend,.row legend{float:left;width:100%}.q legend+*,.row legend+*{clear:both}
+.why{list-style:none;padding:0;margin:.6rem 0 0;font-size:.97rem}
+.pills{display:flex;flex-wrap:wrap;gap:.5rem}
+.pills .opt{margin:0;padding:.35rem .75rem}
+.row{padding:1rem 0;border-top:1px solid var(--line)}
+.row p{margin:0 0 .5rem;font-weight:700}
+.row legend{margin-bottom:.5rem}
+.passage button{display:inline;min-height:0;border:0;border-bottom:2px dotted var(--edge);border-radius:0;background:none;padding:.15rem .1rem;font:1.12rem/2 Georgia,serif}
+.passage button:hover{background:var(--soft)}
+.passage button.hit{background:var(--ok);color:var(--ok-ink);border-bottom:3px solid var(--ok-line);font-weight:700}
+.passage button.miss{background:none;border-bottom:2px solid var(--edge)}
+.order{list-style:none;padding:0}
+.order li{display:grid;grid-template-columns:2rem 1fr auto;gap:.75rem;align-items:center;border:1px solid var(--line);border-radius:6px;padding:.5rem .8rem;background:var(--bg)}
+.order .p{font:700 1.2rem Georgia,serif;color:var(--d)}
+.order span:last-child{display:flex;gap:.35rem}
+.order button{min-width:2.75rem;justify-content:center;font-weight:700}
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,13.5rem),1fr));gap:.9rem;margin-top:1rem}
+.flip{min-height:10.5rem;padding:1rem;border-radius:10px;border:2px solid var(--df);flex-direction:column;justify-content:center;text-align:center;font-size:1rem;line-height:1.45}
+.flip b{font:700 1.25rem/1.25 Georgia,serif}
+.flip small{color:var(--mute);font-size:.875rem}
+.flip[aria-pressed=true]{background:var(--db);color:var(--ink);border-color:var(--df);font-weight:400}
+.mock{border:1px solid var(--edge);border-radius:10px;background:var(--bg);overflow:hidden}
+.mock .cap{background:var(--soft);font-size:.9rem;color:var(--mute);padding:.5rem .9rem;margin:0;border-bottom:1px solid var(--line)}
+.tour{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.2rem;align-items:start}
+.panel{background:var(--db);border-radius:8px;padding:1.1rem;min-height:9rem}
+.panel h4{font:700 1.25rem Georgia,serif}.panel p:last-child{margin:0}
+.goal{font-weight:700;font-size:1.08rem}
+.side{display:grid;gap:.3rem;padding:.8rem}
+.side button{width:100%;border-color:transparent;background:none}
+.side button:hover{background:var(--soft)}
+.side button[aria-pressed=true]{background:var(--btn)}
+.msg{border-radius:12px;padding:.8rem 1rem;margin-bottom:.7rem;max-width:88%}
+.msg.me{background:var(--btn);color:var(--btn-ink);margin-inline-start:auto}
+.msg.ai{background:var(--soft)}
+.msg b{display:block;font-size:.875rem}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1.2rem;align-items:start}
+.sheet{background:var(--bg);border:1px solid var(--edge);border-radius:4px;padding:1.4rem;font-family:Georgia,serif;white-space:pre-wrap}
+.sheet h4{font:700 1.3rem Georgia,serif}
+.gauge{display:grid;grid-template-columns:7.5rem 1fr;gap:.35rem .8rem;align-items:center;font-size:.97rem}
+.gauge .meter{height:1rem;border-radius:4px}
+.score{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10.5rem),1fr));gap:1rem;margin:1.25rem 0;padding:0;list-style:none}
+.score li{background:var(--db);border-top:6px solid var(--df);padding:.9rem;margin:0}
+.score b{display:block;font:700 1.8rem/1.2 Georgia,serif;color:var(--d)}
+.work{border-top:1px solid var(--line);padding-top:.8rem;margin-top:.8rem}
+.work p{white-space:pre-wrap}
+.next{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1.25rem;list-style:none;padding:0}
+.next li{border:1px solid var(--line);border-radius:8px;padding:1.2rem;display:flex;flex-direction:column;align-items:flex-start;margin:0}
+.next h3{margin-top:0}.next .btn{margin-top:auto}
+footer.site{background:var(--foot);color:#fff;padding-block:2rem;border-top:6px solid #00a86b;--focus:#ffd166}
+footer.site .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1rem 2rem}
+footer.site p{margin:0 0 .35rem;font-size:.95rem}
+footer.site .title{font-size:1.2rem;font-weight:700}
+footer.site a{color:#b9d4ff;display:inline-block;padding-block:.2rem}
+dialog{border:0;border-top:10px solid var(--df);border-radius:10px;padding:0;width:min(35rem,calc(100vw - 2rem));max-height:calc(100dvh - 2rem);overflow:auto;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(6,20,50,.8)}
+dialog .in{padding:1.5rem}
+dialog h2{margin-bottom:.6rem}
+dialog .btn{margin-top:1.1rem}
+.resume{background:var(--ok);color:var(--ok-ink);padding:1rem;border-radius:8px;margin-bottom:1.1rem}
+.resume p{margin:0 0 .6rem}
+.toast{position:fixed;inset:auto 1rem 1rem auto;background:var(--ink);color:var(--bg);padding:.8rem 1.2rem;border-radius:8px;z-index:9;max-width:calc(100vw - 2rem)}
+.toast:empty{display:none}
+.ponly{display:none}
+@media(min-height:34rem){.bar{position:sticky;top:0}}
+@media(max-width:60rem){.shell{grid-template-columns:minmax(0,1fr);gap:1.5rem}.road{position:static;max-height:none}.road ol{columns:15rem}.road li{break-inside:avoid}}
+@media(max-width:44rem){.tour{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:36rem){html{scroll-padding-top:9rem}.code{order:1}#theme{order:2;margin-inline-start:auto}.name{order:3;flex-basis:100%}.lab .in{padding:.9rem}.sec>.h{gap:.7rem}.order li{grid-template-columns:1.4rem 1fr}.order span:last-child{grid-column:2}}
+@media(max-height:33.99rem){html{scroll-padding-top:1rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{
+body{font-size:11pt}.bar,.crumb,.road,.who .acts,.acts,.fin,.toast,.mis,.mish,dialog,.next,.skip,.noprint,.lab button,.try button,.art{display:none!important}
+.shell{display:block;padding:0}.hero{background:none;color:#000;padding:0}.hero .pill,.hero .big,.facts li,.hero .out li{border:1px solid #555;color:#000}.hero .out .c{color:#000}
+.sec{break-inside:auto}h2,h3{break-after:avoid}.lab,.try,.q,.call,tr,.score li{break-inside:avoid}.ponly{display:block}
+.flips{display:block}.flip{display:block!important;min-height:0;border:0;padding:.2rem 0;text-align:start}.flip *{display:inline!important}.flip small{display:none!important}
+footer.site{background:none;color:#000;border-top:1px solid #555}footer.site a{color:#000}
+body[data-print=report] :is(.hero,.who,.site,.sec:not(#performance),.after){display:none!important}
+body[data-print=report] .sec{border:0}
+}
+</style>
+<script>try{document.documentElement.dataset.mode=localStorage.getItem("theme")==="dark"?"dark":"light"}catch(e){document.documentElement.dataset.mode="light"}</script>
+</head>
+<body data-domain="create">
+<a class="skip" href="#main">Skip to main content</a>
+<header class="bar"><div class="wrap">
+<span class="code">Course code: <abbr title="to be announced">TBA</abbr></span>
+<div class="name"><p class="title">Getting Started with Claude</p><p class="line">Module 8: Extending Claude and the capstone</p></div>
+<button type="button" id="theme" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 019.5 4 8.5 8.5 0 1020 14.5z"/></svg>Dark mode</button>
+</div><div class="meter pm" id="top-meter" role="progressbar" aria-label="Module progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div></header>
+<nav class="crumb" aria-label="Breadcrumb and modules"><div class="wrap"><ol><li><a href="index.html">Course home</a></li><li><a href="index.html#modules">Modules</a></li><li aria-current="page">Module 8</li></ol><ul><li><a href="lesson07.html">Previous: Module 7<span class="vh">, Creating with artifacts</span></a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<div class="hero"><div class="wrap"><div>
+<p class="where"><span class="big" aria-hidden="true">8</span><span>Module 8 of 8</span><span class="pill"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l2.4 6.6L21 12l-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4z"/></svg>Creating and Extending</span></p>
+<h1>Extending Claude and the capstone</h1>
+<p class="sub">Connectors, skills, plugins, scheduled tasks, and the capstone project</p>
+<p>You can now write prompts, choose models, build projects, and make artifacts. In this last module you will see how Claude connects to other tools. Then you will plan and finish the task you chose in Module 1.</p>
+<ul class="facts"><li><strong>10</strong> sections</li><li><strong>5</strong> objectives</li><li><strong>2</strong> explorers</li><li><strong>8</strong>-question self-check</li><li><strong>2 hours</strong>, including a break</li></ul>
+<h2>Outcomes this module supports</h2>
+<ul class="out"><li class="c">CLO 1<span class="vh">, Common Learning Outcome 1: Communication</span></li><li class="c">CLO 2<span class="vh">, Common Learning Outcome 2: Critical Thinking</span></li><li class="c">CLO 4<span class="vh">, Common Learning Outcome 4: Information and Technology Literacy</span></li><li>PLO 6<span class="vh">, Program Learning Outcome 6</span></li></ul>
+</div>
+<svg class="art" viewBox="0 0 560 330" role="img" aria-label="Claude in the center connects to four extensions: a connector, a skill, a plugin, and a scheduled task. Below them, a ribbon reads Your capstone."><g stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M280 130L120 66M280 130L440 66M280 130L120 196M280 130L440 196"/></g><circle cx="280" cy="130" r="52" fill="#fff"/><text x="280" y="137" text-anchor="middle">Claude</text><g><rect x="30" y="36" width="166" height="60" rx="30" fill="#a5e0a8"/><text x="113" y="73" text-anchor="middle">Connector</text><rect x="364" y="36" width="166" height="60" rx="30" fill="#b5d8fb"/><text x="447" y="73" text-anchor="middle">Skill</text><rect x="30" y="166" width="166" height="60" rx="30" fill="#ffc59a"/><text x="113" y="203" text-anchor="middle">Plugin</text><rect x="352" y="166" width="190" height="60" rx="30" fill="#e6bdf0"/><text x="447" y="203" text-anchor="middle">Scheduled task</text></g><path d="M120 258h320l-18 28 18 28H120l18-28z" fill="#fff3c4"/><text x="280" y="293" text-anchor="middle">Your capstone</text></svg>
+</div></div>
+<div class="who"><div class="wrap"><p><strong>Participant:</strong> <span id="who"></span><br><span id="saved" role="status">Your work saves automatically once you start.</span></p>
+<div class="acts"><button type="button" data-do="save">Save my work to a file</button><button type="button" data-do="open">Open saved work</button><button type="button" data-do="report">Print my performance</button><button type="button" data-do="fresh">New participant</button></div></div></div>
+<div class="wrap shell">
+<nav class="road" aria-labelledby="road-h"><h2 id="road-h">Module roadmap</h2>
+<div class="meter pm" aria-hidden="true"><i></i></div><p id="prog" role="status"></p>
+<ol><li><a href="#s1" data-s="1"><span class="n" aria-hidden="true">1</span><span>Why this matters<span class="vh"></span></span></a></li><li><a href="#s2" data-s="2"><span class="n" aria-hidden="true">2</span><span>Four extensions<span class="vh"></span></span></a></li><li><a href="#s3" data-s="3"><span class="n" aria-hidden="true">3</span><span>Connecting safely<span class="vh"></span></span></a></li><li><a href="#s4" data-s="4"><span class="n" aria-hidden="true">4</span><span>Capstone plan<span class="vh"></span></span></a></li><li><a href="#s5" data-s="5"><span class="n" aria-hidden="true">5</span><span>Final check<span class="vh"></span></span></a></li><li><a href="#s6" data-s="6"><span class="n" aria-hidden="true">6</span><span>Activity: Put the capstone in order<span class="vh"></span></span></a></li><li><a href="#s7" data-s="7"><span class="n" aria-hidden="true">7</span><span>Key terms<span class="vh"></span></span></a></li><li><a href="#s8" data-s="8"><span class="n" aria-hidden="true">8</span><span>Check your understanding<span class="vh"></span></span></a></li><li><a href="#s9" data-s="9"><span class="n" aria-hidden="true">9</span><span>Reflect and connect<span class="vh"></span></span></a></li><li><a href="#performance"><span class="n" aria-hidden="true">10</span><span>Your performance<span class="vh"></span></span></a></li></ol></nav>
+<div>
+<section class="sec" id="s1" aria-labelledby="h1">
+<div class="h"><span class="num" aria-hidden="true">1</span><h2 id="h1">Why this matters and what you will learn</h2></div>
+<div class="scene"><h3>On the job</h3><p>Dev manages a tenants’ association. A neighbor says, “Just connect Claude to your email and let it handle everything.” Dev likes the idea of less typing. He also thinks about the private messages in that inbox. He is not sure what Claude could read, what it could send, or how to turn it off.</p><p>Dev is asking the right questions. This module helps you answer them before you connect anything.</p></div>
+<h3>Warm up</h3><p>Think of your own answer first. Then open each question to compare.</p>
+<details><summary>In Module 7, what did you decide before sharing an artifact?</summary><p>Who should be able to open it. Connecting an app raises a similar question: what should Claude be able to reach?</p></details>
+<details><summary>When a new helper starts at your workplace, do they get every key on the first day?</summary><p>Usually not. They get the keys they need, and more later if the job calls for it. The same idea works for connectors.</p></details>
+<h3>Learning objectives</h3><p>By the end of this module, you will be able to:</p>
+<ol class="obj"><li><span>Distinguish connectors, skills, plugins, and scheduled tasks.<small>Analyze level. Supports CLO 4, PLO 6.</small></span></li><li><span>Assess what a connector can read and change before you use it.<small>Evaluate level. Supports CLO 2, PLO 6.</small></span></li><li><span>Plan a complete task from request to final check.<small>Create level. Supports CLO 1, PLO 6.</small></span></li><li><span>Verify a finished result against reliable sources.<small>Evaluate level. Supports CLO 2, PLO 6.</small></span></li><li><span>Critique your own work and Claude’s part in it.<small>Evaluate level. Supports CLO 1, CLO 2.</small></span></li></ol>
+<label class="fin"><input type="checkbox" data-fin="1">I finished this section<span class="vh">: Why this matters and what you will learn</span></label>
+</section>
+<section class="sec" id="s2" aria-labelledby="h2">
+<div class="h"><span class="num" aria-hidden="true">2</span><h2 id="h2">Four ways to extend Claude</h2></div>
+<p>So far, Claude has worked with what you typed or attached. Extensions let it do more. You can find them under Explore, or under Plugins on some accounts.</p>
+<ul class="cards"><li><h3>Connector</h3><p>Links Claude to another service, such as email, a calendar, or a file drive.</p></li><li><h3>Skill</h3><p>Teaches Claude a repeatable way to do one kind of task.</p></li><li><h3>Plugin</h3><p>A package that can bundle skills and connectors together.</p></li><li><h3>Scheduled task</h3><p>Runs a request for you at a set time. It needs a paid plan.</p></li></ul>
+<p>None of these is required. Many people get everything they need from chats, projects, and artifacts.</p>
+<section class="lab" aria-labelledby="x-pick"><header><p class="kind"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 006 21h12a1.7 1.7 0 001.5-2.5L14 9V3M7.5 15h9"/></svg>Interactive explorer</p><h3 id="x-pick">Which extension fits?</h3><p>Your task: read what each person needs, and choose the best match.</p></header><div class="in"><div data-decide="pick"></div></div><p class="mish" id="mh-pick">Missions</p><ul class="mis" data-mis="pick" aria-labelledby="mh-pick"><li><span><span class="vh">To do: </span>Match a need to read from another service</span></li><li><span><span class="vh">To do: </span>Match a need to repeat a method</span></li><li><span><span class="vh">To do: </span>Match a need for a ready-made bundle</span></li><li><span><span class="vh">To do: </span>Match a need for something every Monday</span></li><li><span><span class="vh">To do: </span>Recognize when no extension is needed</span></li></ul></section>
+<div class="try" data-practice="c1"></div>
+<label class="fin"><input type="checkbox" data-fin="2">I finished this section<span class="vh">: Four ways to extend Claude</span></label>
+</section>
+<section class="sec" id="s3" aria-labelledby="h3">
+<div class="h"><span class="num" aria-hidden="true">3</span><h2 id="h3">Before you connect an app</h2></div>
+<p>A connector can only reach what your own account in that service can reach. That may still be a lot. Ask four questions first.</p>
+<ol class="flow"><li><b>What can it read?</b>All messages, or one folder?</li><li><b>What can it change?</b>Can it send, edit, or delete?</li><li><b>When will it ask me?</b>Every time, or never?</li><li><b>How do I turn it off?</b>Find the switch before you begin.</li></ol>
+<p>Many connectors let you set a <strong>permission</strong> for each action. “Always allow” runs without asking. “Always ask,” called “Needs approval” on some screens, checks with you first. “Blocked” stops the action.</p>
+<section class="lab" aria-labelledby="x-perm"><header><p class="kind"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 006 21h12a1.7 1.7 0 001.5-2.5L14 9V3M7.5 15h9"/></svg>Interactive explorer</p><h3 id="x-perm">Set permissions for an email connector</h3><p>Your task: choose a permission for each action, and read what could happen.</p></header><div class="in"><div class="two"><div id="perms"></div><div class="panel" id="permout" aria-live="polite"></div></div><p class="line" style="margin:.9rem 0 0">Practice screen. The actions and names in a real connector will differ.</p></div><p class="mish" id="mh-perm">Missions</p><ul class="mis" data-mis="perm" aria-labelledby="mh-perm"><li><span><span class="vh">To do: </span>See the risk of allowing everything</span></li><li><span><span class="vh">To do: </span>Make Claude ask before it sends a message</span></li><li><span><span class="vh">To do: </span>Block deleting messages</span></li><li><span><span class="vh">To do: </span>Build a cautious setup that is still useful</span></li></ul></section>
+<div class="call good"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 017 0v3"/></svg><div><h3>Work and school accounts</h3><p>Follow your organization’s policy. An administrator may control which connectors you can use. If you are unsure, ask before you connect. You do not need to connect a personal account for this workshop.</p></div></div>
+<div class="try" data-practice="c2"></div>
+<label class="fin"><input type="checkbox" data-fin="3">I finished this section<span class="vh">: Before you connect an app</span></label>
+</section>
+<section class="sec" id="s4" aria-labelledby="h4">
+<div class="h"><span class="num" aria-hidden="true">4</span><h2 id="h4">Plan your capstone</h2></div>
+<p>Your <strong>capstone</strong> is the task you chose in Module 1. You will finish it in Lab 8. Plan it here first. Your answers save as you type and print with your report.</p>
+<label class="l" for="t-cap1">What I will make, and for whom</label><textarea id="t-cap1" data-t="cap1" data-l="What I will make, and for whom" rows="2" placeholder="A one-page… for…"></textarea><label class="l" for="t-cap2">The model and effort I will use, and why</label><textarea id="t-cap2" data-t="cap2" data-l="The model and effort I will use, and why" rows="2" placeholder="I will start with… because…"></textarea><label class="l" for="t-cap3">My four-part prompt</label><textarea id="t-cap3" data-t="cap3" data-l="My four-part prompt" rows="5" placeholder="Task… Context… Format… Example or limit…"></textarea><label class="l" for="t-cap4">The files or sources I will use</label><textarea id="t-cap4" data-t="cap4" data-l="The files or sources I will use" rows="2" placeholder="Only documents I have permission to use"></textarea><label class="l" for="t-cap5">The facts I must check, and where I will check them</label><textarea id="t-cap5" data-t="cap5" data-l="The facts I must check, and where I will check them" rows="3" placeholder="Dates: on the… Names: with…"></textarea>
+<h3>Worked example: Dev’s plan</h3>
+<p>Dev will make a one-page letter that tells tenants about a water shutoff. He will start with Sonnet, because the brief is clear. He will attach the plumber’s notice with the phone number removed. He will check the date, the hours, and the building numbers against that notice. He decides not to connect his email. He can copy the finished letter himself.</p>
+<div class="try" data-practice="c3"></div>
+<label class="fin"><input type="checkbox" data-fin="4">I finished this section<span class="vh">: Plan your capstone</span></label>
+</section>
+<section class="sec" id="s5" aria-labelledby="h5">
+<div class="h"><span class="num" aria-hidden="true">5</span><h2 id="h5">Check the result and keep going</h2></div>
+<p>Before you call the capstone finished, take one last careful look. Read it as if you were the person receiving it.</p>
+<div id="final"></div>
+<div class="call oops"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4L2.5 20h19zM12 10v5M12 17.5v.1"/></svg><div><h3>Common mistake: letting Claude grade its own work</h3><p>It is useful to ask Claude, “What might be wrong here?” It can help you notice weak spots. But the final check is yours, using a source outside the chat.</p></div></div>
+<h3>Be open about Claude’s help</h3><p>Some schools and workplaces ask you to say when you used an AI tool. Learn the rule that applies to you. A simple note works: “I drafted this with Claude and checked the facts myself.”</p>
+<label class="l" for="t-share">My note about how Claude helped</label><textarea id="t-share" data-t="share" data-l="My note about how Claude helped" rows="3" placeholder="I used Claude to… I changed… I checked…"></textarea>
+<div class="try" data-practice="c4"></div>
+<label class="fin"><input type="checkbox" data-fin="5">I finished this section<span class="vh">: Check the result and keep going</span></label>
+</section>
+<section class="sec" id="s6" aria-labelledby="h6">
+<div class="h"><span class="num" aria-hidden="true">6</span><h2 id="h6">Activity: Put the capstone in order</h2></div>
+<p>Dev wrote each step of his capstone on a card, and then he dropped the cards.</p><p><strong>Your task:</strong> use the arrow buttons to put the seven steps in a sensible order, then check your work.</p><div id="act"></div>
+<label class="fin"><input type="checkbox" data-fin="6">I finished this section<span class="vh">: Activity: Put the capstone in order</span></label>
+</section>
+<section class="sec" id="s7" aria-labelledby="h7">
+<div class="h"><span class="num" aria-hidden="true">7</span><h2 id="h7">Key terms</h2></div>
+<p><strong>Your task:</strong> say each definition to yourself, then select the card to check it.</p><button type="button" id="all" aria-pressed="false">Show all definitions</button><div class="flips" id="flips"></div>
+<label class="fin"><input type="checkbox" data-fin="7">I finished this section<span class="vh">: Key terms</span></label>
+</section>
+<section class="sec" id="s8" aria-labelledby="h8">
+<div class="h"><span class="num" aria-hidden="true">8</span><h2 id="h8">Check your understanding</h2></div>
+<p><strong>Your task:</strong> answer all 8 questions, then submit them to see your score and the reason for every choice. There is no time limit. You can retry as often as you like, and this self-check does not count toward a grade.</p><div id="quiz"></div><div class="acts"><button type="button" class="btn" id="q-go">Submit my answers</button><button type="button" id="q-clear">Clear and try again</button></div><div class="fb" id="q-out" aria-live="polite"></div>
+<label class="fin"><input type="checkbox" data-fin="8">I finished this section<span class="vh">: Check your understanding</span></label>
+</section>
+<section class="sec" id="s9" aria-labelledby="h9">
+<div class="h"><span class="num" aria-hidden="true">9</span><h2 id="h9">Reflect and connect</h2></div>
+<p>Write a few sentences for each prompt. Your words save automatically and appear on your performance report. Do not include private or confidential details.</p><label class="l" for="t-r1">Compare your capstone with how you would have done it before this workshop. What did Claude add, and what did you correct?</label><textarea id="t-r1" data-t="r1" data-l="Compare your capstone with how you would have done it before this workshop. What did Claude add, and what did you correct?" rows="3" placeholder=""></textarea><label class="l" for="t-r2">My 30-day plan: one weekly use, one setting to revisit, and one feature to explore</label><textarea id="t-r2" data-t="r2" data-l="My 30-day plan: one weekly use, one setting to revisit, and one feature to explore" rows="3" placeholder=""></textarea><label class="l" for="t-r3">What question do you still have?</label><textarea id="t-r3" data-t="r3" data-l="What question do you still have?" rows="3" placeholder=""></textarea>
+<label class="fin"><input type="checkbox" data-fin="9">I finished this section<span class="vh">: Reflect and connect</span></label>
+</section>
+<section class="sec" id="performance" aria-labelledby="h10">
+<div class="h"><span class="num" aria-hidden="true">10</span><h2 id="h10">Your performance</h2></div>
+<p>This report updates as you work. Print it, or choose “Save as PDF” in the print window, and give it to your instructor if asked.</p>
+<p><strong>Name:</strong> <span id="r-name"></span><br><strong>Date:</strong> <span id="r-date"></span><br><strong>Module:</strong> 8, Extending Claude and the capstone<br><strong>Last saved:</strong> <span id="r-saved"></span></p>
+<ul class="score" id="r-tiles"></ul>
+<div class="scroll" role="region" tabindex="0" aria-label="Performance details"><table><caption>Performance details</caption><thead><tr><th scope="col">Part of the module</th><th scope="col">Result</th><th scope="col">Details</th></tr></thead><tbody id="r-rows"></tbody></table></div>
+<h3>Your written work</h3><div id="r-work"></div>
+<div class="acts" style="margin-top:1.5rem"><button type="button" class="btn" data-do="report">Print my performance</button><button type="button" data-do="notes">Print the whole lesson</button><button type="button" data-do="save">Save my work to a file</button></div>
+<p class="ponly">Instructor initials: ____________ &nbsp; Date reviewed: ____________</p>
+</section>
+<section class="after" aria-labelledby="h-next"><h2 id="h-next">Next steps</h2><ul class="next">
+<li><h3>Activity 8</h3><p>Showcase and 30-day plan. Use what you practiced here with the real Claude.</p><a class="btn" href="activity08.html">Open Activity 8<span class="vh">: Showcase and 30-day plan</span></a></li>
+<li><h3>Lab 8</h3><p>Capstone: complete your own task. A longer hands-on session.</p><a class="btn" href="lab08.html">Open Lab 8<span class="vh">: Capstone: complete your own task</span></a></li>
+
+<li><h3>Course home</h3><p>See all modules, activities, labs, and outcomes.</p><a class="btn" href="index.html">Go to course home</a></li></ul>
+<h2 style="margin-top:2.5rem" id="refs">References</h2><p>Claude’s menus and models change often. These pages were checked on December 21, 2026. If your screen differs, trust the current page.</p>
+<ul><li>Anthropic. (2026). <a href="https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities"><em>Use connectors to extend Claude’s capabilities</em></a>. Claude Help Center.</li><li>Anthropic. (2026). <a href="https://support.claude.com/en/articles/17740565-manage-plugins-skills-and-connectors-from-one-plugins-page"><em>Manage plugins, skills, and connectors from one Plugins page</em></a>. Claude Help Center.</li><li>Anthropic. (2026). <a href="https://claude.com/docs/cowork/scheduled-tasks"><em>Schedule recurring tasks</em></a>. Claude documentation.</li></ul></section>
+</div></div></main>
+<footer class="site"><div class="wrap"><div><p class="title">Getting Started with Claude</p><p>Module 8 of 8: Extending Claude and the capstone</p></div><div><p>Moraine Valley Community College</p><p>Department: Continuing Education [VERIFY]</p></div><div><p><a href="index.html">Course home</a></p><p><a href="index.html#accessibility">Accessibility and accommodations</a></p></div></div></footer>
+<dialog id="gate" aria-labelledby="g-h"><div class="in"><h2 id="g-h">Module 8: Extending Claude and the capstone</h2>
+<div class="resume" id="g-resume" hidden><p>Saved work was found for <strong id="g-old"></strong>.</p><button type="button" id="g-cont">Continue this work</button></div>
+<form id="g-form" novalidate><p>Enter your name and today’s date to start. They appear on your performance report.</p>
+<label class="l" for="g-name">Your name</label><input type="text" id="g-name" maxlength="60" autocomplete="off" required aria-describedby="g-err">
+<label class="l" for="g-date">Date</label><input type="date" id="g-date" required aria-describedby="g-err">
+<p id="g-warn" hidden style="margin-top:.8rem"><strong>Starting new clears the page.</strong> It erases the work saved in this browser for <span id="g-who"></span>. To keep that work, save it to a file first.</p>
+<p id="g-err" role="alert" style="color:var(--bad-ink);font-weight:700;margin:.6rem 0 0"></p>
+<div class="acts"><button type="submit" class="btn" id="g-go">Start Module 8</button><button type="button" class="btn" style="background:var(--bg);color:var(--link)" data-do="open">Open a saved file</button><button type="button" class="btn" style="background:var(--bg);color:var(--link)" id="g-cancel" data-do="cancel" hidden>Cancel</button></div></form>
+<p style="font-size:.95rem;margin:1rem 0 0">Your work stays in this browser. Nothing is sent to the college or to Anthropic.</p></div></dialog>
+<input type="file" id="file" accept=".json,application/json" hidden aria-label="Choose a saved work file">
+<div class="toast" id="toast" role="status"></div>
+<noscript><p class="wrap"><strong>Turn on JavaScript to use the interactive parts of this lesson.</strong> You can still read the teaching sections.</p></noscript>
+<script>
+/* Lesson content used by the interactive parts */
+const L={"n":8,"practice":{"c1":{"q":"What is the main difference between a connector and a skill?","c":[["A connector reaches another service, and a skill teaches a way of working","One gives access. The other gives know-how.",1],["A connector is free, and a skill always costs extra","Cost is not what separates them."],["A connector works on phones, and a skill works on computers","The device is not the difference."]]},"c2":{"q":"Which permission is safest for an action that sends email in your name?","c":[["No setting is needed, because Claude never sends email","Some connectors can take actions such as sending."],["Always ask","You see each message before it goes out.",1],["Always allow","A wrong message could be sent before you notice."]]},"c3":{"q":"What did Dev do well when he decided not to connect his email?","c":[["He avoided all possible mistakes in the letter","He still has to check the facts."],["He saved money, because connectors are expensive","Cost was not his reason. Access was."],["He gave Claude only what the task needed","The letter did not require access to his inbox.",1]]},"c4":{"q":"Which is the strongest final check?","c":[["Asking Claude whether the date looks right","Claude may repeat its own mistake."],["Comparing the date in the letter with the plumber’s notice","It uses a reliable source outside the chat.",1],["Reading the letter twice to see if it sounds right","Smooth writing can still contain a wrong date."]]}},"quiz":[{"q":"Which one runs a request at 7 a.m. each weekday without you asking?","o":1,"c":[["A skill","A skill describes how to do something, not when."],["A scheduled task","Running at a set time is its purpose.",1],["A connector","A connector gives access, not timing."]]},{"q":"What might a plugin contain?","o":1,"c":[["The answers to every question","Nothing contains that, and you should still check results."],["A new computer screen for Claude","A plugin is software you add to Claude."],["Skills and connectors packaged together","A plugin can bundle both.",1]]},{"q":"What should you find out before you connect your file drive?","o":2,"c":[["How many files other people keep in theirs","Their files do not affect your decision."],["Which color theme the drive uses","Appearance has nothing to do with access."],["What Claude could read and change, and how to disconnect it","Those facts tell you the risk and the way out.",1]]},{"q":"A connector is set to “Always allow” for deleting files. What is the concern?","o":2,"c":[["A mistake could remove files without your approval","Choose “Always ask” or “Blocked” for actions that are hard to undo.",1],["The files will become public","Deleting is the risk here, not publishing."],["Claude will run more slowly","Speed is not the issue."]]},{"q":"What is the best first step in planning a task with Claude?","o":3,"c":[["Decide what you need and who will use it","The purpose shapes the prompt, the model, and the checks.",1],["Connect every service you own","Connect only what a task needs."],["Choose the most capable model","You cannot judge the model until you know the task."]]},{"q":"When should you do the final fact check?","o":4,"c":[["Before the first draft exists","There is nothing to check yet."],["After the last revision and before sharing","Later edits can add errors, so check the final version.",1],["After people have received it","By then, a mistake has already spread."]]},{"q":"Your capstone includes a phone number that Claude supplied. How should you verify it?","o":4,"c":[["Look it up on the organization’s official website","An official source outside the chat is the right check.",1],["Check that it has ten digits","A wrong number can have ten digits too."],["Ask Claude to repeat the number","Repeating it does not prove that it is right."]]},{"q":"Which reflection shows the most useful thinking?","o":5,"c":[["“Claude was amazing, and I would not change one thing about the way I did it.”","It gives you nothing to build on."],["“It did not work very well this time, so I will probably not use it again.”","It does not say what failed or how to fix it."],["“Claude gave me a clear outline, but I had to correct two dates. Next time I will attach the schedule.”","It names what helped, what went wrong, and what will change.",1]]}],"decide":{"pick":[{"t":"Rosa wants Claude to look at her work calendar and suggest a free hour.","o":[["Connector","Right. The calendar is another service, and a connector links to it.",1],["Skill","A skill teaches a method. It does not reach her calendar."],["Scheduled task","She needs this now, not on a schedule."],["None needed","Claude cannot see her calendar without a link. She could also type in her schedule."]]},{"t":"Ben’s team writes incident reports the same way every time, in seven steps.","o":[["Connector","He is not trying to reach another service."],["Skill","Right. A skill captures a repeatable way of working.",1],["Scheduled task","Incidents do not happen on a schedule."],["None needed","He could paste the steps each time, but a skill saves the repetition."]]},{"t":"Ines wants a ready-made package for bookkeeping, with both the know-how and the links.","o":[["Connector","That gives only the link."],["Skill","That gives only the know-how."],["Plugin","Right. A plugin can bundle skills and connectors.",1],["None needed","She could work by hand, but she asked for a ready-made package."]]},{"t":"Paul wants a summary of industry news every Monday at 8 a.m. He has a paid plan.","o":[["Connector","He needs timing, not a link to a private service."],["Skill","A skill does not run by itself at a set time."],["Scheduled task","Right. It runs his request on a schedule.",1],["None needed","He would have to remember to ask every Monday."]]},{"t":"Lena wants to shorten a letter that she has already pasted into a chat.","o":[["Connector","Everything Claude needs is already in the chat."],["Skill","This is a one-time edit."],["Plugin","A bundle is far more than she needs."],["None needed","Right. A plain chat does this well. Start simple.",1]]}]},"tour":{},"missions":{"pick":[1,2,3,4,5],"perm":[1,2,3,4]},"exNames":{"pick":"Which extension fits","perm":"Permissions"},"activity":{"kind":"order","title":"Put the capstone in order","scene":"Dev wrote each step of his capstone on a card, and then he dropped the cards.","task":"use the arrow buttons to put the seven steps in a sensible order, then check your work.","win":"You have a workflow you can use for almost any task.","start":[3,0,5,1,6,2,4],"items":[["Name the task and who it is for","Everything else depends on knowing what you want and for whom."],["Gather the background and remove private details","You need clean, permitted material before you write the prompt."],["Choose a model and an effort level","Once you know the task and the material, you can judge how hard it is."],["Write and send a four-part prompt","Now you have the task, the background, and the model."],["Revise the draft with specific requests","Improve the draft before you spend time on a final check."],["Check the facts against a reliable source","Check after the last revision, because edits can introduce errors."],["Share it with the right people","Share only after the final version has been checked."]]},"terms":[["Connector","A link between Claude and another service, such as email or a calendar."],["Skill","Saved instructions that teach Claude a repeatable way to do a task."],["Plugin","A package that can bundle skills and connectors."],["Scheduled task","A request Claude runs at a set time. It needs a paid plan."],["Permission","A rule for whether Claude may take an action, and whether it must ask first."],["Disconnect","To end the link between Claude and a service."],["Capstone","A final project that uses everything you have learned."],["Workflow","The steps of a task, in order."],["Disclosure","Telling people that you used an AI tool, and how."],["Reflection","Looking back at what worked and what you would change."]]};
+L.custom=[function(A){const acts=['Read messages','Draft a reply','Send a message','Delete a message'],opts=['Always allow','Always ask','Blocked'],out=A.$('#permout');
+ const T=[['Claude can read messages whenever it helps with a request. Your inbox may hold private messages from other people.','Claude checks with you before it reads.','Claude cannot read your messages, so it cannot help with your inbox.'],['Drafts appear without a prompt. A draft goes nowhere until it is sent.','You approve each draft before Claude writes it.','Claude cannot write drafts in your email.'],['Risky. A message could go out in your name before you read it.','You see each message before it goes out.','Claude cannot send. You can still copy a draft and send it yourself.'],['Risky. A mistake could remove something you need.','You approve each deletion. Read carefully before you agree.','Claude cannot delete anything. This is a safe choice.']];
+ const st=()=>A.S.x.perm||(A.S.x.perm={});
+ acts.forEach((a,i)=>A.$('#perms').append(A.el('fieldset',{class:'row'},A.el('legend',{},a),A.el('div',{class:'pills'},...opts.map((o,k)=>A.el('label',{class:'opt'},A.el('input',{type:'radio',name:'perm'+i,value:k,onchange:()=>{st()[i]=k;st().last=i;draw(true)}}),o))))));
+ const draw=live=>{const s=st();acts.forEach((_,i)=>A.$$('input[name="perm'+i+'"]').forEach((r,k)=>r.checked=s[i]===k));const set=[0,1,2,3].filter(i=>s[i]!=null);
+  if(!set.length){out.innerHTML='<h4>What could happen</h4><p>Choose a permission to see its effect.</p>';if(live)A.save();return}
+  const l=s.last,risk=(s[2]===0?1:0)+(s[3]===0?1:0);out.innerHTML='<h4>'+acts[l]+': '+opts[s[l]]+'</h4><p>'+T[l][s[l]]+'</p>'+(set.length===4?'<p><strong>Your setup: '+(risk?'✗ Risky. Change any action that can send or delete.':s[0]===2?'Very safe, but Claude cannot read the inbox, so the connector does little.':'✓ Cautious and useful. You approve anything that cannot be undone.')+'</strong></p>':'<p>Set all four actions to see a summary.</p>');
+  if(live){if(set.length===4&&[0,1,2,3].every(i=>s[i]===0))A.mission('perm',0);if(s[2]===1)A.mission('perm',1);if(s[3]===2)A.mission('perm',2);if(set.length===4&&!risk&&s[0]!==2)A.mission('perm',3);A.save()}};
+ A.onRender(()=>draw(false))},
+function(A){const L=['I checked every name, date, and number against a source outside the chat.','I removed private information.','The result answers the need I named in Module 1.','A first-time reader would understand it.','Headings, contrast, and link text are clear.','I know who can open it, and I chose that on purpose.'],box=A.$('#final'),out=A.el('p',{class:'fb','aria-live':'polite'});
+ const s=()=>A.S.x.fin||(A.S.x.fin={}),f=A.el('fieldset',{},A.el('legend',{},'Final checklist for my capstone'));
+ L.forEach((t,i)=>f.append(A.el('label',{class:'opt'},A.el('input',{type:'checkbox',onchange:e=>{s()[i]=e.target.checked;draw();A.save()}}),t)));box.append(f,out);
+ const draw=()=>{const n=L.filter((_,i)=>s()[i]).length;A.$$('input',f).forEach((c,i)=>c.checked=!!s()[i]);out.className='fb'+(n===L.length?' ok':'');out.textContent=n===L.length?'✓ All six checks are done. Your capstone is ready to share.':n+' of '+L.length+' checks done.'};A.onRender(draw)}];
+</script>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const el=(tag,attrs={},...kids)=>{const e=document.createElement(tag);for(const[k,v]of Object.entries(attrs)){if(k==="html")e.innerHTML=v;else if(k.startsWith("on"))e.addEventListener(k.slice(2),v);else if(v===true)e.setAttribute(k,"");else if(v!==false&&v!=null)e.setAttribute(k,v)}e.append(...kids);return e};
+const KEY="claude-workshop-lesson"+String(L.n).padStart(2,"0")+"-progress";
+const FINISH=9;
+const blank=(name="",date="")=>({v:1,lesson:L.n,name,date,started:name?new Date().toISOString():"",saved:"",done:{},p:{},m:{},act:{},quiz:{pick:{},tries:0,first:null,best:null,last:null,shown:false},f:{},t:{},x:{}});
+let S=blank(),timer;
+const renders=[];
+const read=()=>{try{const d=JSON.parse(localStorage.getItem(KEY));return valid(d)?d:null}catch(e){return null}};
+const plain=o=>o&&typeof o==="object"&&!Array.isArray(o);
+const valid=d=>plain(d)&&d.v===1&&d.lesson===L.n&&typeof d.name==="string"&&d.name&&typeof d.date==="string"&&["done","p","m","act","quiz","f","t","x"].every(k=>plain(d[k]))&&plain(d.quiz.pick);
+const say=m=>{const t=$("#toast");t.textContent=m;clearTimeout(timer);timer=setTimeout(()=>t.textContent="",5000)};
+const time=()=>new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});
+const save=()=>{if(!S.name)return;S.saved=new Date().toISOString();let ok=true;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){ok=false}
+  $("#saved").textContent=ok?"Saved in this browser at "+time()+".":"This browser is blocking storage. Use Save my work to keep a file.";stats()};
+const niceDate=d=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(d);return m?new Date(+m[1],m[2]-1,+m[3]).toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"}):d};
+const fb=(box,ok,text)=>{box.className="fb "+(ok?"ok":"no");box.innerHTML="<strong>"+(ok?"✓ Correct.":"✗ Not quite.")+"</strong> "+text};
+const clearFb=box=>{box.className="fb";box.textContent=""};
+
+/* Theme: same key and attribute as index.html */
+const root=document.documentElement,theme=$("#theme");
+const setTheme=d=>{root.dataset.mode=d?"dark":"light";theme.setAttribute("aria-pressed",d)};
+setTheme(root.dataset.mode==="dark");
+theme.addEventListener("click",()=>{setTheme(root.dataset.mode!=="dark");try{localStorage.setItem("theme",root.dataset.mode)}catch(e){}});
+
+/* Section checkboxes */
+$$("[data-fin]").forEach(b=>{b.addEventListener("change",()=>{S.done[b.dataset.fin]=b.checked;save()});renders.push(()=>b.checked=!!S.done[b.dataset.fin])});
+
+/* Saved text boxes */
+$$("[data-t]").forEach(b=>{b.addEventListener("input",()=>{S.t[b.dataset.t]=b.value;save()});renders.push(()=>b.value=S.t[b.dataset.t]||"")});
+
+/* Explorer missions */
+const missions=id=>S.m[id]||(S.m[id]=[]);
+const drawMissions=()=>$$("[data-mis]").forEach(u=>[...u.children].forEach((li,i)=>{const y=!!missions(u.dataset.mis)[i];li.className=y?"y":"";$(".vh",li).textContent=y?"Done: ":"To do: "}));
+const mission=(id,i)=>{if(!missions(id)[i]){missions(id)[i]=true;drawMissions();const n=L.missions[id].filter((_,k)=>missions(id)[k]).length;say("Mission complete: "+n+" of "+L.missions[id].length+".")}save()};
+renders.push(drawMissions);
+
+/* Practice questions */
+$$("[data-practice]").forEach(box=>{const id=box.dataset.practice,q=L.practice[id],name="p-"+id;
+  const out=el("div",{class:"fb","aria-live":"polite"});
+  const set=el("fieldset",{},el("legend",{html:q.q}));
+  q.c.forEach((c,i)=>set.append(el("label",{class:"opt"},el("input",{type:"radio",name,value:i,onchange:()=>{const s=S.p[id]||(S.p[id]={tries:0});s.pick=i;s.tries++;if(s.tries===1)s.first=!!c[2];s.ok=!!c[2]||!!s.ok;fb(out,!!c[2],c[1]);save()}}),el("span",{html:c[0]}))));
+  box.append(el("h3",{},"Quick check"),el("p",{},"Your task: choose the best answer. You can try as often as you like."),set,out);
+  renders.push(()=>{const s=S.p[id];$$("input",set).forEach((r,i)=>r.checked=!!s&&s.pick===i);if(s&&q.c[s.pick])fb(out,!!q.c[s.pick][2],q.c[s.pick][1]);else clearFb(out)});
+});
+
+/* Decision explorer: one case at a time */
+$$("[data-decide]").forEach(box=>{const id=box.dataset.decide,D=L.decide[id];
+  const head=el("p",{class:"goal"}),count=el("p",{class:"line"}),opts=el("div",{class:"pills",role:"group"}),out=el("div",{class:"fb","aria-live":"polite"});
+  const nav=el("div",{class:"acts",style:"margin-top:1rem"},el("button",{type:"button",onclick:()=>go(-1)},"Previous case"),el("button",{type:"button",onclick:()=>go(1)},"Next case"));
+  const at=()=>S.x[id]||(S.x[id]={i:0,pick:{}});
+  const go=n=>{const s=at();s.i=(s.i+n+D.length)%D.length;draw();save()};
+  const draw=()=>{const s=at(),c=D[s.i];count.textContent="Case "+(s.i+1)+" of "+D.length;head.innerHTML=c.t;opts.setAttribute("aria-label","Choices for case "+(s.i+1));
+    opts.replaceChildren(...c.o.map((o,k)=>el("button",{type:"button","aria-pressed":String(s.pick[s.i]===k),onclick:e=>{s.pick[s.i]=k;[...opts.children].forEach((b,j)=>b.setAttribute("aria-pressed",String(j===k)));fb(out,!!o[2],o[1]);if(o[2])mission(id,s.i);else save()}},o[0])));
+    const p=c.o[s.pick[s.i]];p?fb(out,!!p[2],p[1]):clearFb(out)};
+  box.append(count,head,opts,out,nav);renders.push(draw);
+});
+
+/* Tour explorer: find the right control */
+$$("[data-tour]").forEach(box=>{const id=box.dataset.tour,T=L.tour[id],goal=$(".goal",box),panel=$(".panel",box),bs=$$("[data-k]",box);
+  const next=()=>T.goals.findIndex((_,i)=>!missions(id)[i]);
+  const ask=()=>{const i=next();goal.textContent=i<0?"All found. Keep selecting items to review them.":"Find it: "+T.goals[i][0]};
+  bs.forEach(b=>b.addEventListener("click",()=>{const k=b.dataset.k,it=T.items[k],i=next();bs.forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+    const right=i>=0&&T.goals[i][1]===k;
+    panel.innerHTML="<h4>"+it[0]+"</h4>"+(i>=0?"<p><strong>"+(right?"✓ Correct, that is the one.":"✗ Not this one. Here is what it does, then keep looking.")+"</strong></p>":"")+"<p>"+it[1]+"</p>";
+    if(right)mission(id,i);ask()}));
+  renders.push(()=>{bs.forEach(x=>x.setAttribute("aria-pressed","false"));panel.innerHTML="<h4>What it does</h4><p>Select any item on the practice screen to read about it here.</p>";ask()});
+});
+
+/* Main activity: sort, spot, or order */
+const act=$("#act"),A=L.activity,actOut=el("div",{class:"fb","aria-live":"polite"});
+if(A.kind==="sort"){
+  const rows=A.items.map((it,i)=>{const out=el("div",{class:"fb"});const f=el("fieldset",{class:"row"},el("legend",{html:it[0]}),el("div",{class:"pills"},...A.bins.map((b,k)=>el("label",{class:"opt"},el("input",{type:"radio",name:"a"+i,value:k,onchange:()=>{(S.act.pick||(S.act.pick={}))[i]=k;clearFb(out);save()}}),b))),out);act.append(f);return{f,out}});
+  const check=quiet=>{const p=S.act.pick||{};let n=0;rows.forEach((r,i)=>{if(p[i]==null){r.out.className="fb no";r.out.textContent="Choose an answer for this one.";return}const ok=p[i]===A.items[i][1];n+=ok;fb(r.out,ok,A.items[i][2])});
+    if(!quiet){S.act.tries=(S.act.tries||0)+1;S.act.score=n;S.act.best=Math.max(S.act.best||0,n);S.act.checked=true;save()}
+    actOut.className="fb "+(n===A.items.length?"ok":"no");actOut.textContent=n+" of "+A.items.length+" correct."+(n===A.items.length?" Well done.":" Read the feedback, change your answers, and check again.")};
+  act.append(el("div",{class:"acts"},el("button",{type:"button",class:"btn",onclick:()=>check()},"Check my answers"),el("button",{type:"button",onclick:()=>{S.act={best:S.act.best,tries:S.act.tries};drawA();save()}},"Clear answers")),actOut);
+  const drawA=()=>{const p=S.act.pick||{};rows.forEach((r,i)=>{$$("input",r.f).forEach((x,k)=>x.checked=p[i]===k);clearFb(r.out)});clearFb(actOut);if(S.act.checked)check(true)};renders.push(drawA);
+}
+if(A.kind==="spot"){
+  const total=A.items.filter(x=>x[1]).length,box=el("div",{class:"passage"});
+  const bs=A.items.map((it,i)=>{const b=el("button",{type:"button",onclick:()=>{const h=S.act.hit||(S.act.hit={});if(!(i in h))S.act.tries=(S.act.tries||0)+1;h[i]=!!it[1];draw();fb(actOut,!!it[1],it[2]);if(it[1])actOut.append(" You have found "+found()+" of "+total+".");S.act.best=Math.max(S.act.best||0,found());save()}},it[0]);box.append(b," ");return b});
+  const found=()=>Object.values(S.act.hit||{}).filter(Boolean).length;
+  const draw=()=>bs.forEach((b,i)=>{const h=(S.act.hit||{})[i];b.className=h===true?"hit":h===false?"miss":"";b.setAttribute("aria-label",(h===true?"Problem found: ":h===false?"Checked, no problem: ":"")+b.textContent)});
+  act.append(box,actOut,el("div",{class:"acts",style:"margin-top:1rem"},el("button",{type:"button",onclick:()=>{S.act={best:S.act.best,tries:S.act.tries};draw();clearFb(actOut);save()}},"Start this activity again")));
+  renders.push(()=>{draw();clearFb(actOut)});
+}
+if(A.kind==="order"){
+  const list=el("ol",{class:"order"}),seq=()=>S.act.seq||(S.act.seq=A.start.slice());
+  const move=(i,d)=>{const s=seq(),j=i+d;if(j<0||j>=s.length)return;[s[i],s[j]]=[s[j],s[i]];S.act.checked=false;draw();clearFb(actOut);const b=$$("li",list)[j].querySelectorAll("button")[d<0?0:1];(b.disabled?b.parentElement.querySelector("button:not(:disabled)"):b).focus();actOut.textContent="Moved to position "+(j+1)+".";save()};
+  const draw=()=>{list.replaceChildren(...seq().map((k,i)=>el("li",{},el("span",{class:"p"},String(i+1)),el("span",{html:A.items[k][0]}),el("span",{},el("button",{type:"button",disabled:i===0,"aria-label":"Move up: "+A.items[k][0],onclick:()=>move(i,-1)},"↑"),el("button",{type:"button",disabled:i===A.items.length-1,"aria-label":"Move down: "+A.items[k][0],onclick:()=>move(i,1)},"↓")))))};
+  act.append(list,el("div",{class:"acts"},el("button",{type:"button",class:"btn",onclick:()=>{const s=seq(),n=s.filter((k,i)=>k===i).length,ok=n===s.length;S.act.tries=(S.act.tries||0)+1;S.act.score=n;S.act.best=Math.max(S.act.best||0,n);const w=s.findIndex((k,i)=>k!==i);fb(actOut,ok,ok?A.win:n+" of "+s.length+" steps are in place. Look at position "+(w+1)+". "+A.items[w][1]);save()}},"Check my order"),el("button",{type:"button",onclick:()=>{S.act={best:S.act.best,tries:S.act.tries};draw();clearFb(actOut);save()}},"Start this activity again")),actOut);
+  renders.push(()=>{draw();clearFb(actOut)});
+}
+const actTotal=A.kind==="spot"?A.items.filter(x=>x[1]).length:A.items.length;
+
+/* Flip cards */
+const flips=L.terms.map((t,i)=>{const b=el("button",{type:"button",class:"flip","aria-pressed":"false",onclick:()=>{flip(i,b.getAttribute("aria-pressed")!=="true");S.f[i]=true;save()}},el("b",{},t[0]),el("small",{},"Select to see the definition"),el("span",{hidden:true},t[1]));return b});
+const flip=(i,on)=>{const b=flips[i];b.setAttribute("aria-pressed",String(on));$("small",b).hidden=on;$("span",b).hidden=!on;allBtn()};
+const all=$("#all"),allBtn=()=>{const on=flips.every(b=>b.getAttribute("aria-pressed")==="true");all.setAttribute("aria-pressed",String(on))};
+$("#flips").append(...flips);
+all.addEventListener("click",()=>{const on=all.getAttribute("aria-pressed")!=="true";flips.forEach((_,i)=>{flip(i,on);if(on)S.f[i]=true});save()});
+renders.push(()=>flips.forEach((_,i)=>flip(i,false)));
+
+/* Self-check quiz */
+const quiz=$("#quiz"),qOut=$("#q-out");
+const qs=L.quiz.map((q,i)=>{const note=el("div"),set=el("fieldset",{class:"q"},el("legend",{html:(i+1)+". "+q.q}));
+  q.c.forEach((c,k)=>set.append(el("label",{class:"opt"},el("input",{type:"radio",name:"q"+i,value:k,onchange:()=>{S.quiz.pick[i]=k;save()}}),el("span",{html:c[0]}))));set.append(note);quiz.append(set);return{set,note}});
+const showQuiz=()=>{let n=0;L.quiz.forEach((q,i)=>{const p=S.quiz.pick[i],ok=p!=null&&!!q.c[p][2];n+=ok;const box=el("div",{class:"fb"});
+    fb(box,ok,"This question checks objective "+q.o+".");
+    qs[i].note.replaceChildren(box,el("ul",{class:"why"},...q.c.map(c=>el("li",{html:"<strong>"+(c[2]?"✓ Right answer: ":"✗ ")+c[0]+"</strong> "+c[1]}))))});return n};
+$("#q-go").addEventListener("click",()=>{const miss=L.quiz.map((_,i)=>i).filter(i=>S.quiz.pick[i]==null);
+  if(miss.length){qOut.className="fb no";qOut.textContent="Answer every question first. Still open: "+miss.map(i=>i+1).join(", ")+".";return}
+  const n=showQuiz(),z=S.quiz;z.tries++;z.last=n;if(z.first==null)z.first=n;z.best=Math.max(z.best||0,n);z.shown=true;save();score()});
+const score=()=>{const n=S.quiz.last,t=L.quiz.length;qOut.className="fb "+(n/t>=.75?"ok":"no");qOut.textContent="You scored "+n+" of "+t+" ("+Math.round(100*n/t)+"%). The reason for every choice is shown under each question. "+(n===t?"Excellent work.":"Review the ones you missed, then try again.")};
+const wipeQuiz=()=>{$$("input",quiz).forEach(r=>r.checked=false);qs.forEach(q=>q.note.replaceChildren());clearFb(qOut)};
+$("#q-clear").addEventListener("click",()=>{S.quiz.pick={};S.quiz.shown=false;wipeQuiz();qOut.textContent="Answers cleared. Your best score is kept.";save()});
+renders.push(()=>{wipeQuiz();L.quiz.forEach((_,i)=>{const r=$$("input",qs[i].set)[S.quiz.pick[i]];if(r)r.checked=true});if(S.quiz.shown){showQuiz();score()}});
+
+/* Progress and performance report */
+const count=()=>{const pt=Object.keys(L.practice),mt=Object.entries(L.missions).flatMap(([k,a])=>a.map((_,i)=>[k,i]));
+  return{sec:Object.values(S.done).filter(Boolean).length,pOk:pt.filter(k=>S.p[k]&&S.p[k].ok).length,pFirst:pt.filter(k=>S.p[k]&&S.p[k].first).length,pAll:pt.length,mOk:mt.filter(([k,i])=>(S.m[k]||[])[i]).length,mAll:mt.length,cards:Object.keys(S.f).length}};
+const stats=()=>{const c=count(),pct=Math.round(100*c.sec/FINISH);
+  $$(".pm i").forEach(i=>i.style.width=pct+"%");$("#top-meter").setAttribute("aria-valuenow",pct);
+  $("#prog").textContent=c.sec+" of "+FINISH+" sections done";
+  $$(".road [data-s]").forEach(a=>{const y=!!S.done[a.dataset.s];a.classList.toggle("is",y);$(".n",a).textContent=y?"✓":a.dataset.s;$(".vh",a).textContent=y?" (finished)":""});
+  $("#who").textContent=S.name?S.name+", "+niceDate(S.date):"No participant yet";
+  $("#r-name").textContent=S.name||"Not entered";$("#r-date").textContent=niceDate(S.date)||"Not entered";
+  $("#r-saved").textContent=S.saved?new Date(S.saved).toLocaleString("en-US",{dateStyle:"long",timeStyle:"short"}):"Not saved yet";
+  const z=S.quiz,t=L.quiz.length,best=S.act.best||0;
+  const tiles=[[c.sec+" of "+FINISH,"sections finished"],[z.best==null?"Not taken":Math.round(100*z.best/t)+"%","best self-check score"],[best+" of "+actTotal,"best activity score"],[c.mOk+" of "+c.mAll,"explorer missions"]];
+  $("#r-tiles").replaceChildren(...tiles.map(x=>el("li",{},el("b",{},x[0]),x[1])));
+  const rows=[["Quick checks answered correctly",c.pOk+" of "+c.pAll,c.pFirst+" correct on the first try"],["Self-check",z.best==null?"Not taken":z.best+" of "+t+" (best)",z.tries?"First score "+z.first+" of "+t+"; "+z.tries+(z.tries===1?" attempt":" attempts"):"No attempts yet"],["Activity: "+A.title,best+" of "+actTotal,(S.act.tries||0)+(A.kind==="spot"?" sentences checked":" checks")],["Explorer missions",c.mOk+" of "+c.mAll,Object.entries(L.missions).map(([k,a])=>L.exNames[k]+": "+a.filter((_,i)=>(S.m[k]||[])[i]).length+" of "+a.length).join("; ")],["Key terms reviewed",c.cards+" of "+L.terms.length,"Flip cards opened"]];
+  $("#r-rows").replaceChildren(...rows.map(r=>el("tr",{},el("th",{scope:"row"},r[0]),el("td",{},r[1]),el("td",{},r[2]))));
+  const work=$$("[data-t]").filter(b=>b.value.trim()).map(b=>el("div",{class:"work"},el("h4",{},b.dataset.l),el("p",{},b.value.trim())));
+  $("#r-work").replaceChildren(...(work.length?work:[el("p",{},"Nothing written yet. Text you type in this module appears here.")]))};
+
+/* Print, save to a file, open a file */
+const print=kind=>{document.body.dataset.print=kind;window.print()};
+let was;
+addEventListener("beforeprint",()=>{was=root.dataset.mode;root.dataset.mode="light";stats()});
+addEventListener("afterprint",()=>{root.dataset.mode=was;delete document.body.dataset.print});
+const slug=s=>s.normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^\w]+/g,"-").replace(/^-|-$/g,"")||"participant";
+const saveFile=()=>{save();const a=el("a",{href:URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:"application/json"})),download:"module-"+L.n+"-"+slug(S.name)+"-"+S.date+".json"});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5e3);say("Your work was saved to a file in your Downloads folder.")};
+const openFile=async f=>{try{const d=JSON.parse(await f.text());if(!valid(d))throw 0;S={...blank(),...d};begin("Opened saved work for "+S.name+".")}catch(e){const m="That file is not saved work from Module "+L.n+". Choose a file that starts with module-"+L.n+".";gate.open?$("#g-err").textContent=m:say(m)}};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-do]");if(!b)return;({report:()=>print("report"),notes:()=>print("notes"),save:saveFile,open:()=>$("#file").click(),fresh:()=>showGate(true),cancel:()=>gate.close()})[b.dataset.do]()});
+$("#file").addEventListener("change",e=>{const f=e.target.files[0];e.target.value="";if(f)openFile(f)});
+
+/* Start screen: name and date, and a clean page for each participant */
+const gate=$("#gate"),gName=$("#g-name"),gDate=$("#g-date");
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const begin=msg=>{if(gate.open)gate.close();renders.forEach(f=>f());save();window.scrollTo(0,0);$("#main").focus({preventScroll:true});say(msg)};
+const showGate=active=>{const old=active?null:read();gName.value="";gDate.value=today();$("#g-err").textContent="";
+  $("#g-resume").hidden=!old;if(old){$("#g-old").textContent=old.name+", "+niceDate(old.date);$("#g-go").textContent="Start as a new participant"}else $("#g-go").textContent="Start Module "+L.n;
+  $("#g-warn").hidden=!(old||active);$("#g-who").textContent=old?old.name:S.name;$("#g-cancel").hidden=!active;gate.showModal();(old?$("#g-cont"):gName).focus()};
+gate.addEventListener("cancel",e=>{if(!S.name)e.preventDefault()});
+gate.addEventListener("keydown",e=>{if(e.key==="Escape"&&!S.name)e.preventDefault()});
+$("#g-cont").addEventListener("click",()=>{const d=read();if(d){S={...blank(),...d};begin("Welcome back, "+S.name+".")}});
+$("#g-form").addEventListener("submit",e=>{e.preventDefault();const n=gName.value.trim();if(!n||!gDate.value){$("#g-err").textContent=!n?"Enter your name to start.":"Enter the date to start.";(!n?gName:gDate).focus();return}S=blank(n,gDate.value);begin("Welcome, "+n+". Your page is ready.")});
+
+const api={get S(){return S},$,$$,el,mission,save,fb,clearFb,say,onRender:f=>renders.push(f)};
+L.custom.forEach(f=>f(api));
+renders.forEach(f=>f());stats();showGate(false);
+}
+</script>
+</body>
+</html>
