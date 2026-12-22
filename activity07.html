@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230047ab'/%3E%3Cpath d='M8 23L24 9M17 9h7v7' stroke='%23fff' stroke-width='3.5' fill='none'/%3E%3C/svg%3E">
+<title>Activity 7: Artifact gallery review | Getting Started with Claude</title>
+<meta name="description" content="Graded activity for Module 7 of Getting Started with Claude: Artifact gallery review.">
+<style>
+:root{color-scheme:light;--bg:#fff;--soft:#eef3fb;--ink:#17233a;--mute:#4a5872;--line:#c3cfe2;--edge:#6d7d99;--link:#0047ab;--btn:#0047ab;--btn-ink:#fff;--hero:#0047ab;--foot:#0b2550;--ok:#e3f5ed;--ok-line:#00704a;--ok-ink:#00583a;--bad:#fdecea;--bad-line:#b3261e;--bad-ink:#8c1d18;--focus:#0047ab;
+--start:#2e7d32;--start-bg:#e8f5e9;--start-fill:#43a047;--prompts:#1565c0;--prompts-bg:#e6f1fc;--prompts-fill:#1976d2;--settings:#b03e00;--settings-bg:#fdeee4;--settings-fill:#e65100;--create:#7b1fa2;--create-bg:#f6eafa;--create-fill:#7b1fa2}
+[data-mode=dark]{color-scheme:dark;--bg:#0e1626;--soft:#17233a;--ink:#e9eef8;--mute:#b4c0d6;--line:#33435f;--edge:#8495b3;--link:#9cc3ff;--btn:#9cc3ff;--btn-ink:#0b1a33;--hero:#00327a;--foot:#091020;--ok:#0d3328;--ok-line:#4fd3a2;--ok-ink:#a5ecd0;--bad:#3d1a18;--bad-line:#ff9a90;--bad-ink:#ffc9c3;--focus:#ffd166;
+--start:#8fd694;--start-bg:#16321b;--start-fill:#43a047;--prompts:#9acbfb;--prompts-bg:#12304f;--prompts-fill:#4a9ae8;--settings:#ffb685;--settings-bg:#40220f;--settings-fill:#ee6a1f;--create:#e0a9ee;--create-bg:#371c43;--create-fill:#b35fd0}
+[data-domain=start]{--d:var(--start);--db:var(--start-bg);--df:var(--start-fill)}
+[data-domain=prompts]{--d:var(--prompts);--db:var(--prompts-bg);--df:var(--prompts-fill)}
+[data-domain=settings]{--d:var(--settings);--db:var(--settings-bg);--df:var(--settings-fill)}
+[data-domain=create]{--d:var(--create);--db:var(--create-bg);--df:var(--create-fill)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:6.5rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.6 Arial,Helvetica,sans-serif;overflow-wrap:anywhere}
+h1,h2,h3,.title{font-family:Georgia,"Times New Roman",serif;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(2rem,1.4rem + 2.6vw,3.25rem);margin:0 0 .75rem;line-height:1.1}
+h2{font-size:clamp(1.5rem,1.25rem + 1.1vw,2.05rem);margin:0}
+h3{font-size:1.3rem;margin:1.75rem 0 .5rem}
+h4{font-size:1rem;margin:0 0 .4rem}
+p{margin:0 0 .85rem}
+ul,ol{margin:0 0 1rem;padding-inline-start:1.4rem}
+li{margin-bottom:.35rem}
+ul.plain,ol.plain,.facts,.chips{list-style:none;padding:0}
+a{color:var(--link);text-underline-offset:.15em}
+a:hover{text-decoration-thickness:.15em}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:3px}
+main:focus,section:focus{outline:none}
+[hidden]{display:none!important}
+.wrap{width:min(100% - 2rem,76rem);margin-inline:auto}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ic{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.skip{position:absolute;left:1rem;top:-10rem;z-index:5;background:var(--bg);padding:.6rem 1rem}
+.skip:focus{top:.6rem}
+button,.btn{font:inherit;font-size:.95rem;color:var(--ink);background:var(--bg);border:1px solid var(--edge);border-radius:6px;min-height:2.75rem;padding:.4rem .9rem;display:inline-flex;align-items:center;gap:.5rem;cursor:pointer;text-align:start}
+button:hover{background:var(--soft)}
+button[aria-pressed=true]{background:var(--btn);color:var(--btn-ink);border-color:var(--btn);font-weight:700}
+.btn{background:var(--btn);color:var(--btn-ink);border-color:var(--btn);font-weight:700;padding-inline:1.1rem;text-decoration:none}
+.btn:hover{background:var(--btn);text-decoration:underline}
+input[type=text],input[type=date],textarea,select{font:inherit;width:100%;min-height:2.75rem;padding:.5rem .75rem;border:1px solid var(--edge);border-radius:6px;background:var(--bg);color:var(--ink)}
+textarea{min-height:6rem;resize:vertical;display:block}
+label.l{font-weight:700;display:block;margin:.75rem 0 .3rem}
+.bar{background:var(--bg);border-bottom:1px solid var(--line);z-index:3}
+.bar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1rem;padding-block:.6rem}
+.bar p{margin:0}
+.name{flex:1 1 12rem}
+.bar .title{font-size:1.2rem;font-weight:700}
+.line{font-size:.875rem;color:var(--mute);line-height:1.35}
+.code{background:var(--btn);color:var(--btn-ink);font-weight:700;font-size:.875rem;padding:.3rem .7rem;border-radius:4px}
+abbr{text-decoration:none}
+.meter{height:.55rem;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--df);transition:width .4s}
+.crumb{border-bottom:1px solid var(--line);font-size:.95rem}
+.crumb .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.25rem 1.5rem;padding-block:.3rem}
+.crumb ol,.crumb ul{display:flex;flex-wrap:wrap;list-style:none;padding:0;margin:0;gap:0 .6rem}
+.crumb ul{gap:0 1.25rem}
+.crumb li{margin:0;padding:.35rem 0}
+.crumb ol li+li::before{content:"›";margin-inline-end:.6rem;color:var(--mute)}
+.crumb a{display:inline-block}
+.hero{background:var(--hero);color:#fff;padding-block:2.75rem}
+.hero .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,25rem),1fr));gap:2rem;align-items:center}
+.hero p{max-width:40rem;font-size:1.1rem}
+.hero .sub{font:italic 1.35rem/1.35 Georgia,serif}
+.hero .where{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;font-weight:700;margin-bottom:1rem;font-size:1rem}
+.hero .big{display:grid;place-items:center;width:3rem;height:3rem;border-radius:50%;background:#fff;color:#0b2550;font:700 1.5rem Georgia,serif}
+.pill{background:#fff;color:#0b2550;border-radius:4px;padding:.25rem .65rem;font-size:.92rem;font-weight:700;display:inline-flex;gap:.4rem;align-items:center}
+.facts{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
+.facts li{background:#fff;color:#0b2550;border-radius:4px;padding:.3rem .7rem;font-size:.95rem;margin:0}
+.hero h2{font:700 1rem Arial,Helvetica,sans-serif;margin-bottom:.4rem}
+.hero .out{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;padding:0;margin:0}
+.hero .out li{border:1.5px solid #fff;border-radius:4px;padding:.15rem .6rem;font-weight:700;font-size:.875rem;margin:0}
+.hero .out .c{background:#fff;color:#0047ab}
+.art{width:100%;height:auto;max-height:23rem}
+.art text{font:700 18px Georgia,serif;fill:#17233a}.art .w{fill:#fff}.art .s{font-size:15px}.art .a{font-family:Arial,Helvetica,sans-serif;font-weight:400;font-size:14px}
+.who{background:var(--ok);border-bottom:2px solid var(--ok-line)}
+.who .wrap{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;align-items:center;justify-content:space-between;padding-block:.8rem}
+.who p{margin:0;color:var(--ok-ink)}
+.who .acts,.acts{display:flex;flex-wrap:wrap;gap:.5rem}
+.shell{display:grid;grid-template-columns:16.5rem minmax(0,1fr);gap:3rem;padding-block:2.5rem 3rem;align-items:start}
+.road{position:sticky;top:6.5rem;max-height:calc(100vh - 7.5rem);overflow:auto;padding:.25rem}
+.road h2{font-size:1.2rem;margin-bottom:.5rem}
+.road ol{list-style:none;padding:0;margin:.75rem 0 0}
+.road li{margin:0}
+.road a{display:grid;grid-template-columns:1.8rem 1fr;gap:.6rem;align-items:center;padding:.35rem 0;text-decoration:none;color:var(--ink);font-size:.95rem;line-height:1.3}
+.road a:hover{text-decoration:underline}
+.road .n{display:grid;place-items:center;width:1.8rem;height:1.8rem;border-radius:50%;border:2px solid var(--d);color:var(--d);font-weight:700;font-size:.85rem}
+.road .is .n{background:var(--d);color:var(--bg)}
+.road .meter{border-radius:9px}
+.road p{font-size:.92rem;margin:.4rem 0 0}
+.sec{padding-bottom:2.5rem;margin-bottom:2.5rem;border-bottom:1px solid var(--line)}
+.sec>.h{display:grid;grid-template-columns:auto 1fr;gap:.9rem;align-items:center;margin-bottom:1.1rem}
+.num{display:grid;place-items:center;flex:none;width:2.7rem;height:2.7rem;border-radius:50%;background:var(--d);color:var(--bg);font:700 1.25rem Georgia,serif}
+.sec>p,.sec>ul,.sec>ol{max-width:46rem}
+.sec>.flow,.sec>.cards,.sec>.score,.sec>.obj{max-width:none}
+.fin{display:flex;gap:.75rem;align-items:center;margin-top:1.75rem;padding:.75rem 1rem;border:2px solid var(--d);border-radius:8px;font-weight:700;cursor:pointer;width:fit-content;max-width:100%}
+.fin:has(:checked){background:var(--db)}
+input[type=checkbox],input[type=radio]{width:1.35rem;height:1.35rem;flex:none;accent-color:var(--btn);margin:0}
+.scene{background:var(--db);border-top:10px solid var(--df);padding:1.25rem 1.4rem;margin-bottom:1.25rem}
+.scene h3{margin-top:0;color:var(--d)}.scene p:last-child{margin:0}
+details{border:1px solid var(--line);border-radius:8px;margin-bottom:.6rem}
+summary{cursor:pointer;padding:.7rem 1rem;font-weight:700}
+details p{padding:0 1rem;margin-bottom:.8rem}
+.obj{counter-reset:o;list-style:none;padding:0}
+.obj li{counter-increment:o;display:grid;grid-template-columns:2rem 1fr;gap:.6rem;padding:.6rem 0;border-top:1px solid var(--line);margin:0}
+.obj li::before{content:counter(o);font:700 1.3rem Georgia,serif;color:var(--d)}
+.obj small{display:block;color:var(--mute);font-size:.9rem}
+.call{border-radius:8px;padding:1rem 1.2rem;margin:1.25rem 0;background:var(--soft);display:grid;grid-template-columns:auto 1fr;gap:.2rem .8rem}
+.call h3,.cards h3{font:700 1.05rem/1.35 Arial,Helvetica,sans-serif;margin:0 0 .35rem}
+.call .ic{margin-top:.2em;width:1.4em;height:1.4em}
+.call>div>:last-child{margin-bottom:0}
+.call.good{background:var(--ok);color:var(--ok-ink)}.call.oops{background:var(--bad);color:var(--bad-ink)}
+.call a{color:inherit}
+.scroll{overflow-x:auto;margin:1.25rem 0}
+table{border-collapse:collapse;width:100%;font-size:1rem}
+caption{text-align:start;font-weight:700;padding-bottom:.5rem}
+th,td{text-align:start;vertical-align:top;padding:.65rem .75rem;border-bottom:1px solid var(--line)}
+th,td{overflow-wrap:normal}
+.call,.flow li{break-inside:avoid}
+.after h2{margin-bottom:.8rem}
+thead th{background:var(--db);color:var(--d);border-bottom:3px solid var(--df)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:1rem;margin:1.25rem 0;padding:0;list-style:none}
+.cards>*{border:1px solid var(--line);border-radius:8px;padding:1.1rem;margin:0}
+.cards h3,.cards h4{margin-top:0}.cards p:last-child{margin:0}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5rem),1fr));gap:.6rem;list-style:none;padding:0;margin:1.25rem 0;counter-reset:f}
+.flow li{counter-increment:f;background:var(--db);border-top:6px solid var(--df);padding:.8rem;margin:0;font-size:.97rem}
+.flow li::before{content:counter(f);display:block;font:700 1.4rem Georgia,serif;color:var(--d)}
+.flow b{display:block}
+.lab{border:2px solid var(--df);border-radius:10px;margin:1.75rem 0;overflow:hidden}
+.lab>header{background:var(--db);padding:.9rem 1.2rem;color:var(--ink)}
+.lab>header p{margin:0}
+.lab>header .kind{display:flex;gap:.5rem;align-items:center;font-weight:700;font-size:.95rem;color:var(--d)}
+.lab>header h3{margin:.15rem 0 .35rem}
+.lab .in{padding:1.2rem}
+.mis{list-style:none;padding:.9rem 1.2rem;margin:0;background:var(--soft);display:grid;gap:.35rem}
+.mis li{margin:0;display:flex;gap:.6rem;font-size:.97rem}
+.mis li::before{content:"○";font-weight:700}
+.mis li.y::before{content:"✓";color:var(--ok-ink)}
+.mis li.y{color:var(--ok-ink);font-weight:700}
+.mish{background:var(--soft);padding:.9rem 1.2rem 0;margin:0;font-weight:700}
+.fb{margin:.9rem 0 0}
+.fb:empty{display:none}
+.fb.ok,.fb.no{padding:.75rem 1rem;border-radius:6px;border-inline-start:6px solid}
+.fb.ok{background:var(--ok);border-color:var(--ok-line);color:var(--ok-ink)}
+.fb.no{background:var(--bad);border-color:var(--bad-line);color:var(--bad-ink)}
+fieldset{border:0;margin:0;padding:0}
+legend{font-weight:700;padding:0;margin-bottom:.6rem}
+.opt{display:flex;gap:.75rem;align-items:center;padding:.6rem .8rem;border:1px solid var(--line);border-radius:6px;margin-bottom:.5rem;cursor:pointer;background:var(--bg)}
+.opt:hover{background:var(--soft)}
+.opt:has(:checked){border-color:var(--btn);box-shadow:inset 0 0 0 1px var(--btn)}
+.try{background:var(--soft);border-radius:8px;padding:1.2rem;margin-top:1.75rem}
+.try .opt:hover{background:var(--bg)}
+.try h3{margin-top:0}
+.q{padding:1.25rem 0;border-top:1px solid var(--line)}
+.q legend,.row legend{float:left;width:100%}.q legend+*,.row legend+*{clear:both}
+.why{list-style:none;padding:0;margin:.6rem 0 0;font-size:.97rem}
+.pills{display:flex;flex-wrap:wrap;gap:.5rem}
+.pills .opt{margin:0;padding:.35rem .75rem}
+.row{padding:1rem 0;border-top:1px solid var(--line)}
+.row p{margin:0 0 .5rem;font-weight:700}
+.row legend{margin-bottom:.5rem}
+.passage button{display:inline;min-height:0;border:0;border-bottom:2px dotted var(--edge);border-radius:0;background:none;padding:.15rem .1rem;font:1.12rem/2 Georgia,serif}
+.passage button:hover{background:var(--soft)}
+.passage button.hit{background:var(--ok);color:var(--ok-ink);border-bottom:3px solid var(--ok-line);font-weight:700}
+.passage button.miss{background:none;border-bottom:2px solid var(--edge)}
+.order{list-style:none;padding:0}
+.order li{display:grid;grid-template-columns:2rem 1fr auto;gap:.75rem;align-items:center;border:1px solid var(--line);border-radius:6px;padding:.5rem .8rem;background:var(--bg)}
+.order .p{font:700 1.2rem Georgia,serif;color:var(--d)}
+.order span:last-child{display:flex;gap:.35rem}
+.order button{min-width:2.75rem;justify-content:center;font-weight:700}
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,13.5rem),1fr));gap:.9rem;margin-top:1rem}
+.flip{min-height:10.5rem;padding:1rem;border-radius:10px;border:2px solid var(--df);flex-direction:column;justify-content:center;text-align:center;font-size:1rem;line-height:1.45}
+.flip b{font:700 1.25rem/1.25 Georgia,serif}
+.flip small{color:var(--mute);font-size:.875rem}
+.flip[aria-pressed=true]{background:var(--db);color:var(--ink);border-color:var(--df);font-weight:400}
+.mock{border:1px solid var(--edge);border-radius:10px;background:var(--bg);overflow:hidden}
+.mock .cap{background:var(--soft);font-size:.9rem;color:var(--mute);padding:.5rem .9rem;margin:0;border-bottom:1px solid var(--line)}
+.tour{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.2rem;align-items:start}
+.panel{background:var(--db);border-radius:8px;padding:1.1rem;min-height:9rem}
+.panel h4{font:700 1.25rem Georgia,serif}.panel p:last-child{margin:0}
+.goal{font-weight:700;font-size:1.08rem}
+.side{display:grid;gap:.3rem;padding:.8rem}
+.side button{width:100%;border-color:transparent;background:none}
+.side button:hover{background:var(--soft)}
+.side button[aria-pressed=true]{background:var(--btn)}
+.msg{border-radius:12px;padding:.8rem 1rem;margin-bottom:.7rem;max-width:88%}
+.msg.me{background:var(--btn);color:var(--btn-ink);margin-inline-start:auto}
+.msg.ai{background:var(--soft)}
+.msg b{display:block;font-size:.875rem}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1.2rem;align-items:start}
+.sheet{background:var(--bg);border:1px solid var(--edge);border-radius:4px;padding:1.4rem;font-family:Georgia,serif;white-space:pre-wrap}
+.sheet h4{font:700 1.3rem Georgia,serif}
+.gauge{display:grid;grid-template-columns:7.5rem 1fr;gap:.35rem .8rem;align-items:center;font-size:.97rem}
+.gauge .meter{height:1rem;border-radius:4px}
+.score{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10.5rem),1fr));gap:1rem;margin:1.25rem 0;padding:0;list-style:none}
+.score li{background:var(--db);border-top:6px solid var(--df);padding:.9rem;margin:0}
+.score b{display:block;font:700 1.8rem/1.2 Georgia,serif;color:var(--d)}
+.work{border-top:1px solid var(--line);padding-top:.8rem;margin-top:.8rem}
+.work p{white-space:pre-wrap}
+.next{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1.25rem;list-style:none;padding:0}
+.next li{border:1px solid var(--line);border-radius:8px;padding:1.2rem;display:flex;flex-direction:column;align-items:flex-start;margin:0}
+.next h3{margin-top:0}.next .btn{margin-top:auto}
+footer.site{background:var(--foot);color:#fff;padding-block:2rem;border-top:6px solid #00a86b;--focus:#ffd166}
+footer.site .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1rem 2rem}
+footer.site p{margin:0 0 .35rem;font-size:.95rem}
+footer.site .title{font-size:1.2rem;font-weight:700}
+footer.site a{color:#b9d4ff;display:inline-block;padding-block:.2rem}
+dialog{border:0;border-top:10px solid var(--df);border-radius:10px;padding:0;width:min(35rem,calc(100vw - 2rem));max-height:calc(100dvh - 2rem);overflow:auto;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(6,20,50,.8)}
+dialog .in{padding:1.5rem}
+dialog h2{margin-bottom:.6rem}
+dialog .btn{margin-top:1.1rem}
+.resume{background:var(--ok);color:var(--ok-ink);padding:1rem;border-radius:8px;margin-bottom:1.1rem}
+.resume p{margin:0 0 .6rem}
+.toast{position:fixed;inset:auto 1rem 1rem auto;background:var(--ink);color:var(--bg);padding:.8rem 1.2rem;border-radius:8px;z-index:9;max-width:calc(100vw - 2rem)}
+.toast:empty{display:none}
+.ponly{display:none}
+@media(min-height:34rem){.bar{position:sticky;top:0}}
+@media(max-width:60rem){.shell{grid-template-columns:minmax(0,1fr);gap:1.5rem}.road{position:static;max-height:none}.road ol{columns:15rem}.road li{break-inside:avoid}}
+@media(max-width:44rem){.tour{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:36rem){html{scroll-padding-top:9rem}.code{order:1}#theme{order:2;margin-inline-start:auto}.name{order:3;flex-basis:100%}.lab .in{padding:.9rem}.sec>.h{gap:.7rem}.order li{grid-template-columns:1.4rem 1fr}.order span:last-child{grid-column:2}}
+@media(max-height:33.99rem){html{scroll-padding-top:1rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{
+body{font-size:11pt}.bar,.crumb,.road,.who .acts,.acts,.fin,.toast,.mis,.mish,dialog,.next,.skip,.noprint,.lab button,.try button,.art{display:none!important}
+.shell{display:block;padding:0}.hero{background:none;color:#000;padding:0}.hero .pill,.hero .big,.facts li,.hero .out li{border:1px solid #555;color:#000}.hero .out .c{color:#000}
+.sec{break-inside:auto}h2,h3{break-after:avoid}.lab,.try,.q,.call,tr,.score li{break-inside:avoid}.ponly{display:block}
+.flips{display:block}.flip{display:block!important;min-height:0;border:0;padding:.2rem 0;text-align:start}.flip *{display:inline!important}.flip small{display:none!important}
+footer.site{background:none;color:#000;border-top:1px solid #555}footer.site a{color:#000}
+}
+.bar{position:static!important}
+.ctl{background:var(--soft);border-bottom:1px solid var(--line);z-index:3}
+.ctl .wrap{padding-block:.6rem;display:grid;gap:.35rem}
+.ctl p{margin:0;font-size:.92rem;display:flex;flex-wrap:wrap;gap:0 1.25rem}
+@media(min-height:40rem) and (min-width:36.01rem){.ctl{position:sticky;top:0}}
+html{scroll-padding-top:9rem}
+.shell{grid-template-columns:minmax(0,1fr);max-width:62rem}
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:.6rem;margin:0 0 1.75rem}
+.steps li{margin:0;display:grid}
+.steps button{border:2px solid var(--df);min-height:4.25rem;gap:.7rem;line-height:1.3}
+.steps .n{display:grid;place-items:center;flex:none;width:2rem;height:2rem;border-radius:50%;background:var(--d);color:var(--bg);font:700 1rem Georgia,serif}
+.steps [aria-current]{background:var(--db);font-weight:700;box-shadow:inset 0 -5px var(--df)}
+.item{border-top:1px solid var(--line);padding:1.4rem 0}
+.item>h3{margin:0 0 .3rem;display:flex;flex-wrap:wrap;gap:.2rem .8rem;align-items:baseline;justify-content:space-between}
+.pts{font:400 .92rem Arial,Helvetica,sans-serif;color:var(--mute)}
+.item .task{margin-bottom:.8rem}
+.item .row{padding:.8rem 0}.item .row legend,.item .row label.l{font-weight:400;margin-top:0}
+.item .hint{margin-top:.6rem;padding:.7rem 1rem;background:var(--db);border-radius:6px}
+.do{background:var(--db);border-radius:8px;padding:1.1rem 1.3rem;margin-bottom:1rem}
+.do h3{margin-top:0;color:var(--d)}.do ol,.do p:last-child{margin-bottom:0}
+.crit{list-style:none;padding:0;margin:.5rem 0 0;font-size:.95rem}
+.crit li::before{content:"○ ";font-weight:700}.crit li.y::before{content:"✓ "}.crit li.y{color:var(--ok-ink);font-weight:700}
+.fb.mid{padding:.75rem 1rem;border-radius:6px;border-inline-start:6px solid var(--edge);background:var(--soft)}
+.sample{border:1px solid var(--edge);border-radius:6px;padding:1.1rem 1.3rem;margin-bottom:1rem;font-family:Georgia,serif}
+.sample h4{font:700 1.2rem Georgia,serif}
+.sample .line{font-family:Arial,Helvetica,sans-serif}
+.rec{border-top:1px solid var(--line);padding:.7rem 0}.rec p{margin:0 0 .25rem;white-space:pre-wrap}
+.big-score{font:700 clamp(1.8rem,1.4rem + 1.6vw,2.6rem)/1.2 Georgia,serif;color:var(--d)}
+details>div{padding:0 1rem 1rem}
+.hero .art{max-height:19rem}
+@media(max-width:36rem){html{scroll-padding-top:1rem}.ctl .acts button{font-size:.875rem;padding:.3rem .6rem}.ctl .acts{gap:.35rem}}
+@media(max-height:39.99rem){html{scroll-padding-top:1rem}}
+@media print{.item button,.order span:last-child{display:none!important}.recs>summary,.nav2{display:none!important}.ctl,.steps,.hint,.nav2,.ref{display:none!important}
+body[data-print=report] :is(.hero,.crumb,main .shell>div>:not(#results),.site){display:none!important}
+body[data-print=notes] .station{display:block!important}
+.rec,.item .row,.big-score{break-inside:avoid}.item{break-inside:auto}}
+</style>
+<script>try{document.documentElement.dataset.mode=localStorage.getItem("theme")==="dark"?"dark":"light"}catch(e){document.documentElement.dataset.mode="light"}</script>
+</head>
+<body data-domain="create">
+<a class="skip" href="#main">Skip to main content</a>
+<header class="bar"><div class="wrap">
+<span class="code">Course code: <abbr title="to be announced">TBA</abbr></span>
+<div class="name"><p class="title">Getting Started with Claude</p><p class="line">Activity 7: Artifact gallery review</p></div>
+<button type="button" id="theme" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 019.5 4 8.5 8.5 0 1020 14.5z"/></svg>Dark mode</button>
+</div></header>
+<div class="ctl" role="region" aria-label="Activity tools"><div class="meter" id="top-meter" role="progressbar" aria-label="Items answered" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div><div class="wrap">
+<div class="acts" role="group" aria-label="Activity controls"><button type="button" data-do="restart" aria-describedby="d-start">Start over</button><button type="button" data-do="save" aria-describedby="d-save">Save my work to a file</button><button type="button" data-do="open" aria-describedby="d-open">Open saved work</button><button type="button" data-do="grade" aria-describedby="d-grade">Grade my work</button><button type="button" data-do="report" aria-describedby="d-print">Print my performance</button><button type="button" data-do="fresh" aria-describedby="d-new">New participant</button></div>
+<div hidden><span id="d-start">Clears your answers and score but keeps your name.</span><span id="d-save">Saves your work in this browser and in a file you can open on another computer.</span><span id="d-open">Opens a file you saved earlier.</span><span id="d-grade">Scores every item and shows how to raise your score.</span><span id="d-print">Grades your work, then prints a record or saves it as a PDF.</span><span id="d-new">Clears the page and asks for a new name and date.</span></div>
+<p><span><strong>Participant:</strong> <span id="who"></span></span><span id="prog"></span><span id="saved" role="status">Not saved yet.</span></p>
+</div></div>
+<nav class="crumb" aria-label="Breadcrumb and module"><div class="wrap"><ol><li><a href="index.html">Course home</a></li><li><a href="index.html#activities">Activities</a></li><li aria-current="page">Activity 7</li></ol><ul><li><a href="lesson07.html">Back to Module 7: Creating with artifacts</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<div class="hero"><div class="wrap"><div>
+<p class="where"><span class="big" aria-hidden="true">7</span><span>Activity 7 of 8</span><span class="pill"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l2.4 6.6L21 12l-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4z"/></svg>Creating and Extending</span></p>
+<h1 tabindex="-1">Artifact gallery review</h1>
+<p>Share one finished artifact with your class. Then leave a strength and a suggestion on two others, and use the feedback you receive.</p>
+<ul class="facts"><li><strong>4</strong> stations</li><li><strong>19</strong> graded items</li><li><strong>100</strong> points</li><li>35 to 45 minutes</li><li><strong>No</strong> timer</li><li>Saves in this browser</li></ul>
+<h2>Outcomes this activity supports</h2>
+<ul class="out"><li class="c">CLO 1<span class="vh">, Common Learning Outcome 1: Communication</span></li><li class="c">CLO 4<span class="vh">, Common Learning Outcome 4: Information and Technology Literacy</span></li><li>PLO 5<span class="vh">, Program Learning Outcome 5</span></li><li>PLO 6<span class="vh">, Program Learning Outcome 6</span></li></ul></div>
+<svg class="art" viewBox="0 0 480 280" role="img" aria-label="Three framed pages hang in a gallery. A star marks a strength on one, and a pencil marks a suggestion on another."><g fill="#fff" stroke="#e6bdf0" stroke-width="10"><rect x="30" y="50" width="120" height="156" rx="4"/><rect x="180" y="30" width="120" height="196" rx="4"/><rect x="330" y="50" width="120" height="156" rx="4"/></g><g stroke="#5b6b85" stroke-width="7" stroke-linecap="round"><path d="M52 84h76M52 108h54M52 132h68M202 70h76M202 96h50M202 178h76M202 200h46M352 84h76M352 150h76M352 174h50"/></g><rect x="202" y="116" width="76" height="42" rx="4" fill="#b5d8fb"/><rect x="352" y="104" width="76" height="28" rx="4" fill="#ffc59a"/><path d="M128 176l8 17 19 2-14 13 4 19-17-10-17 10 4-19-14-13 19-2z" fill="#ffd166" stroke="#17233a" stroke-width="3"/><path d="M404 226l34-34 16 16-34 34-20 4z" fill="#a5e0a8" stroke="#17233a" stroke-width="3" stroke-linejoin="round"/></svg>
+</div></div>
+<div class="wrap shell"><div style="padding-top:.5rem">
+<div class="call good"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 017 0v3"/></svg><div><h2 style="font:700 1.05rem/1.35 Arial,Helvetica,sans-serif;margin-bottom:.35rem">Privacy and confidentiality</h2><p>Share only work that contains no private information. When you write feedback, comment on the work, not on the person. Every person and organization in the examples is fictional.</p></div></div>
+<section class="sec" aria-labelledby="h-mission" style="margin-top:2rem"><h2 id="h-mission" style="margin-bottom:1rem">Your mission</h2>
+<div class="scene"><h3>The assignment</h3><p>Today the class opens a gallery. You will check your own artifact, share it with the class in the way your instructor asks, and visit two others. Good reviewers do two things. They notice what works, and they say exactly what would make it better.</p></div>
+<h3>What you will demonstrate</h3><p>In this activity, you will:</p><ol class="obj"><li><span>Sequence the checks an artifact needs before you share it.<small>Supports PLO 5, PLO 6.</small></span></li><li><span>Distinguish useful feedback from vague or unkind feedback.<small>Supports CLO 1.</small></span></li><li><span>Critique two artifacts with a strength and a suggestion.<small>Supports CLO 1, PLO 5.</small></span></li><li><span>Revise your own artifact by using feedback.<small>Supports CLO 1, PLO 5.</small></span></li></ol>
+<h3>How this works</h3><ol><li>Work through the four stations. Your work saves as you go.</li><li>Use “Check this station” as often as you like. It gives feedback and does not lower your score.</li><li>Select <strong>Grade my work</strong> when you finish. You can revise and grade again.</li><li>Select <strong>Print my performance</strong> to print your record or save it as a PDF for your instructor.</li><li>Select <strong>Start over</strong> for a fresh attempt, or <strong>New participant</strong> to clear the page for someone else.</li></ol>
+<p><strong>Grading:</strong> The page scores choices, sorting, and ordering. Written responses earn points for being complete, and your instructor reviews them.</p>
+<div class="call"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM12 11v5M12 8v.1"/></svg><div><h3>Working alone?</h3><p>If you have no class gallery, review the two sample artifacts in Station 3. For Station 4, ask a friend or coworker for feedback, or use what you noticed yourself.</p></div></div>
+<details class="ref"><summary>Reference: open this any time</summary><div><div class="scroll" role="region" tabindex="0" aria-label="What to look for in an artifact"><table><caption>What to look for in an artifact</caption><thead><tr><th scope="col">Check</th><th scope="col">Ask yourself</th></tr></thead><tbody><tr><th scope="row">Accuracy</th><td>Do the names, dates, and numbers match the source?</td></tr><tr><th scope="row">Purpose</th><td>Can I tell in five seconds who it is for?</td></tr><tr><th scope="row">Plain language</th><td>Would a first-time reader understand it?</td></tr><tr><th scope="row">Reading order</th><td>Do the headings make sense from top to bottom?</td></tr><tr><th scope="row">Contrast and color</th><td>Can I read it easily, and does color ever carry meaning alone?</td></tr><tr><th scope="row">Links</th><td>Does each link say where it goes?</td></tr></tbody></table></div><p style="padding:0">For more, reread <a href="lesson07.html">Module 7: Creating with artifacts</a>.</p></div></details></section>
+<nav aria-label="Stations"><ol class="steps"><li><button type="button"><span class="n" aria-hidden="true">1</span><span><span class="vh">Station 1: </span>Get your work ready<span class="vh"></span></span></button></li><li><button type="button"><span class="n" aria-hidden="true">2</span><span><span class="vh">Station 2: </span>Learn to give feedback<span class="vh"></span></span></button></li><li><button type="button"><span class="n" aria-hidden="true">3</span><span><span class="vh">Station 3: </span>Visit the gallery<span class="vh"></span></span></button></li><li><button type="button"><span class="n" aria-hidden="true">4</span><span><span class="vh">Station 4: </span>Use the feedback<span class="vh"></span></span></button></li></ol></nav>
+<section class="station sec" id="st1" aria-labelledby="h-st1">
+<div class="h"><span class="num" aria-hidden="true">1</span><h2 id="h-st1" tabindex="-1">Station 1: Get your work ready (25 points)</h2></div>
+<p><strong>Your task:</strong> plan your checks, then choose how to share.</p>
+
+<div class="item"><h3>Before you share<span class="pts">Put in order, 10 points</span></h3><p class="task">Put these steps in a sensible order.</p><div id="s1i1"></div></div>
+<div class="item"><h3>Who gets access?<span class="pts">Choose one, 5 points</span></h3><div id="s1i2"></div></div>
+<div class="item"><h3>A last-minute discovery<span class="pts">Choose one, 5 points</span></h3><div id="s1i3"></div></div>
+<div class="item"><h3>After you share<span class="pts">Choose one, 5 points</span></h3><div id="s1i4"></div></div>
+<div class="acts nav2"><button type="button" class="btn" data-check="0">Check this station</button><button type="button" data-go="1">Next: Station 2</button></div><p class="line" role="status" style="margin-top:.6rem"></p>
+</section>
+<section class="station sec" id="st2" aria-labelledby="h-st2">
+<div class="h"><span class="num" aria-hidden="true">2</span><h2 id="h-st2" tabindex="-1">Station 2: Learn to give feedback (25 points)</h2></div>
+<p><strong>Your task:</strong> judge these comments from another gallery.</p>
+
+<div class="item"><h3>What kind of comment is it?<span class="pts">Sort, 15 points</span></h3><div id="s2i1"></div></div>
+<div class="item"><h3>Make it useful<span class="pts">Choose one, 5 points</span></h3><div id="s2i2"></div></div>
+<div class="item"><h3>A wrong fact<span class="pts">Choose one, 5 points</span></h3><div id="s2i3"></div></div>
+<div class="acts nav2"><button type="button" class="btn" data-check="1">Check this station</button><button type="button" data-go="0">Back to Station 1</button><button type="button" data-go="2">Next: Station 3</button></div><p class="line" role="status" style="margin-top:.6rem"></p>
+</section>
+<section class="station sec" id="st3" aria-labelledby="h-st3">
+<div class="h"><span class="num" aria-hidden="true">3</span><h2 id="h-st3" tabindex="-1">Station 3: Visit the gallery (25 points)</h2></div>
+<p><strong>Your task:</strong> review two artifacts. Leave one strength and one suggestion for each.</p>
+<div class="call"><div style="grid-column:1/-1"><h3>No gallery today?</h3><p>Review these two samples. They were written for this activity.</p></div></div><div class="two"><div class="sample"><p class="line">Sample A: a flyer</p><h4>Neighborhood Cleanup Day</h4><p>Saturday, May 9, 9 a.m. to noon. Meet at the park.</p><p>Bring gloves, water, and a hat. Wear closed shoes.</p><p>Items in green are provided. Items in red are not.</p><p>For more information, click here.</p></div><div class="sample"><p class="line">Sample B: a handout</p><h4>How to Borrow a Laptop</h4><p>1. Show your library card. 2. Sign the form. 3. Return it in 7 days.</p><p>Pursuant to policy, patrons who fail to remit equipment in a timely manner shall be subject to the assessment of fees.</p><p>Questions? Ask at the front desk.</p></div></div>
+<div class="item"><h3>First artifact: a strength<span class="pts">Write, 5 points</span></h3><div id="s3i1"></div></div>
+<div class="item"><h3>First artifact: a suggestion<span class="pts">Write, 5 points</span></h3><div id="s3i2"></div></div>
+<div class="item"><h3>Second artifact: a strength<span class="pts">Write, 5 points</span></h3><div id="s3i3"></div></div>
+<div class="item"><h3>Second artifact: a suggestion<span class="pts">Write, 5 points</span></h3><div id="s3i4"></div></div>
+<div class="item"><h3>An accessibility check<span class="pts">Choose one, 5 points</span></h3><div id="s3i5"></div></div>
+<div class="acts nav2"><button type="button" class="btn" data-check="2">Check this station</button><button type="button" data-go="1">Back to Station 2</button><button type="button" data-go="3">Next: Station 4</button></div><p class="line" role="status" style="margin-top:.6rem"></p>
+</section>
+<section class="station sec" id="st4" aria-labelledby="h-st4">
+<div class="h"><span class="num" aria-hidden="true">4</span><h2 id="h-st4" tabindex="-1">Station 4: Use the feedback (25 points)</h2></div>
+<p><strong>Your task:</strong> read the feedback on your own artifact and improve one thing.</p>
+
+<div class="item"><h3>What I heard and what I changed<span class="pts">Write, 15 points</span></h3><div id="s4i1"></div></div>
+<div class="item"><h3>Feedback you disagree with<span class="pts">Choose one, 5 points</span></h3><div id="s4i2"></div></div>
+<div class="item"><h3>After the revision<span class="pts">Choose one, 5 points</span></h3><div id="s4i3"></div></div>
+<div class="acts nav2"><button type="button" class="btn" data-check="3">Check this station</button><button type="button" data-go="2">Back to Station 3</button></div><p class="line" role="status" style="margin-top:.6rem"></p>
+</section>
+<section class="sec" id="reflect" aria-labelledby="h-reflect"><h2 id="h-reflect" style="margin-bottom:.8rem">Reflection</h2><p>These two answers are not graded. They save and print with your record.</p>
+<label class="l" for="rf0">What did you learn from someone else’s artifact that you will use in your own?</label><textarea id="rf0" data-text="r0" data-l="What did you learn from someone else’s artifact that you will use in your own?" rows="3"></textarea><label class="l" for="rf1">What is still unclear to you?</label><textarea id="rf1" data-text="r1" data-l="What is still unclear to you?" rows="3"></textarea></section>
+<section class="sec" id="results" aria-labelledby="h-results"><h2 id="h-results" tabindex="-1" style="margin-bottom:.8rem">Your results</h2>
+<p class="ponly"><strong>Getting Started with Claude</strong><br>Activity 7: Artifact gallery review</p>
+<p><strong>Name:</strong> <span id="r-name"></span><br><strong>Date:</strong> <span id="r-date"></span></p>
+<p id="r-none">You have not graded your work yet. Select <strong>Grade my work</strong> when you are ready.</p>
+<p class="big-score" id="score" aria-live="polite"></p>
+<div id="r-body" hidden><p><strong>Graded:</strong> <span id="r-when"></span></p><p id="r-note"></p>
+<div class="scroll" role="region" tabindex="0" aria-label="Points by station"><table><caption>Points by station</caption><thead><tr><th scope="col">Station</th><th scope="col">Points earned</th><th scope="col">Provisional points included</th></tr></thead><tbody id="r-rows"></tbody></table></div>
+<div class="noprint"><h3>How to raise your score</h3><ul id="r-raise"></ul></div>
+<details class="recs" open><summary>Every item, your answer, and why</summary><div id="r-items"></div></details>
+<h3>Reflection</h3><div id="r-text"></div></div>
+<div class="acts" style="margin-top:1.25rem"><button type="button" class="btn" data-do="grade">Grade my work</button><button type="button" data-do="report">Print my performance</button><button type="button" data-do="notes">Print the whole activity</button><button type="button" data-do="save">Save my work to a file</button></div>
+<p class="noprint" style="margin-top:.8rem">To submit, choose “Save as PDF” in the print window. Then give the PDF to your instructor in the way your class uses.</p>
+<p class="ponly">Instructor initials: ____________ &nbsp; Date reviewed: ____________</p>
+<div class="scroll noprint" role="region" tabindex="0" aria-label="How this activity is graded"><table><caption>How this activity is graded</caption><thead><tr><th scope="col">Item type</th><th scope="col">How you earn points</th></tr></thead><tbody><tr><th scope="row">Choose one</th><td>Full points for the best answer. A choice you could defend earns half when the feedback says so.</td></tr><tr><th scope="row">Sort and order</th><td>Points for each part you place correctly.</td></tr><tr><th scope="row">Write</th><td>Points for completing the checklist. They are provisional until your instructor reviews your response.</td></tr></tbody></table></div></section>
+<section class="after noprint" aria-labelledby="h-next"><h2 id="h-next">Next steps</h2><ul class="next">
+<li><h3>Lab 7</h3><p>Create and revise an artifact</p><a class="btn" href="lab07.html">Open Lab 7<span class="vh">: Create and revise an artifact</span></a></li>
+<li><h3>Module 8</h3><p>Extending Claude and the capstone</p><a class="btn" href="lesson08.html">Open Module 8<span class="vh">: Extending Claude and the capstone</span></a></li>
+<li><h3>Module 7</h3><p>Review the lesson for this activity.</p><a class="btn" href="lesson07.html">Review Module 7<span class="vh">: Creating with artifacts</span></a></li>
+<li><h3>Course home</h3><p>See all modules, activities, labs, and outcomes.</p><a class="btn" href="index.html">Go to course home</a></li></ul></section>
+</div></div></main>
+<footer class="site"><div class="wrap"><div><p class="title">Getting Started with Claude</p><p>Activity 7 of 8: Artifact gallery review</p></div><div><p>Moraine Valley Community College</p><p>Department: Continuing Education [VERIFY]</p></div><div><p><a href="index.html">Course home</a></p><p><a href="lesson07.html">Module 7: Creating with artifacts</a></p><p><a href="index.html#accessibility">Accessibility and accommodations</a></p></div></div></footer>
+<dialog id="gate" aria-labelledby="g-h"><div class="in"><h2 id="g-h">Activity 7: Artifact gallery review</h2>
+<div class="resume" id="g-resume" hidden><p>Saved work was found for <strong id="g-old"></strong>.</p><button type="button" id="g-cont">Continue this work</button></div>
+<form id="g-form" novalidate><p>Enter your name and today’s date to start. They appear on your record.</p>
+<label class="l" for="g-name">Your name</label><input type="text" id="g-name" maxlength="60" autocomplete="off" required aria-describedby="g-err">
+<label class="l" for="g-date">Date</label><input type="date" id="g-date" required aria-describedby="g-err">
+<p id="g-warn" hidden style="margin-top:.8rem"><strong>Starting new clears the page.</strong> It erases the work saved in this browser for <span id="g-who"></span>. To keep that work, save it to a file first.</p>
+<p id="g-err" role="alert" style="color:var(--bad-ink);font-weight:700;margin:.6rem 0 0"></p>
+<div class="acts"><button type="submit" class="btn" id="g-go">Start Activity 7</button><button type="button" class="btn" style="background:var(--bg);color:var(--link)" data-do="open">Open a saved file</button><button type="button" class="btn" style="background:var(--bg);color:var(--link)" id="g-cancel" data-do="cancel" hidden>Cancel</button></div></form>
+<p style="font-size:.95rem;margin:1rem 0 0">Your work stays in this browser. Nothing is sent to the college or to Anthropic.</p></div></dialog>
+<dialog id="over" aria-labelledby="o-h"><div class="in"><h2 id="o-h">Start over?</h2><p>This erases your answers and score for this activity. Your name stays.</p><div class="acts"><button type="button" class="btn" data-do="yes">Yes, start over</button><button type="button" class="btn" style="background:var(--bg);color:var(--link)" data-do="no">Cancel</button></div></div></dialog>
+<input type="file" id="file" accept=".json,application/json" hidden aria-label="Choose a saved work file">
+<div class="toast" id="toast" role="status"></div>
+<noscript><p class="wrap"><strong>Turn on JavaScript to use this activity.</strong></p></noscript>
+<script>
+/* ANSWER KEY. Item types: mc choices are [text, feedback, credit]; sort rows are [text, answer index, why, nudge]; order steps are listed in the right order; write items list what a complete answer includes. "o" is the objective, "pts" the points. All stations add up to 100. */
+const KEY="claudeworkshop:activity07:state";
+const A={
+ "n": 7,
+ "stations": [
+  {
+   "t": "Get your work ready",
+   "items": [
+    {
+     "k": "order",
+     "o": 1,
+     "t": "Before you share",
+     "pts": 10,
+     "task": "Put these steps in a sensible order.",
+     "steps": [
+      [
+       "Check the facts against your source",
+       "Begin with accuracy. A wrong fact may change everything else."
+      ],
+      [
+       "Remove anything private",
+       "Do this before anyone else can see the page."
+      ],
+      [
+       "Check headings, contrast, and link text",
+       "Make it easy to read once the content is right."
+      ],
+      [
+       "Decide who should be able to open it",
+       "Choose your audience on purpose."
+      ],
+      [
+       "Share it, then open the link to test it",
+       "Share last, and confirm that it works."
+      ]
+     ],
+     "win": "You checked the content first, then the design, and shared it on purpose."
+    },
+    {
+     "k": "mc",
+     "o": 1,
+     "t": "Who gets access?",
+     "pts": 5,
+     "q": "Your class of twelve will review your draft. Which choice fits best?",
+     "c": [
+      [
+       "Share it with the class only",
+       "It gives access to the people who need it.",
+       1
+      ],
+      [
+       "Publish it for anyone on the internet",
+       "A draft does not need a worldwide audience."
+      ],
+      [
+       "Email it to everyone you know",
+       "That goes far beyond the class."
+      ]
+     ]
+    },
+    {
+     "k": "mc",
+     "o": 1,
+     "t": "A last-minute discovery",
+     "pts": 5,
+     "q": "You are about to share and notice a real customer’s phone number on the page. What should you do?",
+     "c": [
+      [
+       "Remove it, check for others, and then share",
+       "Fix the problem before anyone sees it.",
+       1
+      ],
+      [
+       "Share now and fix it later",
+       "Someone could copy it before you fix it."
+      ],
+      [
+       "Make the number smaller",
+       "Smaller text is still readable."
+      ]
+     ]
+    },
+    {
+     "k": "mc",
+     "o": 1,
+     "t": "After you share",
+     "pts": 5,
+     "q": "What should you do right after you share a link?",
+     "c": [
+      [
+       "Ask a classmate to open it and tell you what they see",
+       "You will learn whether it works for someone other than you.",
+       1
+      ],
+      [
+       "Assume that it works",
+       "Your own view does not show what others can open."
+      ],
+      [
+       "Turn off your computer so no one can change it",
+       "Turning off your computer does not control who can open the page."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Learn to give feedback",
+   "items": [
+    {
+     "k": "sort",
+     "o": 2,
+     "t": "What kind of comment is it?",
+     "pts": 15,
+     "bins": [
+      "Specific and kind",
+      "Too vague",
+      "Unkind"
+     ],
+     "rows": [
+      [
+       "“The three-step list made it easy to follow. I knew what to bring.”",
+       0,
+       "It names the part and its effect on the reader.",
+       "Does it say what worked and why?"
+      ],
+      [
+       "“Nice!”",
+       1,
+       "It is friendly, but there is nothing to learn from it.",
+       "What would the creator keep or change?"
+      ],
+      [
+       "“Did you even read this before you posted it?”",
+       2,
+       "It attacks the person and does not help the work.",
+       "Is it about the work or the person?"
+      ],
+      [
+       "“Move the date to the top, because I had to hunt for it.”",
+       0,
+       "It gives an exact change and a reason.",
+       "Could the creator do this right away?"
+      ],
+      [
+       "“Something about the middle feels off.”",
+       1,
+       "The creator cannot tell what to fix.",
+       "Which part, and what is wrong with it?"
+      ]
+     ]
+    },
+    {
+     "k": "mc",
+     "o": 2,
+     "t": "Make it useful",
+     "pts": 5,
+     "q": "Which rewrite improves “The colors are bad”?",
+     "c": [
+      [
+       "“The pale yellow text is hard to read on white. Try a darker color.”",
+       "It names the problem, the effect, and a fix.",
+       1
+      ],
+      [
+       "“The colors are really very bad.”",
+       "It is stronger, but no more useful."
+      ],
+      [
+       "“I am not a fan of the colors, but it is your choice.”",
+       "It is polite, but the creator still does not know what to change."
+      ]
+     ]
+    },
+    {
+     "k": "mc",
+     "o": 2,
+     "t": "A wrong fact",
+     "pts": 5,
+     "q": "You notice a wrong date in a classmate’s artifact. What is the best way to say so?",
+     "c": [
+      [
+       "“The flyer says May 3, but the calendar says May 5. Can you check?”",
+       "You show the evidence and invite them to check.",
+       1
+      ],
+      [
+       "“There is a mistake in here somewhere.”",
+       "They would have to search for it."
+      ],
+      [
+       "Say nothing, to avoid embarrassing them",
+       "A wrong date could mislead many people. Tell them kindly."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Visit the gallery",
+   "items": [
+    {
+     "k": "write",
+     "o": 3,
+     "t": "First artifact: a strength",
+     "pts": 5,
+     "q": "What works well, and why? Name a specific part.",
+     "ph": "The… works because…",
+     "rows_": 2,
+     "min": 12,
+     "need": [
+      [
+       "Gives a reason",
+       "because|since|so |helps?|makes?|clear|easy"
+      ]
+     ]
+    },
+    {
+     "k": "write",
+     "o": 3,
+     "t": "First artifact: a suggestion",
+     "pts": 5,
+     "q": "What one change would help the reader most? Say exactly what to do.",
+     "ph": "Change… to…, so that…",
+     "rows_": 2,
+     "min": 12,
+     "need": [
+      [
+       "Names a change",
+       "add|change|move|remove|replace|shorten|explain|include|say|use|make|try|cut|fix|check"
+      ]
+     ]
+    },
+    {
+     "k": "write",
+     "o": 3,
+     "t": "Second artifact: a strength",
+     "pts": 5,
+     "q": "What works well, and why? Name a specific part.",
+     "ph": "The… works because…",
+     "rows_": 2,
+     "min": 12,
+     "need": [
+      [
+       "Gives a reason",
+       "because|since|so |helps?|makes?|clear|easy"
+      ]
+     ]
+    },
+    {
+     "k": "write",
+     "o": 3,
+     "t": "Second artifact: a suggestion",
+     "pts": 5,
+     "q": "What one change would help the reader most? Say exactly what to do.",
+     "ph": "Change… to…, so that…",
+     "rows_": 2,
+     "min": 12,
+     "need": [
+      [
+       "Names a change",
+       "add|change|move|remove|replace|shorten|explain|include|say|use|make|try|cut|fix|check"
+      ]
+     ]
+    },
+    {
+     "k": "mc",
+     "o": 3,
+     "t": "An accessibility check",
+     "pts": 5,
+     "q": "In Sample A, which problem would shut out a reader who cannot tell red from green?",
+     "c": [
+      [
+       "“Items in green are provided. Items in red are not.”",
+       "The meaning depends on color alone. Add the words “provided” and “bring your own.”",
+       1
+      ],
+      [
+       "“Meet at the park.”",
+       "This could be more exact, but it does not depend on color."
+      ],
+      [
+       "“Bring gloves, water, and a hat.”",
+       "This is clear to every reader."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Use the feedback",
+   "items": [
+    {
+     "k": "write",
+     "o": 4,
+     "t": "What I heard and what I changed",
+     "pts": 15,
+     "q": "Summarize the most useful feedback you received. Then describe one change you made and the exact request or edit you used.",
+     "ph": "A reviewer said… I changed… by…",
+     "rows_": 5,
+     "min": 35,
+     "need": [
+      [
+       "Reports the feedback",
+       "said|suggest|feedback|noticed|comment|told|reviewer|pointed|asked"
+      ],
+      [
+       "Describes a change",
+       "chang|add|remov|mov|shorten|rewr|replac|fix|cut|updat|correct"
+      ]
+     ],
+     "hint": "If you disagreed with a suggestion, explain why. That is a good use of feedback too."
+    },
+    {
+     "k": "mc",
+     "o": 4,
+     "t": "Feedback you disagree with",
+     "pts": 5,
+     "q": "Two reviewers give opposite advice about your introduction. What should you do?",
+     "c": [
+      [
+       "Think about your readers, choose, and be able to say why",
+       "You are the author. Use your purpose to decide.",
+       1
+      ],
+      [
+       "Follow both, even though they conflict",
+       "The result would confuse your readers."
+      ],
+      [
+       "Ignore all the feedback",
+       "There may be a real problem, even if the fixes disagree."
+      ]
+     ]
+    },
+    {
+     "k": "mc",
+     "o": 4,
+     "t": "After the revision",
+     "pts": 5,
+     "q": "You asked Claude to make the change. What should you check before you share again?",
+     "c": [
+      [
+       "That the change is right and nothing else changed by mistake",
+       "A revision can affect parts you did not mention.",
+       1
+      ],
+      [
+       "Nothing, because the page was already checked",
+       "The new version has not been checked."
+      ],
+      [
+       "Only that the page still opens",
+       "It could open and still contain a new error."
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+};
+</script>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const el=(tag,at={},...kids)=>{const e=document.createElement(tag);for(const[k,v]of Object.entries(at)){if(k==="html")e.innerHTML=v;else if(k.startsWith("on"))e.addEventListener(k.slice(2),v);else if(v===true)e.setAttribute(k,"");else if(v!==false&&v!=null)e.setAttribute(k,v)}e.append(...kids);return e};
+const plain=h=>{const d=el("div",{html:h});return d.textContent};
+const newSeed=()=>1+Math.floor(Math.random()*2e9);
+const blank=(name="",date="")=>({v:1,activity:A.n,name,date,seed:newSeed(),saved:"",station:0,ans:{},checked:{},hints:{},text:{},grade:null});
+let S=blank(),timer,auto;
+const ITEMS=A.stations.flatMap((s,si)=>s.items.map((it,k)=>Object.assign(it,{id:"s"+(si+1)+"i"+(k+1),si})));
+
+/* Seeded shuffle: Start deals a new order, and Save keeps the current one */
+const shuffled=(n,salt)=>{let x=(S.seed+salt*7919)%2147483647||1;const a=[...Array(n).keys()];for(let i=0;i<5;i++)x=x*16807%2147483647;for(let i=n-1;i>0;i--){x=x*16807%2147483647;const j=x%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* Storage: one object under one key. The theme key is never touched. */
+const isObj=o=>o&&typeof o==="object"&&!Array.isArray(o);
+const valid=d=>isObj(d)&&d.v===1&&d.activity===A.n&&typeof d.name==="string"&&d.name&&typeof d.date==="string"&&Number.isInteger(d.seed)&&["ans","checked","hints","text"].every(k=>isObj(d[k]));
+const read=()=>{try{const d=JSON.parse(localStorage.getItem(KEY));return valid(d)?d:null}catch(e){return null}};
+const clock=()=>new Date().toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"});
+const status=t=>$("#saved").textContent=t;
+const say=m=>{const t=$("#toast");t.textContent=m;clearTimeout(timer);timer=setTimeout(()=>t.textContent="",6000)};
+const store=how=>{clearTimeout(auto);auto=0;if(!S.name)return false;S.saved=new Date().toISOString();
+  try{localStorage.setItem(KEY,JSON.stringify(S));status((how||"Saved")+" at "+clock()+".");return true}
+  catch(e){status("Could not save: this browser is blocking storage. Save your work to a file, or print it, before you close this page.");return false}};
+const changed=()=>{progress();clearTimeout(auto);auto=setTimeout(()=>store("Saved automatically"),1500)};
+addEventListener("visibilitychange",()=>{if(document.hidden&&auto)store("Saved automatically")});
+addEventListener("pagehide",()=>{if(auto)store("Saved automatically")});
+const niceDate=d=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(d);return m?new Date(+m[1],m[2]-1,+m[3]).toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"}):d};
+
+/* Theme: same key and attribute as index.html and the lessons */
+const root=document.documentElement,theme=$("#theme");
+const setTheme=d=>{root.dataset.mode=d?"dark":"light";theme.setAttribute("aria-pressed",d)};
+setTheme(root.dataset.mode==="dark");
+theme.addEventListener("click",()=>{setTheme(root.dataset.mode!=="dark");try{localStorage.setItem("theme",root.dataset.mode)}catch(e){}});
+
+/* Scoring: every item returns points earned and whether it is complete */
+const words=t=>(t.trim().match(/\S+/g)||[]).length;
+const meets=(it,t)=>[words(t)>=it.min,...(it.need||[]).map(n=>new RegExp(n[1],"i").test(t))];
+const result=it=>{const a=S.ans[it.id];
+  if(it.k==="mc"){const c=a!=null&&it.c[a];return{full:!!c,pts:c?Math.round(it.pts*(c[2]||0)):0}}
+  if(it.k==="sort"){const p=isObj(a)?a:{},n=it.rows.filter((r,i)=>p[i]===r[1]).length;return{full:it.rows.every((_,i)=>p[i]!=null),pts:Math.round(it.pts*n/it.rows.length)}}
+  if(it.k==="log"){const p=isObj(a)?a:{},n=it.rows.filter((_,i)=>p[i]!=null).length;return{full:n===it.rows.length,pts:Math.round(it.pts*n/it.rows.length)}}
+  if(it.k==="order"){const s=Array.isArray(a)?a:null;return{full:!!s,pts:s?Math.round(it.pts*s.filter((x,i)=>x===i).length/it.steps.length):0}}
+  const t=typeof a==="string"?a:"",m=meets(it,t);return{full:!!t.trim(),pts:t.trim()?Math.round(it.pts*m.filter(Boolean).length/m.length):0}};
+
+/* Drawing the items */
+const views={};
+const verdict=(box,kind,html)=>{box.className="fb "+kind;box.innerHTML="<strong>"+({ok:"✓ Correct.",no:"✗ Not quite.",mid:""})[kind]+"</strong> "+html};
+const draw=()=>ITEMS.forEach((it,num)=>{
+  const host=$("#"+it.id),out=el("div",{class:"fb","aria-live":"polite"}),a=S.ans[it.id];host.replaceChildren();
+  const set=v=>{S.ans[it.id]=v;delete S.checked[it.id];out.className="fb";out.textContent="";changed()};
+  let show;
+  if(it.k==="mc"){const f=el("fieldset",{},el("legend",{html:it.q}));
+    (it.keep?it.c.map((_,i)=>i):shuffled(it.c.length,num+1)).forEach(i=>f.append(el("label",{class:"opt"},el("input",{type:"radio",name:it.id,checked:a===i,onchange:()=>set(i)}),el("span",{html:it.c[i][0]}))));host.append(f);
+    show=()=>{const c=it.c[S.ans[it.id]];if(!c)return verdict(out,"mid","Choose an answer first.");c[2]===1?verdict(out,"ok",c[1]):c[2]?verdict(out,"mid","<strong>◐ You could defend this, for half the points.</strong> "+c[1]):verdict(out,"no",c[1])}}
+  if(it.k==="sort"||it.k==="log"){const marks={};
+    (it.k==="log"?it.rows.map((_,i)=>i):shuffled(it.rows.length,num+1)).forEach(i=>{const r=it.rows[i],m=el("div",{class:"fb"}),pick=v=>{const p={...(isObj(S.ans[it.id])?S.ans[it.id]:{})};v==null?delete p[i]:p[i]=v;m.className="fb";m.textContent="";set(p)},cur=isObj(a)?a[i]:null;marks[i]=m;
+      if(it.bins.length>4){const id=it.id+"r"+i,s=el("select",{id,onchange:()=>pick(s.value===""?null:+s.value)},el("option",{value:""},"Choose…"),...it.bins.map((b,k)=>el("option",{value:k,selected:cur===k},b)));host.append(el("div",{class:"row"},el("label",{class:"l",for:id,html:r[0]}),s,m))}
+      else host.append(el("fieldset",{class:"row"},el("legend",{html:r[0]}),el("div",{class:"pills"},...it.bins.map((b,k)=>el("label",{class:"opt"},el("input",{type:"radio",name:it.id+"r"+i,checked:cur===k,onchange:()=>pick(k)}),b))),m))});
+    show=()=>{const p=isObj(S.ans[it.id])?S.ans[it.id]:{};let n=0,open=0;it.rows.forEach((r,i)=>{if(p[i]==null){open++;verdict(marks[i],"mid",it.k==="log"?"Record a result for this one.":"Not answered yet.");return}if(it.k==="log"){marks[i].className="fb";marks[i].textContent="";n++;return}p[i]===r[1]?(n++,verdict(marks[i],"ok",r[2])):verdict(marks[i],"no",r[3])});
+      verdict(out,"mid",it.k==="log"?n+" of "+it.rows.length+" recorded. You earn these points by recording what you found.":n+" of "+it.rows.length+" correct"+(open?", with "+open+" still open":"")+".")}}
+  if(it.k==="order"){const list=el("ol",{class:"order"}),seq=()=>Array.isArray(S.ans[it.id])?S.ans[it.id]:start,start=(()=>{let s=shuffled(it.steps.length,num+1);if(s.every((x,i)=>x===i))s=s.reverse();return s})();
+    const move=(i,d)=>{const s=seq().slice(),j=i+d;[s[i],s[j]]=[s[j],s[i]];set(s);paint();const b=$$("li",list)[j].querySelectorAll("button")[d<0?0:1];(b.disabled?b.parentElement.querySelector("button:not(:disabled)"):b).focus();verdict(out,"mid","Moved to position "+(j+1)+".")};
+    const paint=()=>list.replaceChildren(...seq().map((k,i)=>el("li",{},el("span",{class:"p"},String(i+1)),el("span",{html:it.steps[k][0]}),el("span",{},el("button",{type:"button",disabled:i===0,"aria-label":"Move up: "+plain(it.steps[k][0]),onclick:()=>move(i,-1)},"↑"),el("button",{type:"button",disabled:i===it.steps.length-1,"aria-label":"Move down: "+plain(it.steps[k][0]),onclick:()=>move(i,1)},"↓")))));
+    paint();host.append(list);
+    show=()=>{const s=seq();if(!Array.isArray(S.ans[it.id])){S.ans[it.id]=s.slice();changed()}const w=s.findIndex((x,i)=>x!==i);w<0?verdict(out,"ok",it.win):verdict(out,"no",s.filter((x,i)=>x===i).length+" of "+s.length+" steps are in place. Look at position "+(w+1)+". "+it.steps[w][1])}}
+  if(it.k==="write"){const id=it.id+"t",crit=el("ul",{class:"crit",id:id+"c"}),box=el("textarea",{id,rows:it.rows_||4,placeholder:it.ph||"","aria-describedby":id+"c "+id+"n"}),count=el("p",{class:"line",id:id+"n"});box.value=typeof a==="string"?a:"";
+    const paint=()=>{const m=meets(it,box.value),t=["At least "+it.min+" words",...(it.need||[]).map(n=>n[0])];crit.replaceChildren(...t.map((x,i)=>el("li",{class:m[i]&&box.value.trim()?"y":""},x,el("span",{class:"vh"},m[i]&&box.value.trim()?" (done)":" (not yet)"))));count.textContent=words(box.value)+" words"};
+    box.addEventListener("input",()=>{set(box.value);paint()});paint();host.append(el("label",{class:"l",for:id,html:it.q}),box,count,crit);
+    show=()=>{if(!box.value.trim())return verdict(out,"mid","Write your response first.");const m=meets(it,box.value);verdict(out,"mid",m.every(Boolean)?"✓ Everything on the checklist is there. Provisional: your instructor reviews this response.":"The checklist shows what is still missing.")}}
+  if(it.hint){const box=el("div",{class:"hint",id:it.id+"h",hidden:!S.hints[it.id],html:it.hint}),b=el("button",{type:"button","aria-expanded":String(!!S.hints[it.id]),"aria-controls":it.id+"h",style:"margin-top:.7rem",onclick:()=>{box.hidden=!box.hidden;b.setAttribute("aria-expanded",String(!box.hidden));b.textContent=box.hidden?"Show a hint":"Hide the hint";if(!box.hidden){S.hints[it.id]=1;changed()}}},S.hints[it.id]?"Hide the hint":"Show a hint");host.append(b,box)}
+  host.append(out);views[it.id]={show:()=>{S.checked[it.id]=1;show()}};if(S.checked[it.id])show()});
+
+/* Stations */
+const panels=$$(".station"),tabs=$$(".steps button");
+const go=(i,focus=true)=>{S.station=Math.max(0,Math.min(panels.length-1,i));panels.forEach((p,k)=>p.hidden=k!==S.station);tabs.forEach((t,k)=>k===S.station?t.setAttribute("aria-current","step"):t.removeAttribute("aria-current"));if(focus){const h=$("h2",panels[S.station]);h.focus({preventScroll:true});h.scrollIntoView()}};
+tabs.forEach((t,i)=>t.addEventListener("click",()=>{go(i);changed()}));
+$$("[data-go]").forEach(b=>b.addEventListener("click",()=>{go(+b.dataset.go);changed()}));
+$$("[data-check]").forEach(b=>b.addEventListener("click",()=>{ITEMS.filter(x=>x.si===+b.dataset.check).forEach(x=>views[x.id].show());store();const left=ITEMS.filter(x=>x.si===+b.dataset.check&&!result(x).full).length;b.parentElement.nextElementSibling.textContent="Station checked. "+(left?left+(left===1?" item still needs":" items still need")+" an answer. ":"Every item has an answer. ")+"Feedback is under each item."}));
+const progress=()=>{const done=ITEMS.filter(x=>result(x).full).length,pct=Math.round(100*done/ITEMS.length);$("#top-meter i").style.width=pct+"%";$("#top-meter").setAttribute("aria-valuenow",pct);$("#prog").textContent=done+" of "+ITEMS.length+" items answered";
+  tabs.forEach((t,i)=>{const y=ITEMS.filter(x=>x.si===i).every(x=>result(x).full);$(".n",t).textContent=y?"✓":i+1;$(".vh",t).textContent=y?" (complete)":""});$("#who").textContent=S.name?S.name+", "+niceDate(S.date):"No participant yet"};
+
+/* Reflection */
+$$("[data-text]").forEach(b=>b.addEventListener("input",()=>{S.text[b.dataset.text]=b.value;changed()}));
+
+/* Grade and the printed record */
+const answerText=it=>{const a=S.ans[it.id];if(a==null||a==="")return"Not answered";if(it.k==="mc")return plain(it.c[a]?.[0]||"Not answered");if(it.k==="order")return Array.isArray(a)?a.map((k,i)=>(i+1)+". "+plain(it.steps[k]?.[0]||"")).join("\n"):"Not answered";return String(a)};
+const record=it=>{const r=result(it),box=el("div",{class:"rec"});box.append(el("h4",{},it.t+" ("+r.pts+" of "+it.pts+" points)"));const p=(t,x)=>box.append(el("p",{},el("strong",{},t+" "),x));
+  if(it.k==="sort"||it.k==="log"){const a=isObj(S.ans[it.id])?S.ans[it.id]:{};it.rows.forEach((w,i)=>{const v=a[i];box.append(el("p",{},(it.k==="log"?"• ":v===w[1]?"✓ ":"✗ ")+plain(w[0])+" ",el("strong",{},v==null?"Not answered":it.bins[v]),it.k==="sort"?" "+(v===w[1]?"":"Answer: "+it.bins[w[1]]+". ")+plain(w[2]):""))})}
+  else{if(it.q)p(it.k==="write"?"Prompt:":"Question:",plain(it.q));p("Your answer:",(it.k==="write"&&S.ans[it.id]?"\n":"")+answerText(it));
+    if(it.k==="mc"){const c=it.c[S.ans[it.id]],g=it.c.find(x=>x[2]===1);p(c&&c[2]===1?"✓ Correct.":c&&c[2]?"◐ Half points.":"✗ Not quite.",c&&c[2]===1?plain(c[1]):"Best answer: "+plain(g[0])+" "+plain(g[1]))}
+    if(it.k==="order")p(r.pts===it.pts?"✓ Correct.":"✗ Best order:",r.pts===it.pts?plain(it.win):it.steps.map((s,i)=>(i+1)+". "+plain(s[0])).join("  "));
+    if(it.k==="write")p("Provisional:","your instructor reviews this response.")}
+  return box};
+const compute=()=>{const st=A.stations.map((s,i)=>{const x=ITEMS.filter(z=>z.si===i);return{t:s.t,got:x.reduce((n,z)=>n+result(z).pts,0),max:x.reduce((n,z)=>n+z.pts,0),prov:x.filter(z=>z.k==="write").reduce((n,z)=>n+result(z).pts,0)}});return{st,total:st.reduce((n,s)=>n+s.got,0),prov:st.reduce((n,s)=>n+s.prov,0),open:ITEMS.filter(z=>!result(z).full).length}};
+const showResults=()=>{const g=S.grade;$("#r-none").hidden=!!g;$("#r-body").hidden=!g;$("#r-name").textContent=S.name||"Not entered";$("#r-date").textContent=niceDate(S.date)||"Not entered";if(!g){$("#score").textContent="";return}
+  const c=compute();$("#score").textContent="Score: "+c.total+" of 100 points ("+c.total+"%)";
+  $("#r-when").textContent=new Date(g.at).toLocaleString("en-US",{dateStyle:"long",timeStyle:"short"});
+  $("#r-note").textContent=(c.open?c.open+(c.open===1?" item is":" items are")+" not complete and counted as shown. ":"Every item is complete. ")+c.prov+" of these points are provisional, because your instructor reviews written responses. Hints used: "+Object.keys(S.hints).length+".";
+  $("#r-rows").replaceChildren(...c.st.map((s,i)=>el("tr",{},el("th",{scope:"row"},"Station "+(i+1)+": "+s.t),el("td",{},s.got+" of "+s.max),el("td",{},String(s.prov)))),el("tr",{},el("th",{scope:"row"},"Total"),el("td",{},el("strong",{},c.total+" of 100")),el("td",{},String(c.prov))));
+  const low=c.st.map((s,i)=>({...s,i})).filter(s=>s.got<s.max);
+  $("#r-raise").replaceChildren(...(low.length?low.map(s=>el("li",{},el("a",{href:"#st"+(s.i+1),onclick:e=>{e.preventDefault();go(s.i)}},"Station "+(s.i+1)+": "+s.t),": "+(s.max-s.got)+" points still available. Read the feedback, revise, and grade again.")):[el("li",{},"You earned every point. Nothing to improve here.")]));
+  $("#r-items").replaceChildren(...A.stations.flatMap((s,i)=>[el("h3",{},"Station "+(i+1)+": "+s.t),...ITEMS.filter(z=>z.si===i).map(record)]));
+  $("#r-text").replaceChildren(...$$("[data-text]").map(b=>el("div",{class:"rec"},el("h4",{},b.dataset.l),el("p",{},S.text[b.dataset.text]?.trim()||"Not answered"))))};
+const grade=focus=>{S.grade={at:new Date().toISOString()};ITEMS.forEach(z=>{if(result(z).full)views[z.id].show()});showResults();store();if(focus){const h=$("#h-results");h.focus({preventScroll:true});h.scrollIntoView();say($("#score").textContent)}};
+const print=kind=>{if(kind==="report"){grade(false);$(".recs").open=true}document.body.dataset.print=kind;window.print()};
+let was;
+addEventListener("beforeprint",()=>{was=root.dataset.mode;root.dataset.mode="light"});
+addEventListener("afterprint",()=>{root.dataset.mode=was;delete document.body.dataset.print});
+
+/* Files */
+const slug=s=>s.normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^\w]+/g,"-").replace(/^-|-$/g,"")||"participant";
+const saveFile=()=>{store();const a=el("a",{href:URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:"application/json"})),download:"activity-"+A.n+"-"+slug(S.name)+"-"+S.date+".json"});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5e3);say("Your work was saved to a file in your Downloads folder.")};
+const openFile=async f=>{try{const d=JSON.parse(await f.text());if(!valid(d))throw 0;S={...blank(),...d};begin("Opened saved work for "+S.name+".")}catch(e){const m="That file is not saved work from Activity "+A.n+". Choose a file that starts with activity-"+A.n+".";gate.open?$("#g-err").textContent=m:say(m)}};
+$("#file").addEventListener("change",e=>{const f=e.target.files[0];e.target.value="";if(f)openFile(f)});
+
+/* Start over, New participant, and the start screen */
+const gate=$("#gate"),over=$("#over"),gName=$("#g-name"),gDate=$("#g-date");
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const all=()=>{draw();$$("[data-text]").forEach(b=>b.value=S.text[b.dataset.text]||"");go(Number.isInteger(S.station)?S.station:0,false);showResults();progress()};
+const begin=(msg,line)=>{if(gate.open)gate.close();all();store();if(line)status(line);scrollTo(0,0);$("h1").focus({preventScroll:true});say(msg)};
+const reset=()=>{const{name,date}=S;clearTimeout(auto);try{localStorage.removeItem(KEY)}catch(e){}S=blank(name,date);over.close();begin("Activity reset. You are starting a new attempt.","Activity reset. You are starting a new attempt.")};
+const showGate=active=>{const old=active?null:read();gName.value="";gDate.value=today();$("#g-err").textContent="";gName.removeAttribute("aria-invalid");
+  $("#g-resume").hidden=!old;if(old){$("#g-old").textContent=old.name+", saved "+new Date(old.saved||Date.now()).toLocaleString("en-US",{dateStyle:"medium",timeStyle:"short"})}$("#g-go").textContent=old?"Start as a new participant":"Start Activity "+A.n;
+  $("#g-warn").hidden=!(old||active);$("#g-who").textContent=old?old.name:S.name;$("#g-cancel").hidden=!active;gate.showModal();(old?$("#g-cont"):gName).focus()};
+gate.addEventListener("cancel",e=>{if(!S.name)e.preventDefault()});
+gate.addEventListener("keydown",e=>{if(e.key==="Escape"&&!S.name)e.preventDefault()});
+$("#g-cont").addEventListener("click",()=>{const d=read();if(d){const at=new Date(d.saved).toLocaleString("en-US",{dateStyle:"medium",timeStyle:"short"});S={...blank(),...d};begin("Welcome back, "+S.name+".","Your saved work from "+at+" was restored.")}});
+$("#g-form").addEventListener("submit",e=>{e.preventDefault();const n=gName.value.trim();if(!n||!gDate.value){$("#g-err").textContent=!n?"Enter your name to start.":"Enter the date to start.";const f=!n?gName:gDate;f.setAttribute("aria-invalid","true");f.focus();return}try{localStorage.removeItem(KEY)}catch(x){}S=blank(n,gDate.value);begin("Welcome, "+n+". Your page is ready.")});
+const empty=()=>!Object.keys(S.ans).length&&!Object.values(S.text).some(Boolean)&&!S.grade;
+document.addEventListener("click",e=>{const b=e.target.closest("[data-do]");if(!b)return;({restart:()=>empty()?reset():over.showModal(),yes:reset,no:()=>over.close(),save:saveFile,open:()=>$("#file").click(),grade:()=>grade(true),report:()=>print("report"),notes:()=>print("notes"),fresh:()=>showGate(true),cancel:()=>gate.close()})[b.dataset.do]()});
+all();showGate(false);
+}
+</script>
+</body>
+</html>
