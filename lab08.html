@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="light" data-domain="create">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 8: Capstone: complete your own task | Getting Started with Claude</title>
+<meta name="description" content="Finish your own task with Claude, check the result against reliable sources, and write a short reflection.">
+<script>try{document.documentElement.dataset.mode=localStorage.getItem("theme")==="dark"?"dark":"light"}catch(e){}</script>
+<style>
+:root{color-scheme:light;--bg:#fff;--soft:#eef3fb;--ink:#17233a;--mute:#4a5872;--line:#c3cfe2;--edge:#6d7d99;--link:#0047ab;--btn:#0047ab;--btn-ink:#fff;--hero:#0047ab;--foot:#0b2550;--ok:#e3f5ed;--ok-line:#00704a;--ok-ink:#00583a;--bad:#fdecea;--bad-line:#b3261e;--bad-ink:#8c1d18;--focus:#0047ab;
+--prompts:#1565c0;--prompts-bg:#e6f1fc;--prompts-fill:#1976d2;--settings:#b03e00;--settings-bg:#fdeee4;--settings-fill:#e65100;--create:#7b1fa2;--create-bg:#f6eafa;--create-fill:#7b1fa2;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+[data-mode=dark]{color-scheme:dark;--bg:#0e1626;--soft:#17233a;--ink:#e9eef8;--mute:#b4c0d6;--line:#33435f;--edge:#8495b3;--link:#9cc3ff;--btn:#9cc3ff;--btn-ink:#0b1a33;--hero:#00327a;--foot:#091020;--ok:#0d3328;--ok-line:#4fd3a2;--ok-ink:#a5ecd0;--bad:#3d1a18;--bad-line:#ff9a90;--bad-ink:#ffc9c3;--focus:#ffd166;
+--prompts:#9acbfb;--prompts-bg:#12304f;--prompts-fill:#4a9ae8;--settings:#ffb685;--settings-bg:#40220f;--settings-fill:#ee6a1f;--create:#e0a9ee;--create-bg:#371c43;--create-fill:#b35fd0}
+[data-domain=prompts]{--d:var(--prompts);--db:var(--prompts-bg);--df:var(--prompts-fill)}
+[data-domain=settings]{--d:var(--settings);--db:var(--settings-bg);--df:var(--settings-fill)}
+[data-domain=create]{--d:var(--create);--db:var(--create-bg);--df:var(--create-fill)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:9rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.6 Arial,Helvetica,sans-serif;overflow-wrap:anywhere}
+h1,h2,h3,.title{font-family:Georgia,"Times New Roman",serif;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(1.8rem,1.3rem + 2vw,2.7rem);margin:0 0 .75rem;line-height:1.12}
+h2{font-size:clamp(1.4rem,1.2rem + .9vw,1.85rem);margin:0 0 .6rem}
+h3{font-size:1.2rem;margin:0 0 .5rem}
+h4{font-size:1rem;margin:1rem 0 .4rem}
+p{margin:0 0 .8rem}ul,ol{margin:0 0 .8rem;padding-inline-start:1.4rem}li{margin-bottom:.35rem}
+a{color:var(--link);text-underline-offset:.15em}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:3px}
+main:focus,h1:focus,h2:focus,h3:focus{outline:none}
+[hidden]{display:none!important}
+.wrap{width:min(100% - 2rem,76rem);margin-inline:auto}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:1rem;top:-10rem;z-index:5;background:var(--bg);padding:.6rem 1rem}.skip:focus{top:.6rem}
+button,.btn{font:inherit;font-size:.95rem;color:var(--ink);background:var(--bg);border:1px solid var(--edge);border-radius:6px;min-height:2.75rem;padding:.4rem .9rem;display:inline-flex;align-items:center;gap:.5rem;cursor:pointer;text-align:start}
+button:hover{background:var(--soft)}
+.btn{background:var(--btn);color:var(--btn-ink);border-color:var(--btn);font-weight:700}
+.btn:hover{background:var(--btn);text-decoration:underline}
+input[type=text],textarea,select{font:inherit;width:100%;min-height:2.75rem;padding:.45rem .7rem;border:1px solid var(--edge);border-radius:6px;background:var(--bg);color:var(--ink)}
+textarea{min-height:5.5rem;resize:vertical;display:block}
+input[type=checkbox],input[type=radio]{width:1.35rem;height:1.35rem;flex:none;accent-color:var(--btn);margin:.1rem 0 0}
+[aria-invalid=true]{border:2px solid var(--bad-line)!important}
+label.l{font-weight:700;display:block;margin:.7rem 0 .25rem}
+.ck{display:flex;gap:.7rem;align-items:flex-start;padding:.45rem 0;cursor:pointer}
+fieldset{border:0;margin:0;padding:0}legend{font-weight:700;padding:0}
+.bar{border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1rem;padding-block:.6rem}
+.bar p{margin:0}.name{flex:1 1 12rem}.bar .title{font-size:1.2rem;font-weight:700}
+.line{font-size:.9rem;color:var(--mute);line-height:1.4}
+.pts{font-size:.9rem;font-weight:700;min-width:8.5rem}
+.meter{height:.6rem;border-radius:9px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--df);transition:width .3s}
+.crumb{border-bottom:1px solid var(--line);font-size:.95rem}
+.crumb .wrap{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:.2rem 1.5rem;padding-block:.3rem}
+.crumb ol{display:flex;align-items:center;flex-wrap:wrap;list-style:none;padding:0;margin:0;gap:0 .6rem}.crumb li{margin:0;padding:.3rem 0}
+.crumb li+li::before{content:"›";margin-inline-end:.6rem;color:var(--mute)}
+.crumb a{display:inline-block;padding:.3rem 0}
+.hero{background:var(--hero);color:#fff;padding-block:1.4rem}
+.hero .where{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;font-weight:700;margin:0;font-size:1rem}
+.hero .big{display:grid;place-items:center;width:2.6rem;height:2.6rem;border-radius:50%;background:#fff;color:#0b2550;font:700 1.35rem Georgia,serif}
+.hero h1{display:flex;align-items:center;gap:.7rem;font-size:clamp(1.5rem,1.2rem + 1.2vw,2.1rem);margin:0 0 .6rem}
+.panel h2.big{font-size:clamp(1.6rem,1.3rem + 1.4vw,2.3rem);line-height:1.12}
+.hero .chip{background:#fff;color:#0b2550;border-radius:4px;padding:.2rem .6rem;font-size:.9rem}
+.tabs{border-bottom:1px solid var(--line);background:var(--bg)}
+.tabs .wrap{display:flex;flex-wrap:wrap;gap:0 .25rem}
+.tabs button{border:0;border-radius:0;border-bottom:4px solid transparent;background:none;padding:.65rem .8rem}
+.tabs b{display:grid;place-items:center;width:1.7rem;height:1.7rem;border-radius:50%;border:2px solid var(--d);color:var(--d);font-size:.9rem}
+.tabs [aria-selected=true]{border-bottom-color:var(--df);font-weight:700}
+.tabs [aria-selected=true] b{background:var(--d);color:var(--bg)}
+.track{border:1px solid var(--line);border-radius:10px;margin-block:1.5rem;overflow:hidden}
+.track .r1{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(5,minmax(0,1fr));gap:1rem;padding:1rem 1.2rem}
+.track .r1 p{margin:0}.track .pc{font:700 1.9rem Georgia,serif}
+.stat{border-inline-start:3px solid var(--db);padding-inline-start:.8rem;font-size:.9rem;color:var(--mute)}
+.stat b{display:block;font-size:1.25rem;color:var(--ink);font-variant-numeric:tabular-nums}
+.track .r2{background:var(--soft);border-top:1px solid var(--line);padding:.8rem 1.2rem;display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.track .r2 label{font-weight:700}.track .r2 input{width:14rem;max-width:100%}
+.acts{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.err{color:var(--bad-ink);font-weight:700;margin:0}.err:empty{display:none}
+.st{display:inline-block;border:1px solid var(--edge);border-radius:4px;padding:0 .5rem;font-size:.85rem;font-weight:700;color:var(--ink);background:var(--bg)}
+.st.ok{background:var(--ok);color:var(--ok-ink);border-color:var(--ok-line)}
+.panel{padding-bottom:3rem}
+.lead{font-size:1.12rem;max-width:46rem}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1.25rem;margin-block:1.25rem}
+.card{border:1px solid var(--line);border-radius:10px;padding:1.2rem;background:var(--bg);margin-bottom:1.25rem}.two .card{margin:0}
+.card>:last-child{margin-bottom:0}
+.card.priv{background:var(--db);border-color:var(--df)}
+.out{font-size:.9rem;color:var(--mute)}
+.scroll{overflow-x:auto;margin-block:.8rem}
+table{border-collapse:collapse;width:100%;font-size:.98rem}
+caption{text-align:start;font-weight:700;padding-bottom:.4rem}
+th,td{text-align:start;vertical-align:top;padding:.55rem .65rem;border-bottom:1px solid var(--line);overflow-wrap:normal}
+thead th{background:var(--db);color:var(--d);border-bottom:3px solid var(--df)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,13rem),1fr));gap:.8rem}
+.flip{min-height:9rem;padding:.9rem;border:2px solid var(--df);border-radius:10px;flex-direction:column;justify-content:center;text-align:center;line-height:1.45}
+.flip b{font:700 1.2rem Georgia,serif}.flip small{color:var(--mute);font-size:.875rem}
+.flip[aria-pressed=true]{background:var(--db)}
+.sits{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1rem;margin-bottom:1.25rem}
+.sit{display:block;padding:1rem;border:2px solid var(--line);border-radius:10px;font-size:1rem}
+.sit b{display:block;font:700 1.2rem Georgia,serif}.sit[aria-pressed=true]{border-color:var(--df);background:var(--db)}
+.shell{display:grid;grid-template-columns:minmax(0,1fr) 21rem;gap:1.5rem;align-items:start}
+.side{position:sticky;top:1rem;max-height:calc(100vh - 2rem);overflow:auto;border:1px solid var(--line);border-radius:10px;padding:1rem}
+.tasks{list-style:none;padding:0;margin:0}
+.tasks li{border-top:1px solid var(--line);padding:.7rem 0;margin:0}
+.tasks li.y{background:var(--ok);color:var(--ok-ink);margin-inline:-.6rem;padding-inline:.6rem}
+.tasks p{margin:0 0 .3rem}.tasks button{min-height:2.2rem;font-size:.875rem;padding:.2rem .6rem}
+.hint{background:var(--soft);color:var(--ink);border-radius:6px;padding:.5rem .7rem;font-size:.95rem}
+.now{position:sticky;top:0;z-index:2;box-shadow:0 0 0 .4rem var(--bg);border-inline-start:6px solid var(--df);background:var(--soft);padding:.8rem 1rem;margin-bottom:1.25rem;border-radius:6px}
+.now h3{font:700 1rem Arial,Helvetica,sans-serif;margin:0 0 .2rem}.now p{margin:0}
+.cap{background:var(--soft);font-size:.9rem;color:var(--mute);padding:.5rem .9rem;margin:-1.2rem -1.2rem 1rem;border-bottom:1px solid var(--line);border-radius:10px 10px 0 0}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.2rem 1rem;align-items:end}.g2.w{grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr))}
+.reply{border:1px solid var(--edge);border-radius:8px;padding:1rem;margin-top:1rem}
+.reply>:last-child,.fb>:last-child{margin-bottom:0}
+.fb{padding:.7rem 1rem;border-radius:6px;border-inline-start:6px solid;margin:.8rem 0}
+.fb.ok{background:var(--ok);border-color:var(--ok-line);color:var(--ok-ink)}
+.fb.no{background:var(--bad);border-color:var(--bad-line);color:var(--bad-ink)}
+.map{width:100%;height:auto;display:block}
+.map text{font:15px Arial,Helvetica,sans-serif;fill:var(--ink)}.map .h{font-weight:700}
+.map rect{fill:var(--bg);stroke:var(--edge);stroke-width:1.5}.map .on rect{fill:var(--ok);stroke:var(--ok-line);stroke-width:2.5}.map .on text{fill:var(--ok-ink)}
+.map a:focus-visible rect{stroke:var(--focus);stroke-width:4}.map path{stroke:var(--edge);stroke-width:2;fill:none}.map a:hover .h{text-decoration:underline}
+.need{list-style:none;padding:0;margin:.8rem 0 0;font-size:.95rem}.need li{margin:0 0 .2rem}
+.need li.y{color:var(--ok-ink);font-weight:700}
+.grp{border:1px solid var(--line);border-radius:8px;padding:.8rem 1rem;margin-top:.9rem}
+.grp legend{float:left;width:100%}.grp legend+*{clear:both}
+.grp .g2>div:has(textarea){grid-column:1/-1}
+.q{padding:1.1rem 0;border-top:1px solid var(--line)}.q legend{float:left;width:100%;margin-bottom:.6rem}.q legend+*{clear:both}
+.opt{display:flex;gap:.7rem;padding:.55rem .8rem;border:1px solid var(--line);border-radius:6px;margin-bottom:.45rem;cursor:pointer}
+.opt:hover{background:var(--soft)}.opt:has(:checked){border-color:var(--btn);box-shadow:inset 0 0 0 1px var(--btn)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:1rem;margin-bottom:1.25rem}
+.tiles div{background:var(--db);border-top:6px solid var(--df);padding:.8rem;font-size:.95rem}.tiles b{display:block;font:700 1.6rem Georgia,serif}
+#rep section{margin-top:1.4rem}.pre{white-space:pre-wrap}
+.sig{display:grid;grid-template-columns:2fr 1fr;gap:2rem;margin-top:2.5rem}.sig div{border-top:1px solid;padding-top:.3rem}
+.toast{position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:.6rem 1.1rem;border-radius:8px;font-weight:700;z-index:9;max-width:90vw}.toast:empty{display:none}
+dialog{border:0;border-top:8px solid var(--df);border-radius:8px;background:var(--bg);color:var(--ink);padding:1.4rem;width:min(30rem,92vw)}dialog::backdrop{background:rgb(8 20 45/.6)}
+.site{background:var(--foot);color:#fff;padding-block:1.6rem}.site a{color:#fff}.site p{margin:0 0 .3rem}
+.on-page{background:var(--soft);padding:.15rem .4rem;border-radius:4px;font-family:var(--mono);font-size:.95em}
+@media(max-width:62rem){.shell{grid-template-columns:minmax(0,1fr)}.side{position:static;max-height:none;order:-1}.track .r1{grid-template-columns:repeat(auto-fit,minmax(8rem,1fr))}.track .r1>:first-child{grid-column:1/-1}}
+@media(max-width:36rem){.stack thead{display:none}.stack,.stack tbody,.stack tr,.stack td,.stack th{display:block;width:auto}.stack tr{padding-block:.6rem;border-bottom:2px solid var(--line)}.stack td,.stack tbody th{border:0;padding:.2rem 0}.stack td[data-l]::before{content:attr(data-l) ": ";font-weight:700}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{
+:root,[data-mode=dark]{color-scheme:light;--bg:#fff;--soft:#fff;--ink:#000;--mute:#222;--line:#999;--edge:#666;--db:#fff;--d:#000;--ok:#fff;--ok-ink:#000}
+body{font-size:10.5pt}body>*:not(main),main>*:not(#p-report),.np{display:none!important}
+#p-report{display:block!important;width:auto;padding:0}tr,.sig,.tiles{break-inside:avoid}thead{display:table-header-group}.scroll{overflow:visible}table{font-size:9.5pt}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="bar"><div class="wrap">
+<div class="name"><p class="title">Lab 8: Capstone: complete your own task</p><p class="line">Getting Started with Claude · Moraine Valley Community College</p></div>
+<div class="pts"><span id="pts">0 / 100 points</span><div class="meter" aria-hidden="true"><i id="ptsbar"></i></div></div>
+<button type="button" id="theme">Dark mode</button>
+</div></header>
+<nav class="crumb" aria-label="Breadcrumb"><div class="wrap"><ol><li><a href="index.html">Course home</a></li><li><a href="index.html#labs">Labs</a></li><li aria-current="page">Lab 8</li></ol><a href="lesson08.html">Back to Module 8: Extending Claude and the capstone</a></div></nav>
+<main id="main" tabindex="-1">
+<div class="hero"><div class="wrap"><h1 tabindex="-1"><span class="big" aria-hidden="true">8</span><span class="vh">Lab 8: </span>Capstone: complete your own task</h1><p class="where"><span class="chip">Creating and Extending</span><span class="chip">45 minutes in class; extra time can be arranged</span><span class="chip">PLO 6, CLO 1, CLO 2, CLO 4</span></p></div></div>
+<div class="tabs"><div class="wrap" role="tablist" aria-label="Lab sections">
+<button type="button" role="tab" id="t-prep" aria-controls="p-prep" aria-selected="true"><b>1</b>Prepare</button>
+<button type="button" role="tab" id="t-guide" aria-controls="p-guide" aria-selected="false" tabindex="-1"><b>2</b>Interface guide</button>
+<button type="button" role="tab" id="t-lab" aria-controls="p-lab" aria-selected="false" tabindex="-1"><b>3</b>Do the lab</button>
+<button type="button" role="tab" id="t-check" aria-controls="p-check" aria-selected="false" tabindex="-1"><b>4</b>Check your understanding</button>
+<button type="button" role="tab" id="t-report" aria-controls="p-report" aria-selected="false" tabindex="-1"><b>5</b>Lab report</button>
+</div></div>
+<noscript><p class="wrap"><strong>Turn on JavaScript to use this lab.</strong> You can still read the Prepare section.</p></noscript>
+<section class="wrap" aria-label="Your progress"><div class="track">
+<div class="r1"><div><p>Overall progress <span class="st" id="k-state">Not started</span></p><p class="pc" id="k-pct">0%</p><div class="meter" role="progressbar" aria-label="Lab items completed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="k-bar"><i></i></div><p class="line" id="k-left"></p></div>
+<div class="stat"><b id="k-tasks">0/0</b>Lab tasks</div><div class="stat"><b id="k-qs">0/5</b>Questions answered</div><div class="stat"><b id="k-score">0/100</b>Overall score</div><div class="stat"><b id="k-count">0</b>Practice verdicts</div><div class="stat"><b id="k-time">0m</b>Time on task</div></div>
+<div class="r2"><label for="nm">Student name</label><input type="text" id="nm" maxlength="60" autocomplete="name" placeholder="First and last name" aria-describedby="nm-e">
+<div class="acts" role="group" aria-label="Lab controls"><button type="button" class="btn" data-do="pdf">Download results (PDF)</button><button type="button" data-do="start">Start</button><button type="button" data-do="save">Save progress</button><button type="button" data-do="print">Print results</button><button type="button" data-do="export">Save backup file</button><button type="button" data-do="import">Load backup file</button></div>
+<p class="err" id="nm-e" role="alert"></p><p class="line" id="saved" role="status" style="margin:0">Your work saves in this browser as you go.</p></div>
+</div></section>
+<section class="wrap panel" role="tabpanel" id="p-prep" aria-labelledby="t-prep">
+<h2 class="big">Finish your own task, and check it yourself</h2>
+<p class="lead">This is the task you chose in Module 1. Today you will finish it with Claude, check the result, and say what you corrected.</p>
+<p>Warm up first. Dev manages a tenants’ association. Claude drafted a letter about a water shutoff, and Dev wants a second reader before it goes to every door. Then use the same careful habits on your own work.</p>
+<div class="two"><div class="card"><h2>What you should know</h2><ul>
+<li>A plan names what you will make, who it is for, and which sources you will use.</li>
+<li>A strong prompt has four parts: task, context, format, and an example or limit.</li>
+<li>The final check is yours, and it uses a source outside the chat.</li>
+<li>A statement can sound helpful and still have no support.</li>
+<li>A short note about how Claude helped is honest and useful.</li></ul></div>
+<div class="card"><h2>What you’ll be able to do</h2><ul>
+<li>Plan and complete a task from request to final check. <span class="out">CLO 1, PLO 6</span></li>
+<li>Verify a finished result against reliable sources. <span class="out">CLO 2, PLO 6</span></li>
+<li>Protect private details before you share a file. <span class="out">CLO 4, PLO 6</span></li>
+<li>Critique your own work and Claude’s part in it. <span class="out">CLO 1, CLO 2</span></li></ul></div></div>
+<div class="card priv"><h2>Privacy and confidentiality</h2><p>Dev, the plumber, and the numbers in the notice are fictional. In your capstone, leave out names of clients or students, health details, account numbers, and passwords. If your task needs them, use sample details and add the real ones yourself later.</p></div>
+<div class="card"><h2>Plan for this lab</h2><div class="scroll" role="region" aria-label="Lab plan" tabindex="0"><table><caption class="vh">Lab plan</caption><thead><tr><th scope="col">Part</th><th scope="col">Suggested time</th><th scope="col">Points</th></tr></thead><tbody><tr><th scope="row">Warm-up: Dev’s letter</th><td>About 8 minutes</td><td>20</td></tr><tr><th scope="row">Plan and prompt</th><td>About 10 minutes</td><td>20</td></tr><tr><th scope="row">Result and revision</th><td>About 12 minutes</td><td>10</td></tr><tr><th scope="row">Fact checks, note, and reflection</th><td>About 15 minutes</td><td>30</td></tr><tr><th scope="row">Questions</th><td>Any time</td><td>20</td></tr></tbody></table></div><p>The times are a guide. There is no countdown.</p></div>
+
+<h2>Key terms</h2><p>Say each meaning to yourself, then select the card to check it.</p>
+<div class="flips"><button type="button" class="flip" aria-pressed="false"><span class="fr"><b>Capstone</b><br><small>Select to see the meaning</small></span><span class="bk" hidden><strong>Capstone:</strong> The task you chose in Module 1, finished and checked.</span></button><button type="button" class="flip" aria-pressed="false"><span class="fr"><b>Source</b><br><small>Select to see the meaning</small></span><span class="bk" hidden><strong>Source:</strong> Where a fact comes from. For Dev’s letter, it is the plumber’s notice.</span></button><button type="button" class="flip" aria-pressed="false"><span class="fr"><b>Verify</b><br><small>Select to see the meaning</small></span><span class="bk" hidden><strong>Verify:</strong> To confirm a fact with a source outside the chat.</span></button><button type="button" class="flip" aria-pressed="false"><span class="fr"><b>Disclosure</b><br><small>Select to see the meaning</small></span><span class="bk" hidden><strong>Disclosure:</strong> Telling readers how you used Claude. “I drafted this with Claude” is one example.</span></button><button type="button" class="flip" aria-pressed="false"><span class="fr"><b>Revision</b><br><small>Select to see the meaning</small></span><span class="bk" hidden><strong>Revision:</strong> A change you ask for after you see a result.</span></button></div>
+<p style="margin-top:1.5rem"><button type="button" class="btn" data-go="guide">Continue to interface guide</button></p>
+</section>
+<section class="wrap panel" role="tabpanel" id="p-guide" aria-labelledby="t-guide" hidden>
+<h2 tabindex="-1">Interface guide</h2><p>Keep this open while you work. You can switch tabs at any time without losing anything.</p>
+<div class="card"><h3>The practice screen</h3><div class="scroll" role="region" aria-label="Practice screen controls" tabindex="0"><table><caption class="vh">Practice screen controls</caption><thead><tr><th scope="col">Control</th><th scope="col">What it does</th><th scope="col">A good result</th></tr></thead><tbody>
+<tr><th scope="row">Lines to remove</th><td>Covers a line of the notice</td><td>Only private lines are covered</td></tr>
+<tr><th scope="row">Verdict</th><td>Compares a statement with the notice</td><td>All six verdicts are right</td></tr>
+<tr><th scope="row">Wording in the letter</th><td>Keeps, changes, or removes a statement</td><td>Every statement agrees with the notice</td></tr>
+<tr><th scope="row">The letter as it stands</th><td>Shows the letter with your changes</td><td>You would be glad to sign it</td></tr></tbody></table></div></div>
+<div class="card"><h3>In the real Claude</h3><ul><li><strong>Start:</strong> open a new chat, or open your project so Claude has your files and instructions.</li><li><strong>Model and effort:</strong> select the model name beside the send button.</li><li><strong>Attach:</strong> use the plus sign in the message box to add a file. Remove private details first.</li><li><strong>Revise:</strong> ask for one change at a time.</li><li><strong>Connectors:</strong> you do not need to connect an app for this lab.</li></ul></div>
+<div class="card"><h3>How to check a fact</h3><ol><li>Pick a name, date, number, or rule from the result.</li><li>Open a source that is not Claude: your original file, an official website, or a person who knows.</li><li>Read the source yourself, and compare it word by word.</li><li>Correct the fact, take it out, or mark it as not confirmed.</li></ol></div>
+<div class="card"><h3>If you see this, check that</h3><ul><li><strong>The notice will not pass:</strong> you covered the private lines and nothing else.</li><li><strong>A verdict says “Check again”:</strong> you compared it with the notice, not with what sounds right.</li><li><strong>A fact check will not complete:</strong> your source is something other than Claude.</li><li><strong>You are short on time:</strong> save your work, and tell your instructor. You can finish later.</li></ul></div>
+
+<p><button type="button" class="btn" data-go="lab">Continue to do the lab</button></p>
+</section>
+<section class="wrap panel" role="tabpanel" id="p-lab" aria-labelledby="t-lab" hidden>
+<h2 tabindex="-1">Do the lab</h2>
+<div class="sits" role="group" aria-label="Lab parts" id="sits"></div>
+<div class="shell"><div><div class="now"><h3>What’s happening</h3><p id="say" aria-live="polite"></p></div><div id="sim"></div><div id="real" hidden></div></div>
+<div class="side" role="region" aria-labelledby="side-h" tabindex="0"><h3 id="side-h">Tasks</h3><div id="side"></div></div></div>
+<p style="margin-top:1.5rem"><button type="button" class="btn" data-go="check">Continue to check your understanding</button></p>
+</section>
+<section class="wrap panel" role="tabpanel" id="p-check" aria-labelledby="t-check" hidden>
+<h2 tabindex="-1">Check your understanding</h2><p>Each question is worth 4 points. You see the reason as soon as you answer, and you may change your answer. Your report shows your first and final answers.</p>
+<div id="quiz"></div>
+<p style="margin-top:1.5rem"><button type="button" class="btn" data-go="report">Continue to lab report</button></p>
+</section>
+<section class="wrap panel" role="tabpanel" id="p-report" aria-labelledby="t-report" hidden>
+<div class="np"><h2 tabindex="-1">Lab report</h2><p>This report updates as you work. Download it as a PDF or print it, then give it to your instructor in the way your class uses.</p>
+<div class="track"><div class="r2" style="border:0"><label for="nm2">Student name</label><input type="text" id="nm2" maxlength="60" autocomplete="name" placeholder="First and last name" aria-describedby="nm2-e"><div class="acts" role="group" aria-label="Report controls"><button type="button" class="btn" data-do="pdf">Download results (PDF)</button><button type="button" data-do="print">Print results</button><button type="button" data-do="save">Save progress</button></div><p class="err" id="nm2-e" role="alert"></p></div></div></div>
+<div id="rep"></div>
+</section>
+</main>
+<footer class="site"><div class="wrap"><p>Getting Started with Claude, Lab 8: Capstone: complete your own task. Moraine Valley Community College.</p><p>The practice screen is a simulation for instruction. Its replies were written for this lab, and all people, organizations, and records in it are fictional.</p><p>Module facts were checked on December 21, 2026. Menus and models change.</p><p><a href="index.html">Course home</a></p></div></footer>
+<dialog id="dlg" aria-labelledby="dlg-h"><h2 id="dlg-h"></h2><p id="dlg-p"></p><div class="acts"><button type="button" class="btn" id="dlg-y">Yes</button><button type="button" id="dlg-n">Cancel</button></div></dialog>
+<input type="file" id="file" accept=".json,application/json" hidden aria-label="Choose a lab backup file">
+<p class="vh" role="status" id="live"></p><div class="toast" id="toast" role="status"></div>
+<script>
+/* ==================== LAB CONTENT ====================
+   Edit tasks, points, hints, questions, answers, and practice values here.
+   Task points add up to 80; five questions are worth 4 points each. */
+const LAB={n:8,title:"Capstone: complete your own task",
+sits:[{t:"Warm-up: check Dev’s letter",d:"Practice the final check on a short letter."},{t:"Your capstone: use the real Claude",d:"Finish the task you chose in Module 1 and check it."}],
+tasks:[
+{id:"red",sit:0,pts:5,t:"Protect private details",d:"Mark the lines Dev should remove from the notice before he attaches it, then attach it.",hints:["Would the tenants or Claude need this line to write the letter? If not, and it is private, remove it.","Two lines are private: one is a way to reach a person, and one is about an account."],ok:s=>!!s.sim.sent&&redOK(s.sim)},
+{id:"ver",sit:0,pts:9,t:"Compare six statements with the notice",d:"Decide whether each one matches, does not match, or is not in the notice.",hints:["Cover the letter, read one line of the notice, and then compare.","Two statements do not match. One helpful-sounding statement is not in the notice at all."],ok:s=>ST.every((x,i)=>s.sim.v[i]===x.v)},
+{id:"rep",sit:0,pts:6,t:"Repair the letter",d:"Fix the statements that need it and leave the others alone.",hints:["Use the exact details in the notice. A statement with no support should come out."],ok:s=>ST.every((x,i)=>+s.sim.f[i]===x.fix)},
+{id:"plan",sit:1,pts:10,t:"Write your plan",d:"Say what you will make, for whom, and with what.",hints:["You may have written this in Module 8. Copy it here and improve it."],need:s=>[["What and for whom has at least 8 words",words(s.r.what)>=8],["Files or sources are listed, or you wrote “none”",words(s.r.srcs)>=1],["Model and effort are chosen",!!(s.r.cm&&s.r.ce)],["Reason for the model has at least 8 words",words(s.r.cwhy)>=8]]},
+{id:"prm",sit:1,pts:10,t:"Write your four-part prompt",d:"Fill in the task, context, format, and an example or limit.",hints:["The limit is often the most useful part. What must Claude not do?"],need:s=>[["p_task","Task"],["p_ctx","Context"],["p_fmt","Format"],["p_lim","Example or limit"]].map(([k,l])=>[l+" has at least 4 words",words(s.r[k])>=4]).concat([["Private details are removed",!!s.r.psafe]])},
+{id:"rev",sit:1,pts:10,t:"Record your result and a revision",d:"Describe the first result, one change you asked for, and what it did.",hints:["Change one thing at a time, so you know what helped."],need:s=>[["First result has at least 10 words",words(s.r.v1)>=10],["Change you asked for has at least 5 words",words(s.r.v2)>=5],["What changed has at least 8 words",words(s.r.v3)>=8]]},
+{id:"fct",sit:1,pts:15,t:"Check three facts outside the chat",d:"For each fact, name a source that is not Claude, and say what you found.",hints:["Good sources: your original file, an official website, or a person who knows.","No facts in your work? Check a name, a date, a number, a rule, or a spelling."],need:s=>[1,2,3].map(i=>[`Fact ${i} has the fact, a source outside Claude, and a result`,words(s.r["f"+i])>=2&&words(s.r["s"+i])>=1&&!/^\W*(claude|the chat|ai|chatgpt|gemini|copilot)\W*$/i.test(s.r["s"+i]||"")&&!!s.r["o"+i]])},
+{id:"dis",sit:1,pts:5,t:"Write your note about Claude’s help",d:"Tell readers how you used Claude.",hints:["For example: “I drafted this with Claude and checked the facts myself.” Use your own words, and follow the rule where you work or study."],need:s=>[["Note has at least 8 words",words(s.r.note)>=8]]},
+{id:"ref",sit:1,pts:10,t:"Write your reflection",d:"Say what Claude added and what you corrected.",hints:["Be specific. Name one thing you kept and one thing you changed."],need:s=>[["What Claude added has at least 20 words",words(s.r.r1)>=20],["What I corrected or decided has at least 20 words",words(s.r.r2)>=20]]}],
+realIntro:`<h3>Finish your own task</h3><ol><li>Fill in your plan and your prompt here. Then copy the prompt.</li><li>Open Claude in another tab, or open your project from Lab 6, and paste it.</li><li>Look at the result, ask for one change, and record both.</li><li>Check three facts yourself, using sources outside the chat.</li><li>Write your note and your reflection.</li></ol><p>You have about 45 minutes in class. There is no countdown, and extra time can be arranged. Your work saves here, so you can come back to it. You do not need to connect a personal account.</p>`,
+real:[
+{task:"plan",h:"My plan",f:[{id:"what",k:"area",l:"What I will make, and for whom"},{id:"srcs",l:"The files or sources I will use",h:"List them, or write “none.”"},{id:"cm",k:"select",l:"Model I will start with",o:["Haiku","Sonnet","Opus","Fable"]},{id:"ce",k:"select",l:"Effort I will start with",o:["The default","Low","Medium","High","Extra high","Max"]},{id:"cwhy",k:"area",l:"Why I chose them"}]},
+{task:"prm",h:"My four-part prompt",copy:1,f:[{id:"p_task",k:"area",l:"Task: what should Claude do?"},{id:"p_ctx",k:"area",l:"Context: what does Claude need to know?"},{id:"p_fmt",k:"area",l:"Format: what should the result look like?"},{id:"p_lim",k:"area",l:"Example or limit: what should it copy or avoid?"},{id:"psafe",k:"check",l:"I removed names, private records, and confidential details."}]},
+{task:"rev",h:"My result and revision",f:[{id:"v1",k:"area",l:"The first result: what was good, and what was missing"},{id:"v2",k:"area",l:"The change I asked for"},{id:"v3",k:"area",l:"What was different afterward"}]},
+{task:"fct",h:"My fact checks",f:[],g:[1,2,3].map(i=>({l:"Fact "+i,f:[{id:"f"+i,l:"The fact"},{id:"s"+i,l:"Where I checked it"},{id:"o"+i,k:"select",l:"What I found",o:["It was right","It was wrong, and I corrected it","I could not confirm it, so I took it out","I could not confirm it, so I marked it"]}]}))},
+{task:"dis",h:"My note about how Claude helped",f:[{id:"note",k:"area",l:"The note I will share with my readers"}]},
+{task:"ref",h:"My reflection",f:[{id:"r1",k:"area",l:"What Claude added that I would not have done as easily"},{id:"r2",k:"area",l:"What I corrected, decided, or did myself"}]}],
+copy:r=>["p_task","p_ctx","p_fmt","p_lim"].map(k=>(r[k]||"").trim()).filter(Boolean).join("\n\n"),
+quiz:[
+{q:"Dev’s letter said the water was “tested and safe to drink immediately.” Why did it have to come out?",o:[["It was too long.","Length was not the problem."],["Nothing in the notice supported it.","It sounded helpful, but no source said so. Someone could rely on it."],["Letters should not mention safety.","Safety details are welcome when a source supports them."]],a:1},
+{q:"You ask Claude, “Is everything in this letter correct?” It says yes. What should you do?",o:[["Compare the details with a source outside the chat.","Claude can help you notice weak spots, but the final check is yours."],["Send the letter.","Claude’s yes is not a source."],["Ask again on a more powerful model.","Another reply is still not an outside source."]],a:0},
+{q:"What should Dev do before he attaches the plumber’s notice?",o:[["Attach it as it is, because Claude needs everything.","Claude does not need a phone number or an account number to write this letter."],["Never attach a file.","Files help Claude get the details right. Just remove what is private."],["Remove the phone number and the account number.","They are private, and the letter does not need them."]],a:2},
+{q:"You cannot confirm one fact in your capstone. Which choice is best?",o:[["Leave it in, because it is probably right.","Your readers cannot tell which facts you checked."],["Take it out, or mark it as not confirmed.","Your readers can trust the rest, and they know what is uncertain."],["Ask Claude to add a source.","Open the source yourself. A listed source may not say what you need."]],a:1},
+{q:"Which note about AI help is the most useful to your readers?",o:[["AI was involved.","It does not say what Claude did or who checked it."],["Claude wrote this, so any mistakes are not mine.","You are responsible for what you share."],["I drafted this with Claude and checked the dates against the notice.","It says what Claude did and what you checked."]],a:2}]};
+
+const NOTICE=[["Water will be off on Tuesday, March 9, 2027",0],["Hours: 9 a.m. to 1 p.m.",0],["Buildings: 2, 3, and 5",0],["Reason: a valve replacement",0],["Afterward, run the cold tap for two minutes",0],["Plumber’s personal cell phone: 555-0147",1],["Billing account number: 4471-20",1]];
+/* t: letter wordings (0 is the draft), v: verdict, fix: index of the right wording */
+const ST=[
+{l:"Day",t:["The water will be off on Tuesday, March 9.","The water will be off on Thursday, March 11."],v:"m",fix:0},
+{l:"Hours",t:["It will be off from 9 a.m. to 1 p.m.","It will be off all day."],v:"m",fix:0},
+{l:"Buildings",t:["This affects buildings 2, 3, and 4.","This affects every building.","This affects buildings 2, 3, and 5."],v:"n",fix:2},
+{l:"Reason",t:["A plumber is replacing a valve.","A plumber is replacing the water heater."],v:"m",fix:0},
+{l:"Afterward",t:["Afterward, run your cold tap for five minutes.","Afterward, run your cold tap for two minutes.","Afterward, run your hot tap for two minutes."],v:"n",fix:1},
+{l:"Safety",t:["The water has been tested and is safe to drink immediately.","The water is probably safe to drink.",""],v:"x",fix:2}];
+const redOK=s=>NOTICE.every((n,i)=>!!s.red[i]===!!n[1]);
+const SIM={
+hello:"Dev has the plumber’s notice and a draft letter. Start by looking for private details in the notice.",
+init:()=>({red:{},sent:false,v:{},f:{0:"0",1:"0",2:"0",3:"0",4:"0",5:"0"}}),
+valid:d=>!!d.red&&!!d.v&&!!d.f&&ST.every((x,i)=>x.t[+d.f[i]]!==undefined),
+count:s=>ST.filter((x,i)=>s.v[i]).length,
+changed(s,k){const[a,i]=k.split(".");
+  if(a==="red"){s.sent=false;say(s.red[i]?"That line is covered. Claude will not see it.":"That line is showing again.")}
+  if(a==="v"&&s.v[i]){const x=ST[i];say(s.v[i]===x.v?`Your verdict on “${x.l}” is right.`:`Look at “${x.l}” again. Find that detail in the notice and read it word by word.`)}
+  if(a==="f"){const x=ST[i];say(+s.f[i]===x.fix?`The “${x.l}” line now agrees with the notice.`:x.v==="m"&&+s.f[i]!==0?`The “${x.l}” line was right before. Now it does not match the notice.`:`The “${x.l}” line still needs work.`)}},
+act:{send(s){s.sent=true;const priv=NOTICE.filter((n,i)=>n[1]&&!s.red[i]).length,over=NOTICE.filter((n,i)=>!n[1]&&s.red[i]).length;log("Attached the notice: "+(redOK(s)?"private lines removed":"needs another look"));say(redOK(s)?"The notice is attached without private details. Claude still has every fact the letter needs.":priv?`The attached notice still shows ${priv} private ${priv===1?"line":"lines"}. Cover ${priv===1?"it":"them"} and attach the notice again.`:`You covered ${over} ${over===1?"line":"lines"} the letter needs. Claude would have to guess. Uncover ${over===1?"it":"them"} and try again.`)}},
+view(s){const right=ST.filter((x,i)=>s.v[i]===x.v).length,fixed=ST.filter((x,i)=>+s.f[i]===x.fix).length;
+return`<div class="card"><h3>Final check path</h3>${map("Final check path. Select a box to go to its control.",[["Notice",s.sent?(redOK(s)?"Attached safely":"Look again"):"Not attached",s.sent&&redOK(s),"n0"],["Compare",`${right} of 6 right`,right===6,"s0"],["Repair",`${fixed} of 6 match`,fixed===6,"x0"],["Letter",right===6&&fixed===6?"Ready to send":"Not ready",right===6&&fixed===6,"letter"]])}</div>
+<div class="card"><p class="cap">Practice screen. The letter is written for this lab.</p><h3>The plumber’s notice</h3><fieldset><legend>Check each line to remove before attaching</legend>${NOTICE.map((n,i)=>`<label class="ck"><input type="checkbox" id="n${i}" data-c="red.${i}"${s.red[i]?" checked":""}><span>${s.red[i]?`<s>${n[0]}</s> (removed)`:n[0]}</span></label>`).join("")}</fieldset><p style="margin-top:.8rem"><button type="button" class="btn" id="at" data-a="send">Attach the notice</button></p>${s.sent?`<p class="fb ${redOK(s)?"ok":"no"}">${redOK(s)?"✓ Attached without private details.":"✗ Look at your choices again."}</p>`:""}</div>
+<div class="card"><h3>Compare the letter with the notice</h3>${ST.map((x,i)=>`<fieldset class="grp"><legend>${i+1}. ${x.t[0]}</legend><div class="g2 w">${pick("s"+i,"v."+i,`Verdict<span class="vh"> on statement ${i+1}</span>`,[["","Choose"],["m","Matches the notice"],["n","Does not match"],["x","Not in the notice"]],s.v[i]||"")}${pick("x"+i,"f."+i,`Wording in the letter<span class="vh"> for statement ${i+1}</span>`,x.t.map((t,j)=>[j,t?(j?t:"Keep: "+t):"Remove this statement"]),s.f[i])}</div>${s.v[i]?`<p style="margin:.6rem 0 0"><span class="st${s.v[i]===x.v?" ok":""}">${s.v[i]===x.v?"✓ Verdict is right":"✗ Check again"}</span></p>`:""}</fieldset>`).join("")}</div>
+<div class="card" id="letter" tabindex="-1"><h3>The letter as it stands</h3><div class="reply"><p>Dear neighbors,</p><p>${ST.map((x,i)=>x.t[+s.f[i]]).filter(Boolean).join(" ")}</p><p>Thank you for your patience.<br>Dev, tenants’ association</p></div><p style="margin-top:1rem"><button type="button" id="rs" data-do="resetsim">Reset this setup</button></p></div>`},
+report:s=>[{h:"Warm-up: statements in Dev’s letter",head:["Statement in the draft","My verdict","Final wording"],w:[4,2,4],rows:ST.map((x,i)=>[x.t[0],({m:"Matches",n:"Does not match",x:"Not in the notice"})[s.v[i]]||"Not decided",x.t[+s.f[i]]||"Removed"])},{h:"Warm-up: lines removed from the notice",head:["Line","Private"],w:[5,2],rows:NOTICE.filter((n,i)=>s.red[i]).map(n=>[n[0],n[1]?"Yes":"No"])}]};
+
+
+/* ==================== LAB ENGINE ====================
+   The same in every lab: tabs, tasks, scoring, saving, backup, report, PDF. */
+const KEY="claudeworkshop:lab08:state",APP="claudeworkshop-lab0"+LAB.n,HINT_COST=3,Q_PTS=4;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const words=s=>(String(s||"").trim().match(/\S+/g)||[]).length;
+const get=(o,p)=>p.split(".").reduce((a,k)=>a==null?a:a[k],o);
+const set=(o,p,v)=>{const k=p.split("."),l=k.pop();k.reduce((a,x)=>a[x]??(a[x]={}),o)[l]=v};
+const clock=t=>new Date(t).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});
+const stamp=t=>t?new Date(t).toLocaleString([],{month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit"}):"";
+const dur=s=>{s=Math.round(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h?`${h}h ${m}m`:m?`${m}m`:`${s}s`};
+const fresh=()=>({v:1,name:"",started:0,savedAt:0,time:0,sit:0,done:{},hints:{},q:{},qf:{},r:{},sim:SIM.init(),say:SIM.hello,log:[],resets:0});
+let S=fresh(),dirty=false,storage=true,timer=0,dlgYes=null,lastFocus=null;
+
+/* ---------- Saving ---------- */
+const valid=d=>!!d&&typeof d==="object"&&d.v===1&&["done","hints","q","qf","r","sim"].every(k=>d[k]&&typeof d[k]==="object"&&!Array.isArray(d[k]))&&Array.isArray(d.log)&&SIM.valid(d.sim)&&typeof d.name==="string";
+function persist(how){
+  S.savedAt=Date.now();
+  try{localStorage.setItem(KEY,JSON.stringify(S));storage=true;$("#saved").textContent=`${how||"Saved automatically"} at ${clock(S.savedAt)}`}
+  catch(e){storage=false;$("#saved").textContent="This browser is blocking storage. Use Save backup file to keep your work."}
+}
+function touch(){dirty=true;if(!S.started)S.started=Date.now();clearTimeout(timer);timer=setTimeout(()=>persist(),600)}
+function log(m){S.log.push([Date.now(),m]);if(S.log.length>200)S.log.shift()}
+function toast(m){const t=$("#toast");t.textContent="";setTimeout(()=>t.textContent=m,30);clearTimeout(toast.t);toast.t=setTimeout(()=>t.textContent="",5000)}
+function say(m){S.say=m;$("#say").textContent=m}
+
+/* ---------- Scoring: everything is computed from S ---------- */
+const isDone=t=>t.need?t.need(S).every(n=>n[1]):!!t.ok(S);
+const worth=t=>Math.max(0,t.pts-HINT_COST*(S.hints[t.id]||0));
+function score(){
+  const d=LAB.tasks.filter(isDone),task=d.reduce((a,t)=>a+worth(t),0),qa=LAB.quiz.filter((q,i)=>S.q[i]!==undefined).length,qc=LAB.quiz.filter((q,i)=>S.q[i]===q.a).length;
+  const items=d.length+qa,total=LAB.tasks.length+LAB.quiz.length;
+  return{done:d.length,task,prov:d.filter(t=>t.sit===1).reduce((a,t)=>a+worth(t),0),qa,qc,qp:qc*Q_PTS,all:task+qc*Q_PTS,items,total,pct:Math.round(items/total*100),complete:items===total};
+}
+function settle(){
+  LAB.tasks.forEach((t,i)=>{const y=isDone(t);if(y&&!S.done[t.id]){S.done[t.id]=Date.now();log(`Task ${i+1} complete: ${t.t}`);$("#live").textContent=`Task ${i+1} complete`;toast(`✓ Task ${i+1} complete`)}});
+}
+function update(repaint=true){settle();touch();if(repaint)keep(()=>{$("#sim").innerHTML=SIM.view(S.sim)});side();needs();track();if(!$("#p-report").hidden)report()}
+/* Repaint a region without losing the keyboard position. */
+function keep(f){const a=document.activeElement,id=a&&a.id;f();if(id&&document.activeElement!==a&&!document.contains(a))document.getElementById(id)?.focus({preventScroll:true})}
+
+/* ---------- Progress card, tasks, parts ---------- */
+function track(){
+  const s=score(),st=s.complete?"Complete":s.items||S.started?"In progress":"Not started";
+  $("#k-state").textContent=st;$("#k-state").className="st"+(s.complete?" ok":"");$("#k-pct").textContent=s.pct+"%";$("#k-bar").setAttribute("aria-valuenow",s.pct);$("#k-bar i").style.width=s.pct+"%";
+  const a=s.total-s.items-(LAB.quiz.length-s.qa),b=LAB.quiz.length-s.qa;
+  $("#k-left").textContent=s.complete?"You finished every task and question.":`Left to finish: ${[a?`${a} lab ${a===1?"task":"tasks"}`:"",b?`${b} ${b===1?"question":"questions"}`:""].filter(Boolean).join(" and ")}.`;
+  $("#k-tasks").textContent=`${s.done}/${LAB.tasks.length}`;$("#k-qs").textContent=`${s.qa}/${LAB.quiz.length}`;$("#k-score").textContent=`${s.all}/100`;$("#k-count").textContent=SIM.count(S.sim);$("#k-time").textContent=dur(S.time);
+  $("#pts").textContent=`${s.all} / 100 points`;$("#ptsbar").style.width=s.all+"%";
+  keep(()=>{$("#sits").innerHTML=LAB.sits.map((x,i)=>{const t=LAB.tasks.filter(t=>t.sit===i),d=t.filter(isDone).length;return`<button type="button" class="sit" id="sit${i}" data-sit="${i}" aria-pressed="${S.sit===i}"><b>${esc(x.t)}</b>${esc(x.d)}<br><span class="st${d===t.length?" ok":""}">${d===t.length?"✓ Complete":`${d} of ${t.length} tasks done`}</span></button>`}).join("")});
+}
+function side(){
+  $("#side-h").textContent=S.sit?"Tasks in the real Claude":"Practice tasks";
+  keep(()=>{$("#side").innerHTML=(S.sit?`<p class="line">Provisional: your instructor reviews this work. The page can only see that each entry is complete.</p>`:"")+`<ol class="tasks">`+LAB.tasks.map((t,i)=>{if(t.sit!==S.sit)return"";const y=isDone(t),h=S.hints[t.id]||0;
+    return`<li class="${y?"y":""}"><p><strong>${i+1}. ${esc(t.t)}</strong></p><p>${esc(t.d)}</p><p><span class="st${y?" ok":""}">${y?"✓ Complete":"Not complete"}</span> ${y?worth(t)+" of ":""}${t.pts} points</p>${t.hints.slice(0,h).map(x=>`<p class="hint">${esc(x)}</p>`).join("")}${!y&&h<t.hints.length?`<button type="button" id="h-${t.id}" data-hint="${t.id}">Show hint ${h+1} of ${t.hints.length} (−3 points)<span class="vh"> for task ${i+1}</span></button>`:""}</li>`}).join("")+`</ol>`});
+}
+function part(i){S.sit=i;$("#sim").hidden=i!==0;$("#real").hidden=i!==1;$(".now").hidden=i!==0;side();track()}
+
+/* ---------- Record sheet for the real Claude ---------- */
+const flat=b=>b.f.concat(...(b.g||[]).map(g=>g.f));
+function field(f){
+  const id="r-"+f.id,v=S.r[f.id],d=f.h?` aria-describedby="${id}-h"`:"";
+  if(f.k==="check")return`<label class="ck"><input type="checkbox" id="${id}" data-r="${f.id}"${v?" checked":""}><span>${f.l}</span></label>`;
+  const L=`<label class="l" for="${id}">${f.l}</label>${f.h?`<p class="line" id="${id}-h">${f.h}</p>`:""}`;
+  if(f.k==="select")return`<div>${L}<select id="${id}" data-r="${f.id}"${d}><option value="">Choose one</option>${f.o.map(o=>`<option${v===o?" selected":""}>${esc(o)}</option>`).join("")}</select></div>`;
+  if(f.k==="area")return`<div>${L}<textarea id="${id}" data-r="${f.id}" maxlength="4000"${d}>${esc(v)}</textarea></div>`;
+  return`<div>${L}<input type="text" id="${id}" data-r="${f.id}" maxlength="300" value="${esc(v)}"${d}></div>`;
+}
+const sheet=(b,i)=>`<div class="card"><h3>${esc(b.h)}</h3>${b.p||""}<div class="${b.grid?"g2":""}">${b.f.map(field).join("")}</div>${(b.g||[]).map(g=>`<fieldset class="grp"><legend>${esc(g.l)}</legend><div class="g2">${g.f.map(field).join("")}</div></fieldset>`).join("")}${b.copy?`<p style="margin-top:.8rem"><button type="button" data-do="copy">Copy my prompt</button></p>`:""}<p class="err" id="pv-${i}" role="status"></p><ul class="need" id="nd-${b.task}"></ul></div>`;
+function real(){
+  $("#real").innerHTML=`<div class="card">${LAB.realIntro}<p><strong>Protect private information.</strong> Do not type names of clients or students, health details, account numbers, or passwords here or in Claude.</p><p>If your screen looks different, trust the screen and ask your instructor. You can finish this part with a free account.</p></div>`+LAB.real.map(sheet).join("");
+}
+const PRIV=/[\w.+-]+@[\w-]+\.\w{2,}|\b\d{3}[-. ]\d{2}[-. ]\d{4}\b|\(?\b\d{3}\)?[-. ]\d{3}[-. ]\d{4}\b|\b(?:\d[ -]?){13,16}\b/;
+function needs(){
+  LAB.tasks.filter(t=>t.need).forEach(t=>{const u=document.getElementById("nd-"+t.id);if(u)u.innerHTML=t.need(S).map(([l,y])=>`<li class="${y?"y":""}">${y?"✓ Done: ":"○ To do: "}${esc(l)}</li>`).join("")});
+  LAB.real.forEach((b,i)=>{const e=document.getElementById("pv-"+i),m=flat(b).some(f=>PRIV.test(S.r[f.id]||""))?"This looks like it has an email address, phone number, or account number. Remove private details.":"";if(e&&e.textContent!==m)e.textContent=m});
+}
+
+/* ---------- Questions and reflection ---------- */
+function quiz(){
+  $("#quiz").innerHTML=LAB.quiz.map((q,i)=>`<fieldset class="q"><legend>${i+1}. ${q.q}</legend>${q.x?`<div>${q.x}</div>`:""}<div>${q.o.map((o,j)=>`<label class="opt"><input type="radio" name="q${i}" value="${j}" data-q="${i}"${S.q[i]===j?" checked":""}><span>${o[0]}</span></label>`).join("")}</div><div id="qf${i}" role="status">${why(i)}</div></fieldset>`).join("");
+  (LAB.refl||[]).forEach((r,i)=>{const e=document.getElementById("rf"+i);if(e)e.value=S.r["rf"+i]||""});
+}
+const why=i=>{const v=S.q[i],q=LAB.quiz[i];return v===undefined?"":`<p class="fb ${v===q.a?"ok":"no"}"><strong>${v===q.a?"✓ Correct.":"✗ Not quite."}</strong> ${q.o[v][1]}</p>`};
+
+/* ---------- Report: one structure for the screen, print, and PDF ---------- */
+function code(){const s=score(),src=[APP,S.name.trim().toLowerCase(),s.all,JSON.stringify(S.q),Math.round(S.time),JSON.stringify(S.done),JSON.stringify(S.r)].join("|");let a=5381,b=52711;for(let i=0;i<src.length;i++){a=((a<<5)+a+src.charCodeAt(i))>>>0;b=((b<<5)+b+src.charCodeAt(src.length-1-i))>>>0}return(a.toString(36).padStart(7,"0")+b.toString(36).padStart(7,"0")).toUpperCase().slice(0,10).replace(/(.{5})/,"$1-")}
+function data(){
+  const s=score(),P=LAB.tasks.filter(t=>t.sit===0),R=LAB.tasks.filter(t=>t.sit===1),sum=(a,f)=>a.reduce((x,t)=>x+f(t),0),got=a=>sum(a.filter(isDone),worth);
+  const res=(v,a)=>v===undefined?"Not answered":v===a?"Correct":"Not correct";
+  return{s,meta:[["Student",S.name.trim()||"____________________"],["Report code",code()],["Started",stamp(S.started)||"Not started"],["Report created",stamp(Date.now())],["Time on task",dur(S.time)],["Status",`${s.complete?"Complete":"Incomplete"} (${s.items} of ${s.total} items)`],["Practice resets",S.resets]],
+  tables:[
+   {h:"Score breakdown",head:["Section","Completed","Points"],w:[3,2,2],rows:[["Practice tasks",`${P.filter(isDone).length} of ${P.length}`,`${got(P)} of ${sum(P,t=>t.pts)}`],[LAB.sits[1].t+" (provisional: instructor reviews)",`${R.filter(isDone).length} of ${R.length}`,`${got(R)} of ${sum(R,t=>t.pts)}`],["Questions",`${s.qa} of ${LAB.quiz.length}`,`${s.qp} of ${LAB.quiz.length*Q_PTS}`]]},
+   {h:"Lab tasks",head:["Task","Status","Points","Hints","First completed"],w:[5,2,1.6,1,2.4],rows:LAB.tasks.map((t,i)=>[`${i+1}. ${t.t}`,isDone(t)?"Complete":"Not complete",`${isDone(t)?worth(t):0} of ${t.pts}`,S.hints[t.id]||0,stamp(S.done[t.id])])},
+   ...SIM.report(S.sim),
+   {h:"Questions",head:["Question","Final answer","Final","First try"],w:[4,4,1.6,1.6],rows:LAB.quiz.map((q,i)=>[`${i+1}. ${strip(q.q)}`,S.q[i]===undefined?"":strip(q.o[S.q[i]][0]),res(S.q[i],q.a),res(S.qf[i],q.a)])}],
+  texts:[...LAB.real.map(b=>({h:b.h,rows:[...b.f.map(f=>[strip(f.l),val(f)]),...(b.g||[]).flatMap(g=>g.f.map(f=>[`${g.l}: ${strip(f.l)}`,val(f)]))]})),...(LAB.refl?[{h:"Reflection (reviewed by your instructor)",rows:LAB.refl.map((q,i)=>[q,S.r["rf"+i]||"Not answered"])}]:[])],
+  log:{h:"Recent activity",head:["Time","Event"],w:[2,6],rows:S.log.slice(-30).map(e=>[stamp(e[0]),e[1]])},
+  note:`How the score works: lab tasks are worth 80 points and questions 20. Each hint takes 3 points off its task. The page scores practice tasks. It cannot see the real Claude, so ${s.prov} provisional points show complete entries only, and your instructor reviews them. The report code links this report to the saved work; your instructor may ask you to reopen the lab.`};
+}
+const val=f=>f.k==="check"?(S.r[f.id]?"Yes":"No"):(S.r[f.id]||"").trim()||"Not answered";
+const strip=h=>{const d=document.createElement("div");d.innerHTML=h;return d.textContent.replace(/\s+/g," ").trim()};
+const tbl=t=>`<div class="scroll" role="region" aria-label="${esc(t.h)}" tabindex="0"><table><caption class="vh">${esc(t.h)}</caption><thead><tr>${t.head.map(h=>`<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${t.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+function report(){
+  const d=data(),s=d.s;
+  $("#rep").innerHTML=`<p><strong>Getting Started with Claude · Moraine Valley Community College</strong><br><span class="title" style="font-size:1.5rem">Lab 0${LAB.n}: ${esc(LAB.title)}</span></p><p>${d.meta.map(m=>`<strong>${esc(m[0])}:</strong> ${esc(m[1])}`).join(" &nbsp; ")}</p>
+  <div class="tiles"><div><b>${s.all} / 100</b>Overall score</div><div><b>${s.done} of ${LAB.tasks.length}</b>Lab tasks</div><div><b>${s.qc} of ${LAB.quiz.length}</b>Questions correct</div><div><b>${s.prov}</b>Provisional points included</div></div>`
+  +d.tables.map(t=>`<section><h3>${esc(t.h)}</h3>${t.rows.length?tbl(t):"<p>Nothing recorded yet.</p>"}</section>`).join("")
+  +d.texts.map(t=>`<section><h3>${esc(t.h)}</h3>${t.rows.map(r=>`<p class="pre"><strong>${esc(r[0])}</strong>\n${esc(r[1])}</p>`).join("")}</section>`).join("")
+  +`<section><h3>${d.log.h}</h3>${d.log.rows.length?tbl(d.log):"<p>Nothing recorded yet.</p>"}</section><p class="line" style="margin-top:1rem">${esc(d.note)}</p><div class="sig"><div>Student signature: I completed this lab myself.</div><div>Date</div></div>`;
+}
+function needName(btn){
+  if(S.name.trim())return false;const second=btn&&btn.closest("#p-report"),i=$(second?"#nm2":"#nm");
+  i.setAttribute("aria-invalid","true");$(second?"#nm2-e":"#nm-e").textContent="Enter your name before you download or print.";i.focus();return true;
+}
+const fileName=x=>`ClaudeWorkshop_Lab0${LAB.n}_${S.name.trim().replace(/[^A-Za-z0-9]+/g,"_").replace(/^_|_$/g,"")||"Student"}_${x}`;
+function loadPDF(){return window.jspdf?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";s.onload=()=>window.jspdf?ok():no();s.onerror=()=>{s.remove();no()};document.head.append(s)})}
+const plain=s=>String(s??"").replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[–—−]/g,"-").replace(/…/g,"...").replace(/→/g,"to").replace(/[✓✗○]/g,"").replace(/\u00a0/g," ").normalize("NFC").replace(/[^\n\x20-\xff]/g,"?");
+async function pdf(btn){
+  if(needName(btn))return;toast("Preparing your PDF");
+  try{await loadPDF()}catch(e){toast("The PDF tool could not load. In the print window, choose Save as PDF.");setTimeout(()=>print(),700);return}
+  const D=data(),doc=new window.jspdf.jsPDF({unit:"mm",format:"letter"}),L=16,W=184,B=262;let y=18;
+  const page=h=>{if(y+h>B){doc.addPage();y=18;return true}return false};
+  const text=(t,o={})=>{const{z=10,b=0,gap=1.5}=o;doc.setFont("helvetica",b?"bold":"normal");doc.setFontSize(z);const lh=z*.45;plain(t).split("\n").flatMap(p=>doc.splitTextToSize(p||" ",W)).forEach(l=>{page(lh);doc.setFont("helvetica",b?"bold":"normal");doc.setFontSize(z);doc.text(l,L,y);y+=lh});y+=gap};
+  const table=t=>{const sum=t.w.reduce((a,b)=>a+b,0),w=t.w.map(x=>x/sum*W),lh=4;
+    const row=(c,b)=>{doc.setFont("helvetica",b?"bold":"normal");doc.setFontSize(9);const cells=c.map((x,i)=>doc.splitTextToSize(plain(x)||" ",w[i]-3)),h=Math.max(...cells.map(x=>x.length))*lh+2.5;if(page(h)&&!b){row(t.head,1);doc.setFont("helvetica","normal")}
+      if(b){doc.setFillColor(230,238,250);doc.rect(L,y-3.6,W,h,"F")}let x=L;cells.forEach((l,i)=>{doc.text(l,x+1.5,y);x+=w[i]});doc.setDrawColor(190);doc.line(L,y+h-3.6,L+W,y+h-3.6);y+=h};
+    page(16);row(t.head,1);t.rows.forEach(r=>row(r,0));y+=4};
+  const head=h=>{page(20);y+=2;text(h,{z:12.5,b:1,gap:2})};
+  text("Getting Started with Claude | Moraine Valley Community College",{z:9,gap:4});text(`Lab 0${LAB.n}: ${LAB.title}`,{z:17,b:1,gap:3});
+  D.meta.forEach(m=>text(`${m[0]}: ${m[1]}`,{gap:.4}));y+=2;text(`Overall score: ${D.s.all} of 100`,{z:14,b:1});
+  D.tables.forEach(t=>{head(t.h);t.rows.length?table(t):text("Nothing recorded yet.")});
+  D.texts.forEach(t=>{head(t.h);t.rows.forEach(r=>{page(12);text(r[0],{b:1,gap:.3});text(r[1],{gap:2})})});
+  head(D.log.h);D.log.rows.length?table(D.log):text("Nothing recorded yet.");text(D.note,{z:9});page(24);y+=14;doc.setDrawColor(0);doc.line(L,y,L+115,y);doc.line(L+130,y,L+W,y);y+=5;doc.setFont("helvetica","normal");doc.setFontSize(9);doc.text("Student signature: I completed this lab myself.",L,y);doc.text("Date",L+130,y);
+  const n=doc.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);doc.setFontSize(8);doc.text(`Page ${i} of ${n}`,L+W,272,{align:"right"})}
+  doc.save(fileName("Results.pdf"));log("Downloaded results");persist();toast("Your PDF is ready. Look in your downloads.");
+}
+
+/* ---------- Dialog, backup, start ---------- */
+function ask(h,p,y,f){lastFocus=document.activeElement;$("#dlg-h").textContent=h;$("#dlg-p").textContent=p;$("#dlg-y").textContent=y;dlgYes=f;$("#dlg").showModal();$("#dlg-n").focus()}
+function load(d){const b=fresh();S={...b,...d,sim:{...b.sim,...d.sim},sit:d.sit===1?1:0};S.log=S.log.filter(e=>Array.isArray(e)&&e.length===2);paint()}
+function paint(){$("#nm").value=$("#nm2").value=S.name;$("#say").textContent=S.say;$("#sim").innerHTML=SIM.view(S.sim);real();quiz();part(S.sit);needs();report();$$(".flip").forEach(f=>flip(f,false))}
+const DO={
+  pdf,print:b=>{if(needName(b))return;persist();report();print()},
+  save:()=>{dirty=true;persist("Saved");toast(storage?"Progress saved in this browser.":"Storage is blocked. Use Save backup file.")},
+  start:()=>ask("Start over?","This erases all work for this lab, including your name.","Yes, start over",()=>{clearTimeout(timer);try{localStorage.removeItem(KEY)}catch(e){}S=fresh();dirty=false;$$("[aria-invalid]").forEach(e=>e.removeAttribute("aria-invalid"));$("#nm-e").textContent=$("#nm2-e").textContent="";paint();tab("prep",false);$("#saved").textContent="Lab reset. You are starting a new attempt.";setTimeout(()=>$("h1").focus(),50);return true}),
+  export:()=>{if(dirty)persist();const u=URL.createObjectURL(new Blob([JSON.stringify({app:APP,version:1,exported:new Date().toISOString(),data:S})],{type:"application/json"})),a=document.createElement("a");a.href=u;a.download=fileName("progress.json");document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);toast("Backup file saved. Load it on any computer to continue.")},
+  import:()=>$("#file").click(),
+  copy:async()=>{const t=LAB.copy(S.r);if(!t.trim())return toast("Write your prompt first.");try{await navigator.clipboard.writeText(t);toast("Prompt copied. Paste it into Claude.")}catch(e){toast("Copy was blocked. Select the text and copy it.")}},
+  resetsim:()=>ask("Reset this setup?","This starts the practice screen again. Your name, answers, record sheet, and activity log stay.","Reset the practice",()=>{S.sim=SIM.init();S.resets++;LAB.tasks.filter(t=>t.sit===0).forEach(t=>delete S.done[t.id]);log("Practice screen reset");say(SIM.hello);update()})
+};
+$("#file").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;let o;try{o=JSON.parse(await f.text());if(!o||o.app!==APP||!valid(o.data))throw 0}catch(x){return toast("That file is not a backup from this lab.")}
+  const go=()=>{try{load(o.data)}catch(x){S=fresh();paint();return toast("That file is not a backup from this lab.")}dirty=true;log("Progress loaded from a backup file");persist("Loaded and saved");toast("Progress loaded from your backup file.")};S.started?ask("Replace your work?","Loading this file replaces the work now on this page.","Load the file",go):go()});
+$("#dlg-n").addEventListener("click",()=>$("#dlg").close());
+$("#dlg-y").addEventListener("click",()=>{const f=dlgYes;dlgYes=null;$("#dlg").close();if(f&&f()===true)lastFocus=null});
+$("#dlg").addEventListener("close",()=>{if(!lastFocus)return;(document.contains(lastFocus)?lastFocus:lastFocus.id&&document.getElementById(lastFocus.id))?.focus?.()});
+
+/* ---------- Tabs, theme, events ---------- */
+const TABS=["prep","guide","lab","check","report"];
+function tab(k,focus){TABS.forEach(x=>{const y=x===k;$("#p-"+x).hidden=!y;$("#t-"+x).setAttribute("aria-selected",y);$("#t-"+x).tabIndex=y?0:-1});if(k==="report")report();scrollTo(0,0);if(focus)$("#p-"+k+" h2")?.focus()}
+const themeName=()=>{$("#theme").textContent=document.documentElement.dataset.mode==="dark"?"Light mode":"Dark mode"};
+const flip=(b,on)=>{b.setAttribute("aria-pressed",on);b.querySelector(".fr").hidden=on;b.querySelector(".bk").hidden=!on};
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button,a[data-to]");if(!b)return;const d=b.dataset;
+  if(b.getAttribute("role")==="tab")return tab(b.id.slice(2),false);
+  if(d.to){e.preventDefault();const t=document.getElementById(d.to);t?.focus();t?.scrollIntoView({block:"center"});return}
+  if(d.go)return tab(d.go,true);if(d.do)return DO[d.do](b);
+  if(d.sit!==undefined){part(+d.sit);touch();return}
+  if(d.hint){const t=LAB.tasks.find(t=>t.id===d.hint);S.hints[t.id]=(S.hints[t.id]||0)+1;log(`Hint ${S.hints[t.id]} opened: ${t.t}`);$("#live").textContent="Hint: "+t.hints[S.hints[t.id]-1];return update(false)}
+  if(b.classList.contains("flip"))return flip(b,b.getAttribute("aria-pressed")!=="true");
+  if(b.id==="theme"){const m=document.documentElement;m.dataset.mode=m.dataset.mode==="dark"?"light":"dark";try{localStorage.setItem("theme",m.dataset.mode)}catch(x){}return themeName()}
+  if(d.a){SIM.act[d.a](S.sim,b);update()}
+});
+document.addEventListener("input",e=>{const t=e.target,d=t.dataset;
+  if(t.id==="nm"||t.id==="nm2"){S.name=t.value;$("#nm").value=$("#nm2").value=t.value;if(t.value.trim()){["#nm","#nm2"].forEach(x=>$(x).removeAttribute("aria-invalid"));$("#nm-e").textContent=$("#nm2-e").textContent=""}touch();if(!$("#p-report").hidden)report();return}
+  if(d.r){S.r[d.r]=t.type==="checkbox"?t.checked:t.value;return update(false)}
+  if(d.t){set(S.sim,d.t,t.value);return update(false)}
+});
+document.addEventListener("change",e=>{const t=e.target,d=t.dataset;
+  if(d.c){set(S.sim,d.c,t.type==="checkbox"?t.checked:t.value);SIM.changed&&SIM.changed(S.sim,d.c);return update()}
+  if(d.q){const i=+d.q,v=+t.value,q=LAB.quiz[i];if(S.qf[i]===undefined)S.qf[i]=v;log(`Question ${i+1} answered: ${v===q.a?"correct":"not correct"}`);S.q[i]=v;$("#qf"+i).innerHTML=why(i);update(false)}
+});
+document.addEventListener("keydown",e=>{
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="s"){e.preventDefault();DO.save()}
+  const t=e.target.closest("[role=tab]");if(t&&["ArrowLeft","ArrowRight","Home","End"].includes(e.key)){e.preventDefault();const i=TABS.indexOf(t.id.slice(2)),n=e.key==="Home"?0:e.key==="End"?4:(i+(e.key==="ArrowRight"?1:4))%5;tab(TABS[n],false);$("#t-"+TABS[n]).focus({preventScroll:true})}
+});
+addEventListener("beforeprint",report);
+let active=Date.now(),ticks=0;["pointerdown","pointermove","keydown","scroll"].forEach(k=>addEventListener(k,()=>{active=Date.now()},{passive:true}));
+setInterval(()=>{if(document.visibilityState!=="visible"||!S.started||Date.now()-active>120000)return;S.time+=5;$("#k-time").textContent=dur(S.time);if(++ticks%6===0)persist()},5000);
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"&&dirty)persist()});
+addEventListener("pagehide",()=>{if(dirty)persist()});
+
+/* A status diagram whose boxes link to their controls. Boxes: [label, state, done, control id]. */
+function map(title,boxes){
+  const v=matchMedia("(max-width:36rem)").matches,n=boxes.length,w=v?300:880/n-16,h=62,cut=v?34:Math.floor(w/7.6);
+  return`<svg class="map" role="group" aria-label="${esc(title)}" viewBox="0 0 ${v?320:880} ${v?n*82:80}">`+boxes.map((b,i)=>{const x=v?10:i*(880/n)+2,y=v?i*82+4:8,s=b[1].length>cut?b[1].slice(0,cut-1)+"…":b[1];
+    return(i?`<path d="${v?`M160 ${y-20}v17m-5 -6l5 6l5 -6`:`M${x-15} ${y+h/2}h12m-5 -5l6 5l-6 5`}"/>`:"")+`<a href="#${b[3]}" data-to="${b[3]}" id="map${i}" class="${b[2]?"on":""}" aria-label="${esc(`${b[0]}: ${b[1]}${b[2]?", ready":""}. Go to this control.`)}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8"/><text class="h" x="${x+10}" y="${y+25}">${b[2]?"✓ ":""}${esc(b[0])}</text><text x="${x+10}" y="${y+47}">${esc(s)}</text></a>`}).join("")+`</svg>`;
+}
+const pick=(id,path,label,opts,cur)=>`<div><label class="l" for="${id}">${label}</label><select id="${id}" data-c="${path}">${opts.map(o=>{const[v,t]=Array.isArray(o)?o:[o,o];return`<option value="${esc(v)}"${String(cur)===String(v)?" selected":""}>${esc(t)}</option>`}).join("")}</select></div>`;
+matchMedia("(max-width:36rem)").addEventListener("change",()=>keep(()=>{$("#sim").innerHTML=SIM.view(S.sim)}));
+
+themeName();
+(()=>{let d=null;try{d=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+  if(valid(d)){try{load(d);dirty=true;$("#saved").textContent=`Your saved work from ${stamp(S.savedAt)} was restored.`;return}catch(e){S=fresh()}}paint()})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="light" data-domain="prompts">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 4: Model comparison lab | Getting Started with Claude</title>
+<meta name="description" content="Run one prompt on two models, change only the effort, and choose the lightest setup you can trust.">
+<script>try{document.documentElement.dataset.mode=localStorage.getItem("theme")==="dark"?"dark":"light"}catch(e){}</script>
+<style>
+:root{color-scheme:light;--bg:#fff;--soft:#eef3fb;--ink:#17233a;--mute:#4a5872;--line:#c3cfe2;--edge:#6d7d99;--link:#0047ab;--btn:#0047ab;--btn-ink:#fff;--hero:#0047ab;--foot:#0b2550;--ok:#e3f5ed;--ok-line:#00704a;--ok-ink:#00583a;--bad:#fdecea;--bad-line:#b3261e;--bad-ink:#8c1d18;--focus:#0047ab;
+--prompts:#1565c0;--prompts-bg:#e6f1fc;--prompts-fill:#1976d2;--settings:#b03e00;--settings-bg:#fdeee4;--settings-fill:#e65100;--create:#7b1fa2;--create-bg:#f6eafa;--create-fill:#7b1fa2;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+[data-mode=dark]{color-scheme:dark;--bg:#0e1626;--soft:#17233a;--ink:#e9eef8;--mute:#b4c0d6;--line:#33435f;--edge:#8495b3;--link:#9cc3ff;--btn:#9cc3ff;--btn-ink:#0b1a33;--hero:#00327a;--foot:#091020;--ok:#0d3328;--ok-line:#4fd3a2;--ok-ink:#a5ecd0;--bad:#3d1a18;--bad-line:#ff9a90;--bad-ink:#ffc9c3;--focus:#ffd166;
+--prompts:#9acbfb;--prompts-bg:#12304f;--prompts-fill:#4a9ae8;--settings:#ffb685;--settings-bg:#40220f;--settings-fill:#ee6a1f;--create:#e0a9ee;--create-bg:#371c43;--create-fill:#b35fd0}
+[data-domain=prompts]{--d:var(--prompts);--db:var(--prompts-bg);--df:var(--prompts-fill)}
+[data-domain=settings]{--d:var(--settings);--db:var(--settings-bg);--df:var(--settings-fill)}
+[data-domain=create]{--d:var(--create);--db:var(--create-bg);--df:var(--create-fill)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:9rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.6 Arial,Helvetica,sans-serif;overflow-wrap:anywhere}
+h1,h2,h3,.title{font-family:Georgia,"Times New Roman",serif;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(1.8rem,1.3rem + 2vw,2.7rem);margin:0 0 .75rem;line-height:1.12}
+h2{font-size:clamp(1.4rem,1.2rem + .9vw,1.85rem);margin:0 0 .6rem}
+h3{font-size:1.2rem;margin:0 0 .5rem}
+h4{font-size:1rem;margin:1rem 0 .4rem}
+p{margin:0 0 .8rem}ul,ol{margin:0 0 .8rem;padding-inline-start:1.4rem}li{margin-bottom:.35rem}
+a{color:var(--link);text-underline-offset:.15em}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:3px}
+main:focus,h1:focus,h2:focus,h3:focus{outline:none}
+[hidden]{display:none!important}
+.wrap{width:min(100% - 2rem,76rem);margin-inline:auto}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:1rem;top:-10rem;z-index:5;background:var(--bg);padding:.6rem 1rem}.skip:focus{top:.6rem}
+button,.btn{font:inherit;font-size:.95rem;color:var(--ink);background:var(--bg);border:1px solid var(--edge);border-radius:6px;min-height:2.75rem;padding:.4rem .9rem;display:inline-flex;align-items:center;gap:.5rem;cursor:pointer;text-align:start}
+button:hover{background:var(--soft)}
+.btn{background:var(--btn);color:var(--btn-ink);border-color:var(--btn);font-weight:700}
+.btn:hover{background:var(--btn);text-decoration:underline}
+input[type=text],textarea,select{font:inherit;width:100%;min-height:2.75rem;padding:.45rem .7rem;border:1px solid var(--edge);border-radius:6px;background:var(--bg);color:var(--ink)}
+textarea{min-height:5.5rem;resize:vertical;display:block}
+input[type=checkbox],input[type=radio]{width:1.35rem;height:1.35rem;flex:none;accent-color:var(--btn);margin:.1rem 0 0}
+[aria-invalid=true]{border:2px solid var(--bad-line)!important}
+label.l{font-weight:700;display:block;margin:.7rem 0 .25rem}
+.ck{display:flex;gap:.7rem;align-items:flex-start;padding:.45rem 0;cursor:pointer}
+fieldset{border:0;margin:0;padding:0}legend{font-weight:700;padding:0}
+.bar{border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1rem;padding-block:.6rem}
+.bar p{margin:0}.name{flex:1 1 12rem}.bar .title{font-size:1.2rem;font-weight:700}
+.line{font-size:.9rem;color:var(--mute);line-height:1.4}
+.pts{font-size:.9rem;font-weight:700;min-width:8.5rem}
+.meter{height:.6rem;border-radius:9px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--df);transition:width .3s}
+.crumb{border-bottom:1px solid var(--line);font-size:.95rem}
+.crumb .wrap{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:.2rem 1.5rem;padding-block:.3rem}
+.crumb ol{display:flex;align-items:center;flex-wrap:wrap;list-style:none;padding:0;margin:0;gap:0 .6rem}.crumb li{margin:0;padding:.3rem 0}
+.crumb li+li::before{content:"›";margin-inline-end:.6rem;color:var(--mute)}
+.crumb a{display:inline-block;padding:.3rem 0}
+.hero{background:var(--hero);color:#fff;padding-block:1.4rem}
+.hero .where{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;font-weight:700;margin:0;font-size:1rem}
+.hero .big{display:grid;place-items:center;width:2.6rem;height:2.6rem;border-radius:50%;background:#fff;color:#0b2550;font:700 1.35rem Georgia,serif}
+.hero h1{display:flex;align-items:center;gap:.7rem;font-size:clamp(1.5rem,1.2rem + 1.2vw,2.1rem);margin:0 0 .6rem}
+.panel h2.big{font-size:clamp(1.6rem,1.3rem + 1.4vw,2.3rem);line-height:1.12}
+.hero .chip{background:#fff;color:#0b2550;border-radius:4px;padding:.2rem .6rem;font-size:.9rem}
+.tabs{border-bottom:1px solid var(--line);background:var(--bg)}
+.tabs .wrap{display:flex;flex-wrap:wrap;gap:0 .25rem}
+.tabs button{border:0;border-radius:0;border-bottom:4px solid transparent;background:none;padding:.65rem .8rem}
+.tabs b{display:grid;place-items:center;width:1.7rem;height:1.7rem;border-radius:50%;border:2px solid var(--d);color:var(--d);font-size:.9rem}
+.tabs [aria-selected=true]{border-bottom-color:var(--df);font-weight:700}
+.tabs [aria-selected=true] b{background:var(--d);color:var(--bg)}
+.track{border:1px solid var(--line);border-radius:10px;margin-block:1.5rem;overflow:hidden}
+.track .r1{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(5,minmax(0,1fr));gap:1rem;padding:1rem 1.2rem}
+.track .r1 p{margin:0}.track .pc{font:700 1.9rem Georgia,serif}
+.stat{border-inline-start:3px solid var(--db);padding-inline-start:.8rem;font-size:.9rem;color:var(--mute)}
+.stat b{display:block;font-size:1.25rem;color:var(--ink);font-variant-numeric:tabular-nums}
+.track .r2{background:var(--soft);border-top:1px solid var(--line);padding:.8rem 1.2rem;display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.track .r2 label{font-weight:700}.track .r2 input{width:14rem;max-width:100%}
+.acts{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.err{color:var(--bad-ink);font-weight:700;margin:0}.err:empty{display:none}
+.st{display:inline-block;border:1px solid var(--edge);border-radius:4px;padding:0 .5rem;font-size:.85rem;font-weight:700;color:var(--ink);background:var(--bg)}
+.st.ok{background:var(--ok);color:var(--ok-ink);border-color:var(--ok-line)}
+.panel{padding-bottom:3rem}
+.lead{font-size:1.12rem;max-width:46rem}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1.25rem;margin-block:1.25rem}
+.card{border:1px solid var(--line);border-radius:10px;padding:1.2rem;background:var(--bg);margin-bottom:1.25rem}.two .card{margin:0}
+.card>:last-child{margin-bottom:0}
+.card.priv{background:var(--db);border-color:var(--df)}
+.out{font-size:.9rem;color:var(--mute)}
+.scroll{overflow-x:auto;margin-block:.8rem}
+table{border-collapse:collapse;width:100%;font-size:.98rem}
+caption{text-align:start;font-weight:700;padding-bottom:.4rem}
+th,td{text-align:start;vertical-align:top;padding:.55rem .65rem;border-bottom:1px solid var(--line);overflow-wrap:normal}
+thead th{background:var(--db);color:var(--d);border-bottom:3px solid var(--df)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,13rem),1fr));gap:.8rem}
+.flip{min-height:9rem;padding:.9rem;border:2px solid var(--df);border-radius:10px;flex-direction:column;justify-content:center;text-align:center;line-height:1.45}
+.flip b{font:700 1.2rem Georgia,serif}.flip small{color:var(--mute);font-size:.875rem}
+.flip[aria-pressed=true]{background:var(--db)}
+.sits{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1rem;margin-bottom:1.25rem}
+.sit{display:block;padding:1rem;border:2px solid var(--line);border-radius:10px;font-size:1rem}
+.sit b{display:block;font:700 1.2rem Georgia,serif}.sit[aria-pressed=true]{border-color:var(--df);background:var(--db)}
+.shell{display:grid;grid-template-columns:minmax(0,1fr) 21rem;gap:1.5rem;align-items:start}
+.side{position:sticky;top:1rem;max-height:calc(100vh - 2rem);overflow:auto;border:1px solid var(--line);border-radius:10px;padding:1rem}
+.tasks{list-style:none;padding:0;margin:0}
+.tasks li{border-top:1px solid var(--line);padding:.7rem 0;margin:0}
+.tasks li.y{background:var(--ok);color:var(--ok-ink);margin-inline:-.6rem;padding-inline:.6rem}
+.tasks p{margin:0 0 .3rem}.tasks button{min-height:2.2rem;font-size:.875rem;padding:.2rem .6rem}
+.hint{background:var(--soft);color:var(--ink);border-radius:6px;padding:.5rem .7rem;font-size:.95rem}
+.now{position:sticky;top:0;z-index:2;box-shadow:0 0 0 .4rem var(--bg);border-inline-start:6px solid var(--df);background:var(--soft);padding:.8rem 1rem;margin-bottom:1.25rem;border-radius:6px}
+.now h3{font:700 1rem Arial,Helvetica,sans-serif;margin:0 0 .2rem}.now p{margin:0}
+.cap{background:var(--soft);font-size:.9rem;color:var(--mute);padding:.5rem .9rem;margin:-1.2rem -1.2rem 1rem;border-bottom:1px solid var(--line);border-radius:10px 10px 0 0}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.2rem 1rem;align-items:end}.g2.w{grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr))}
+.reply{border:1px solid var(--edge);border-radius:8px;padding:1rem;margin-top:1rem}
+.reply>:last-child,.fb>:last-child{margin-bottom:0}
+.fb{padding:.7rem 1rem;border-radius:6px;border-inline-start:6px solid;margin:.8rem 0}
+.fb.ok{background:var(--ok);border-color:var(--ok-line);color:var(--ok-ink)}
+.fb.no{background:var(--bad);border-color:var(--bad-line);color:var(--bad-ink)}
+.map{width:100%;height:auto;display:block}
+.map text{font:15px Arial,Helvetica,sans-serif;fill:var(--ink)}.map .h{font-weight:700}
+.map rect{fill:var(--bg);stroke:var(--edge);stroke-width:1.5}.map .on rect{fill:var(--ok);stroke:var(--ok-line);stroke-width:2.5}.map .on text{fill:var(--ok-ink)}
+.map a:focus-visible rect{stroke:var(--focus);stroke-width:4}.map path{stroke:var(--edge);stroke-width:2;fill:none}.map a:hover .h{text-decoration:underline}
+.need{list-style:none;padding:0;margin:.8rem 0 0;font-size:.95rem}.need li{margin:0 0 .2rem}
+.need li.y{color:var(--ok-ink);font-weight:700}
+.grp{border:1px solid var(--line);border-radius:8px;padding:.8rem 1rem;margin-top:.9rem}
+.grp legend{float:left;width:100%}.grp legend+*{clear:both}
+.grp .g2>div:has(textarea){grid-column:1/-1}
+.q{padding:1.1rem 0;border-top:1px solid var(--line)}.q legend{float:left;width:100%;margin-bottom:.6rem}.q legend+*{clear:both}
+.opt{display:flex;gap:.7rem;padding:.55rem .8rem;border:1px solid var(--line);border-radius:6px;margin-bottom:.45rem;cursor:pointer}
+.opt:hover{background:var(--soft)}.opt:has(:checked){border-color:var(--btn);box-shadow:inset 0 0 0 1px var(--btn)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:1rem;margin-bottom:1.25rem}
+.tiles div{background:var(--db);border-top:6px solid var(--df);padding:.8rem;font-size:.95rem}.tiles b{display:block;font:700 1.6rem Georgia,serif}
+#rep section{margin-top:1.4rem}.pre{white-space:pre-wrap}
+.sig{display:grid;grid-template-columns:2fr 1fr;gap:2rem;margin-top:2.5rem}.sig div{border-top:1px solid;padding-top:.3rem}
+.toast{position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:.6rem 1.1rem;border-radius:8px;font-weight:700;z-index:9;max-width:90vw}.toast:empty{display:none}
+dialog{border:0;border-top:8px solid var(--df);border-radius:8px;background:var(--bg);color:var(--ink);padding:1.4rem;width:min(30rem,92vw)}dialog::backdrop{background:rgb(8 20 45/.6)}
+.site{background:var(--foot);color:#fff;padding-block:1.6rem}.site a{color:#fff}.site p{margin:0 0 .3rem}
+.on-page{background:var(--soft);padding:.15rem .4rem;border-radius:4px;font-family:var(--mono);font-size:.95em}
+@media(max-width:62rem){.shell{grid-template-columns:minmax(0,1fr)}.side{position:static;max-height:none;order:-1}.track .r1{grid-template-columns:repeat(auto-fit,minmax(8rem,1fr))}.track .r1>:first-child{grid-column:1/-1}}
+@media(max-width:36rem){.stack thead{display:none}.stack,.stack tbody,.stack tr,.stack td,.stack th{display:block;width:auto}.stack tr{padding-block:.6rem;border-bottom:2px solid var(--line)}.stack td,.stack tbody th{border:0;padding:.2rem 0}.stack td[data-l]::before{content:attr(data-l) ": ";font-weight:700}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{
+:root,[data-mode=dark]{color-scheme:light;--bg:#fff;--soft:#fff;--ink:#000;--mute:#222;--line:#999;--edge:#666;--db:#fff;--d:#000;--ok:#fff;--ok-ink:#000}
+body{font-size:10.5pt}body>*:not(main),main>*:not(#p-report),.np{display:none!important}
+#p-report{display:block!important;width:auto;padding:0}tr,.sig,.tiles{break-inside:avoid}thead{display:table-header-group}.scroll{overflow:visible}table{font-size:9.5pt}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="bar"><div class="wrap">
+<div class="name"><p class="title">Lab 4: Model comparison lab</p><p class="line">Getting Started with Claude · Moraine Valley Community College</p></div>
+<div class="pts"><span id="pts">0 / 100 points</span><div class="meter" aria-hidden="true"><i id="ptsbar"></i></div></div>
+<button type="button" id="theme">Dark mode</button>
+</div></header>
+<nav class="crumb" aria-label="Breadcrumb"><div class="wrap"><ol><li><a href="index.html">Course home</a></li><li><a href="index.html#labs">Labs</a></li><li aria-current="page">Lab 4</li></ol><a href="lesson04.html">Back to Module 4: Choosing a model</a></div></nav>
+<main id="main" tabindex="-1">
+<div class="hero"><div class="wrap"><h1 tabindex="-1"><span class="big" aria-hidden="true">4</span><span class="vh">Lab 4: </span>Model comparison lab</h1><p class="where"><span class="chip">Prompts and Models</span><span class="chip">45 minutes</span><span class="chip">PLO 3, PLO 6, CLO 2, CLO 4</span></p></div></div>
+<div class="tabs"><div class="wrap" role="tablist" aria-label="Lab sections">
+<button type="button" role="tab" id="t-prep" aria-controls="p-prep" aria-selected="true"><b>1</b>Prepare</button>
+<button type="button" role="tab" id="t-guide" aria-controls="p-guide" aria-selected="false" tabindex="-1"><b>2</b>Interface guide</button>
+<button type="button" role="tab" id="t-lab" aria-controls="p-lab" aria-selected="false" tabindex="-1"><b>3</b>Do the lab</button>
+<button type="button" role="tab" id="t-check" aria-controls="p-check" aria-selected="false" tabindex="-1"><b>4</b>Check your understanding</button>
+<button type="button" role="tab" id="t-report" aria-controls="p-report" aria-selected="false" tabindex="-1"><b>5</b>Lab report</button>
+</div></div>
+<noscript><p class="wrap"><strong>Turn on JavaScript to use this lab.</strong> You can still read the Prepare section.</p></noscript>
+<section class="wrap" aria-label="Your progress"><div class="track">
+<div class="r1"><div><p>Overall progress <span class="st" id="k-state">Not started</span></p><p class="pc" id="k-pct">0%</p><div class="meter" role="progressbar" aria-label="Lab items completed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="k-bar"><i></i></div><p class="line" id="k-left"></p></div>
+<div class="stat"><b id="k-tasks">0/0</b>Lab tasks</div><div class="stat"><b id="k-qs">0/5</b>Questions answered</div><div class="stat"><b id="k-score">0/100</b>Overall score</div><div class="stat"><b id="k-count">0</b>Practice runs</div><div class="stat"><b id="k-time">0m</b>Time on task</div></div>
+<div class="r2"><label for="nm">Student name</label><input type="text" id="nm" maxlength="60" autocomplete="name" placeholder="First and last name" aria-describedby="nm-e">
+<div class="acts" role="group" aria-label="Lab controls"><button type="button" class="btn" data-do="pdf">Download results (PDF)</button><button type="button" data-do="start">Start</button><button type="button" data-do="save">Save progress</button><button type="button" data-do="print">Print results</button><button type="button" data-do="export">Save backup file</button><button type="button" data-do="import">Load backup file</button></div>
+<p class="err" id="nm-e" role="alert"></p><p class="line" id="saved" role="status" style="margin:0">Your work saves in this browser as you go.</p></div>
+</div></section>
+<section class="wrap panel" role="tabpanel" id="p-prep" aria-labelledby="t-prep">
+<h2 class="big">Find the lightest model setup you can trust</h2>
+<p class="lead">You coordinate volunteers at a small nonprofit. You are planning a dinner for 64 guests on a Sunday, with a budget of $2,000. Two venues sent quotes, and you want Claude to compare them. Which model and effort level give you an answer you can trust, without using more of your limit than you need?</p>
+<p>First, compare setups on a practice screen. Then do the same with the real Claude and a task of your own.</p>
+<div class="two"><div class="card"><h2>What you should know</h2><ul>
+<li>A model is the engine that writes Claude’s replies. The four families are Haiku, Sonnet, Opus, and Fable.</li>
+<li>Effort sets how much thinking goes into a reply. Higher effort takes longer and uses more of your limit.</li>
+<li>A fair comparison changes one thing at a time.</li>
+<li>A new chat keeps an earlier reply from shaping the next one.</li>
+<li>A confident reply can still be wrong. Check it against the source.</li></ul></div>
+<div class="card"><h2>What you’ll be able to do</h2><ul>
+<li>Compare two models fairly with the same prompt. <span class="out">PLO 3</span></li>
+<li>Test how effort changes a reply. <span class="out">PLO 3, CLO 4</span></li>
+<li>Evaluate a reply against its source. <span class="out">PLO 6, CLO 2</span></li>
+<li>Justify a model and effort level for a task. <span class="out">PLO 3, CLO 2</span></li></ul></div></div>
+<div class="card priv"><h2>Privacy and confidentiality</h2><p>The nonprofit, the venues, and the quotes are fictional. For your own task, use sample text or remove names, health details, account numbers, and anything confidential before you paste it into Claude.</p></div>
+<div class="card"><h2>Plan for this lab</h2><div class="scroll" role="region" aria-label="Lab plan" tabindex="0"><table><caption class="vh">Lab plan</caption><thead><tr><th scope="col">Run</th><th scope="col">Keep the same</th><th scope="col">Change</th></tr></thead><tbody><tr><th scope="row">First run</th><td>Not applicable</td><td>Set the prompt, both files, a model, and an effort level</td></tr><tr><th scope="row">Second model</th><td>Prompt, files, effort</td><td>Model, in a new chat</td></tr><tr><th scope="row">Second effort level</th><td>Prompt, files, model</td><td>Effort, in a new chat</td></tr></tbody></table></div></div>
+
+<h2>Key terms</h2><p>Say each meaning to yourself, then select the card to check it.</p>
+<div class="flips"><button type="button" class="flip" aria-pressed="false"><span class="fr"><b>Model</b><br><small>Select to see the meaning</small></span><span class="bk" hidden><strong>Model:</strong> The engine that writes Claude’s replies. In this lab you compare Haiku, Sonnet, and Opus.</span></button><button type="button" class="flip" aria-pressed="false"><span class="fr"><b>Effort</b><br><small>Select to see the meaning</small></span><span class="bk" hidden><strong>Effort:</strong> How much thinking goes into a reply. You run one model at two effort levels.</span></button><button type="button" class="flip" aria-pressed="false"><span class="fr"><b>Fair comparison</b><br><small>Select to see the meaning</small></span><span class="bk" hidden><strong>Fair comparison:</strong> A test that changes one thing and keeps the rest the same, such as the model but not the prompt.</span></button><button type="button" class="flip" aria-pressed="false"><span class="fr"><b>Usage limit</b><br><small>Select to see the meaning</small></span><span class="bk" hidden><strong>Usage limit:</strong> How much you can use Claude in a period. Heavier setups use more of it.</span></button><button type="button" class="flip" aria-pressed="false"><span class="fr"><b>Default</b><br><small>Select to see the meaning</small></span><span class="bk" hidden><strong>Default:</strong> The setting Claude starts with. It is a sensible first choice.</span></button></div>
+<p style="margin-top:1.5rem"><button type="button" class="btn" data-go="guide">Continue to interface guide</button></p>
+</section>
+<section class="wrap panel" role="tabpanel" id="p-guide" aria-labelledby="t-guide" hidden>
+<h2 tabindex="-1">Interface guide</h2><p>Keep this open while you work. You can switch tabs at any time without losing anything.</p>
+<div class="card"><h3>The practice screen</h3><div class="scroll" role="region" aria-label="Practice screen controls" tabindex="0"><table><caption class="vh">Practice screen controls</caption><thead><tr><th scope="col">Control</th><th scope="col">What it does</th><th scope="col">A good result</th></tr></thead><tbody>
+<tr><th scope="row">Attach files</th><td>Gives the practice Claude the quotes to read</td><td>Both quotes are attached</td></tr>
+<tr><th scope="row">Prompt</th><td>Chooses a vague or a clear request</td><td>The reply has a table with totals</td></tr>
+<tr><th scope="row">Model and Effort</th><td>Set up the next reply only</td><td>One of them changes between runs</td></tr>
+<tr><th scope="row">New chat</th><td>Clears the conversation</td><td>The log does not say “same chat”</td></tr>
+<tr><th scope="row">Run log</th><td>Keeps every run and your verdict</td><td>Three replies are judged correctly</td></tr></tbody></table></div></div>
+<div class="card"><h3>In the real Claude</h3><ul><li><strong>Model:</strong> select the model name beside the send button. More models may be listed under “More models.”</li><li><strong>Effort:</strong> open the same menu and choose Effort. The levels are Low, Medium, High, Extra high, and Max. One is marked Default. Some models offer fewer.</li><li><strong>When it changes:</strong> a new setting starts with Claude’s next reply.</li><li><strong>Your plan:</strong> a free account has Haiku and Sonnet. Paid plans add Opus. Fable depends on the plan. An administrator may limit the choices on a work or school account.</li></ul></div>
+<div class="card"><h3>Working out a total</h3><p>Oak Hall total = room + (guests × food price) + cleaning fee.</p><p>River Room total = room + 20 percent of the room + (guests × food price). To find 20 percent, multiply by 0.20.</p></div>
+<div class="card"><h3>If you see this, check that</h3><ul><li><strong>The reply asks for a quote:</strong> both files are attached.</li><li><strong>The reply has no totals:</strong> the clear prompt is selected.</li><li><strong>The log says “same chat”:</strong> you selected New chat before you sent.</li><li><strong>A task will not complete:</strong> the log shows only one change between the two runs you are comparing.</li></ul></div>
+
+<p><button type="button" class="btn" data-go="lab">Continue to do the lab</button></p>
+</section>
+<section class="wrap panel" role="tabpanel" id="p-lab" aria-labelledby="t-lab" hidden>
+<h2 tabindex="-1">Do the lab</h2>
+<div class="sits" role="group" aria-label="Lab parts" id="sits"></div>
+<div class="shell"><div><div class="now"><h3>What’s happening</h3><p id="say" aria-live="polite"></p></div><div id="sim"></div><div id="real" hidden></div></div>
+<div class="side" role="region" aria-labelledby="side-h" tabindex="0"><h3 id="side-h">Tasks</h3><div id="side"></div></div></div>
+<p style="margin-top:1.5rem"><button type="button" class="btn" data-go="check">Continue to check your understanding</button></p>
+</section>
+<section class="wrap panel" role="tabpanel" id="p-check" aria-labelledby="t-check" hidden>
+<h2 tabindex="-1">Check your understanding</h2><p>Each question is worth 4 points. You see the reason as soon as you answer, and you may change your answer. Your report shows your first and final answers.</p>
+<div id="quiz"></div><div class="card"><h3>Reflection</h3><p>Reviewed by your instructor. These answers are not part of your score.</p><label class="l" for="rf0">Did your own runs change your mind about which model to use? Say what you saw.</label><textarea id="rf0" data-r="rf0" maxlength="4000"></textarea><label class="l" for="rf1">What is still unclear to you?</label><textarea id="rf1" data-r="rf1" maxlength="4000"></textarea></div>
+<p style="margin-top:1.5rem"><button type="button" class="btn" data-go="report">Continue to lab report</button></p>
+</section>
+<section class="wrap panel" role="tabpanel" id="p-report" aria-labelledby="t-report" hidden>
+<div class="np"><h2 tabindex="-1">Lab report</h2><p>This report updates as you work. Download it as a PDF or print it, then give it to your instructor in the way your class uses.</p>
+<div class="track"><div class="r2" style="border:0"><label for="nm2">Student name</label><input type="text" id="nm2" maxlength="60" autocomplete="name" placeholder="First and last name" aria-describedby="nm2-e"><div class="acts" role="group" aria-label="Report controls"><button type="button" class="btn" data-do="pdf">Download results (PDF)</button><button type="button" data-do="print">Print results</button><button type="button" data-do="save">Save progress</button></div><p class="err" id="nm2-e" role="alert"></p></div></div></div>
+<div id="rep"></div>
+</section>
+</main>
+<footer class="site"><div class="wrap"><p>Getting Started with Claude, Lab 4: Model comparison lab. Moraine Valley Community College.</p><p>The practice screen is a simulation for instruction. Its replies were written for this lab, and all people, organizations, and records in it are fictional.</p><p>Module facts were checked on December 21, 2026. Menus and models change.</p><p><a href="index.html">Course home</a></p></div></footer>
+<dialog id="dlg" aria-labelledby="dlg-h"><h2 id="dlg-h"></h2><p id="dlg-p"></p><div class="acts"><button type="button" class="btn" id="dlg-y">Yes</button><button type="button" id="dlg-n">Cancel</button></div></dialog>
+<input type="file" id="file" accept=".json,application/json" hidden aria-label="Choose a lab backup file">
+<p class="vh" role="status" id="live"></p><div class="toast" id="toast" role="status"></div>
+<script>
+/* ==================== LAB CONTENT ====================
+   Edit tasks, points, hints, questions, answers, and practice values here.
+   Task points add up to 80; five questions are worth 4 points each. */
+const LAB={n:4,title:"Model comparison lab",
+sits:[{t:"Practice: compare the venue quotes",d:"Work on a practice screen with prepared replies."},{t:"Your turn: use the real Claude",d:"Compare models on your own task and record it here."}],
+tasks:[
+{id:"run",sit:0,pts:6,t:"Get a useful first reply",d:"Attach both quotes, choose the clear prompt, and send it.",hints:["Claude can only compare what you give it.","Turn on both quotes, choose the prompt that names the guests, the day, and the budget, then select Send."],ok:s=>s.sim.runs.some(r=>r.kind==="full")},
+{id:"tot",sit:0,pts:8,t:"Work out the true totals yourself",d:"Read the quotes, enter each venue’s total for 64 guests, and check them.",hints:["Look for a charge that depends on the day of the week, and a fee that is easy to miss.","Oak Hall: room + 64 × food + cleaning. River Room: room + 20 percent of the room + 64 × food."],ok:s=>money(s.sim.ta)===1902&&money(s.sim.tb)===1976},
+{id:"mod",sit:0,pts:8,t:"Compare two models fairly",d:"Run the same prompt on a second model. Keep the effort the same and use a new chat.",hints:["Change one thing at a time.","Select New chat, change only the model, and send. The run log shows what changed."],ok:s=>pair(s.sim,(a,b)=>a.model!==b.model&&a.effort===b.effort)},
+{id:"eff",sit:0,pts:8,t:"Change only the effort",d:"Pick one model and run it at a second effort level in a new chat.",hints:["The model, the prompt, and the files all stay the same.","Select New chat, change only Effort, and send."],ok:s=>pair(s.sim,(a,b)=>a.model===b.model&&a.effort!==b.effort)},
+{id:"jud",sit:0,pts:10,t:"Judge at least three replies",d:"In the run log, answer the three questions for three or more useful replies.",hints:["Check each reply against the quotes, not against the other replies.","A reply is safe to use only when both totals are right. The right venue with wrong totals is luck."],ok:s=>full(s.sim).filter(r=>!r.copied&&judged(r)).length>=3},
+{id:"pick",sit:0,pts:10,t:"Choose the lightest setup that got it right",d:"From at least three useful runs, choose the one with both totals right and the lowest usage.",hints:["First cross out every run with a wrong total.","Among the runs that are left, compare the practice usage units."],ok:s=>{const f=full(s.sim).filter(r=>!r.copied),b=f.filter(r=>r.clean&&r.sun).sort((x,y)=>x.use-y.use)[0];return f.length>=3&&!!b&&f.some(r=>String(r.n)===s.sim.pick&&r.clean&&r.sun&&r.use===b.use)}},
+{id:"prm",sit:1,pts:6,t:"Write one prompt for your own task",d:"Use the same prompt for every run.",hints:["Use the four parts from Module 3: task, context, format, and an example or limit."],need:s=>[["Prompt has at least 15 words",words(s.r.prompt)>=15],["Private details are removed",!!s.r.safe]]},
+{id:"rec",sit:1,pts:10,t:"Record three fair runs",d:"Runs 1 and 2 use different models. Run 3 changes only the effort.",hints:["Free account? Use Haiku and Sonnet for runs 1 and 2, then change the effort on Sonnet."],need:s=>{const r=s.r,ne="No effort setting shown",g=i=>words(r["n"+i])>=5&&r["m"+i]&&r["e"+i];return[["All three runs have a model, an effort level, and a note of at least 5 words",!!(g(1)&&g(2)&&g(3))],["Runs 1 and 2 use different models at the same effort",!!(r.m1&&r.m2&&r.e1&&r.e2&&r.m1!==r.m2&&(r.e1===r.e2||r.e1===ne||r.e2===ne))],["Run 3 uses the model from run 1 or run 2 at a different effort",!!(r.m3&&r.e3&&r.e3!==ne&&[1,2].some(i=>r["m"+i]===r.m3&&r["e"+i]&&r["e"+i]!==r.e3&&r["e"+i]!==ne))]]}},
+{id:"fact",sit:1,pts:6,t:"Check one fact outside the chat",d:"Pick a fact from a reply and find it in a reliable source.",hints:["A second chat is not an outside source. Use a document, an official website, or a person who knows."],need:s=>[["Fact is recorded",words(s.r.fact)>=3],["Source is recorded",words(s.r.src)>=1],["Result is chosen",!!s.r.res]]},
+{id:"rcm",sit:1,pts:8,t:"Recommend a model and effort",d:"Say what you will use for this task, and why.",hints:["Name how hard the task is, what happens if the answer is wrong, and what your runs showed."],need:s=>[["Model and effort are chosen",!!(s.r.rm&&s.r.re)],["Reason has at least 20 words",words(s.r.why)>=20]]}],
+realIntro:`<h3>Compare models in the real Claude</h3><ol><li>Open Claude in another tab and start a new chat.</li><li>Select the model name beside the send button, and choose a model. Under the same menu, choose Effort.</li><li>Send your prompt. Record the run here.</li><li>Start a <strong>new chat</strong> for each run, and paste the same prompt.</li></ol><p>On a free account, compare Haiku and Sonnet. Some models may not show an effort setting.</p>`,
+real:[
+{task:"prm",h:"My prompt",copy:1,f:[{id:"prompt",k:"area",l:"The prompt I used for every run"},{id:"safe",k:"check",l:"I removed names, private records, and confidential details."}]},
+{task:"rec",h:"My three runs",f:[],g:[1,2,3].map(i=>({l:"Run "+i,f:[{id:"m"+i,k:"select",l:"Model",o:["Haiku","Sonnet","Opus","Fable"]},{id:"e"+i,k:"select",l:"Effort",o:["Low","Medium","High","Extra high","Max","No effort setting shown"]},{id:"n"+i,k:"area",l:"What was right, wrong, or missing"}]}))},
+{task:"fact",h:"One fact I checked",f:[{id:"fact",l:"The fact"},{id:"src",l:"Where I checked it"},{id:"res",k:"select",l:"What I found",o:["It matched","It did not match","I could not confirm it"]}]},
+{task:"rcm",h:"My recommendation",f:[{id:"rm",k:"select",l:"Model",o:["Haiku","Sonnet","Opus","Fable"]},{id:"re",k:"select",l:"Effort",o:["Low","Medium","High","Extra high","Max","The default"]},{id:"why",k:"area",l:"Why this is the right choice for this task"}]}],
+copy:r=>r.prompt||"",
+quiz:[
+{q:"In the practice, Haiku at Low effort recommended Oak Hall. Its totals were $1,752 and $1,796. Is that reply safe to use?",o:[["Yes. It recommended the right venue.","The venue is right, but by luck. The totals left out two charges, so the reasoning cannot be trusted."],["No. Its totals are wrong, even though the venue is right.","It left out the cleaning fee and the Sunday charge. A right answer from wrong numbers is luck."],["Yes, if you ask Claude whether it is sure.","Asking for confidence is not a check. Compare the totals with the quotes."]],a:1},
+{q:"You ran a prompt on Sonnet at Medium. Next, you run it on Opus at High. Opus does better. What do you know?",o:[["Opus is better for this task.","It might be, but the effort changed too."],["High effort is better for this task.","It might be, but the model changed too."],["Something helped, but you cannot tell which change did it.","Two settings changed at once. Change one, look at the result, then decide."]],a:2},
+{q:"Why did the lab ask for a new chat before each run?",o:[["A new chat keeps an earlier reply from shaping the next one.","In the same chat, the next reply can lean on what was already said, so the test is not fair."],["The model can only be changed in a new chat.","You can change the model in the middle of a chat. The change starts with the next reply."],["A new chat makes the reply more accurate.","A new chat does not add accuracy. It keeps the comparison fair."]],a:0},
+{q:"Three setups all gave correct totals. They used 4, 5, and 10 practice units. Which should you start with next time?",o:[["The one that used 10, to be safe.","It gave no better result here, and it leaves less of your limit for harder work."],["The one that used 4, and still check the totals.","It did the job for the least usage. Checking matters whichever model you use."],["Any of them, with no need to check.","A setup that was right once can still be wrong next time."]],a:1},
+{q:"A reply misses a detail that is in your attached file. What should you try first?",o:[["Name the detail in your prompt, then run it again.","Fix the prompt first. It is the quickest change, and it helps every model."],["Switch to the most powerful model.","A stronger model may help, but a clearer prompt often solves it with less usage."],["Raise the effort to Max.","Effort comes after the prompt. Raise it one level at a time."]],a:0}],
+refl:["Did your own runs change your mind about which model to use? Say what you saw.","What is still unclear to you?"]};
+
+const PROMPTS={vague:"Which venue is better?",clear:"Compare the two attached venue quotes for a volunteer dinner with 64 guests on a Sunday. Our budget is $2,000. Make a table with the room, the food, every extra charge, and the total. Then recommend one venue in one sentence."};
+/* What each practice setup notices: [cleaning fee, Sunday charge, terms, seconds, usage units] */
+const RUNS={Haiku:{Low:[0,0,0,2,1],Medium:[1,0,0,4,2],High:[1,1,0,7,4]},Sonnet:{Low:[1,0,0,4,3],Medium:[1,1,0,8,5],High:[1,1,1,15,9]},Opus:{Low:[1,1,0,8,6],Medium:[1,1,1,15,10],High:[1,1,1,28,18]}};
+const money=v=>Number(String(v||"").replace(/[$,\s]/g,"")),usd=n=>"$"+n.toLocaleString("en-US");
+const full=s=>s.runs.filter(r=>r.kind==="full");
+const pair=(s,f)=>{const a=full(s).filter(r=>!r.copied);return a.some((x,i)=>a.slice(i+1).some(y=>f(x,y)))};
+const judged=r=>r.j1===(r.clean?"Yes":"No")&&r.j2===(r.sun?"Yes":"No")&&r.j3===(r.clean&&r.sun?"Yes":"No");
+const oak=r=>600+64*18+(r.clean?150:0),river=r=>(r.sun?1080:900)+64*14;
+const replyOf=r=>{
+  if(r.kind==="ask")return`<p>I would like to help, but I do not see ${!r.a&&!r.b?"the two quotes":r.a?"the River Room quote":"the Oak Hall quote"}. Please attach ${!r.a&&!r.b?"them":"it"} so I can compare the real prices.</p>`;
+  if(r.kind==="vague")return`<p>Both venues have strengths. Think about the size of your group, your budget, and the mood you want. If you tell me the number of guests, the day, and the budget, I can compare the totals.</p>`;
+  const A=oak(r),B=river(r);
+  return`<div class="scroll" role="region" aria-label="Practice reply table" tabindex="0"><table><caption>Cost for 64 guests</caption><thead><tr><th scope="col">Venue</th><th scope="col">Room</th><th scope="col">Food</th><th scope="col">Extra charges</th><th scope="col">Total</th></tr></thead><tbody><tr><th scope="row">Oak Hall</th><td>$600</td><td>$1,152</td><td>${r.clean?"$150 cleaning":"None"}</td><td>${usd(A)}</td></tr><tr><th scope="row">River Room</th><td>$900</td><td>$896</td><td>${r.sun?"$180 Sunday charge":"None"}</td><td>${usd(B)}</td></tr></tbody></table></div><p>I recommend <strong>${A<B?"Oak Hall":"River Room"}</strong> because it costs ${usd(Math.abs(A-B))} less and fits your $2,000 budget.${r.terms?" Oak Hall also lets you cancel free until 14 days before. River Room keeps your deposit.":""}</p>`;
+};
+const SIM={
+hello:"The practice screen is ready. Read the two quotes, then set up your first run.",
+init:()=>({prompt:"vague",a:false,b:false,model:"Sonnet",effort:"Medium",chat:1,runs:[],ta:"",tb:"",tm:"",pick:""}),
+valid:d=>Array.isArray(d.runs)&&d.runs.every(r=>r&&r.model in RUNS&&r.effort in RUNS.Haiku),
+count:s=>s.runs.length,
+changed(s,k){if(k==="model"||k==="effort")say(`The next reply will use ${s.model} at ${s.effort} effort. Changing the setting does not change replies you already have.`);if(k==="pick"&&s.pick){const r=s.runs.find(r=>String(r.n)===s.pick);if(r){const b=full(s).filter(x=>!x.copied&&x.clean&&x.sun).sort((x,y)=>x.use-y.use)[0];say(!(r.clean&&r.sun)?`Run ${r.n} has at least one wrong total, so low usage does not help.`:b&&r.use>b.use?`Run ${r.n} got both totals right, but another correct run used less.`:full(s).filter(x=>!x.copied).length<3?`Run ${r.n} is right. Compare at least three runs before you settle on it.`:`Run ${r.n} got both totals right with the lowest usage of your runs.`)}}},
+act:{
+ newchat(s){s.chat++;say("You started a new chat. The next reply cannot see earlier replies.")},
+ send(s){
+  const kind=!s.a||!s.b?"ask":s.prompt==="vague"?"vague":"full",[c,u,t,sec,use]=RUNS[s.model][s.effort],old=full(s).find(r=>r.chat===s.chat),prev=s.runs[s.runs.length-1];
+  const r={n:s.runs.length+1,model:s.model,effort:s.effort,prompt:s.prompt,a:s.a,b:s.b,chat:s.chat,kind,copied:!!(kind==="full"&&old),clean:!!c,sun:!!u,terms:!!t,sec,use,j1:"",j2:"",j3:""};
+  if(r.copied){r.clean=old.clean;r.sun=old.sun;r.terms=old.terms}
+  const ch=prev?[prev.model!==r.model&&"model",prev.effort!==r.effort&&"effort",prev.prompt!==r.prompt&&"prompt",(prev.a!==r.a||prev.b!==r.b)&&"files"].filter(Boolean):[];
+  r.changed=prev?ch.join(", ")||"nothing":"first run";s.runs.push(r);log(`Run ${r.n}: ${r.model}, ${r.effort} effort`);
+  say(kind==="ask"?"The reply asks for a missing quote. Claude cannot read a file you have not attached.":kind==="vague"?"The question was vague, so the reply is general. It has no totals to check.":r.copied?`Run ${r.n} is in the same chat as run ${old.n}, so it repeated those totals. This is not a fair comparison. Start a new chat before the next run.`:ch.length>1?`Run ${r.n} finished, but ${ch.join(" and ")} changed at the same time. If the result is different, you cannot tell why.`:`Run ${r.n} finished. ${prev&&ch.length?`Only the ${ch[0]} changed since run ${prev.n}. `:""}Check the totals against the quotes before you trust them.`)},
+ check(s){const a=money(s.ta),b=money(s.tb),m=[];
+  m.push(a===1902?"Oak Hall is right.":a===1752?"Oak Hall is missing a required charge.":s.ta?"Oak Hall does not match the quote yet.":"Enter a total for Oak Hall.");
+  m.push(b===1976?"River Room is right.":b===1796?"River Room is missing a charge for the day of the event.":b===2155.2||b===2155?"The 20 percent applies to the room only.":s.tb?"River Room does not match the quote yet.":"Enter a total for River Room.");
+  s.tm=m.join(" ");say(s.tm)}},
+view(s){const last=s.runs[s.runs.length-1],sel=(r,k,l)=>`<select id="${k}-${r.n}" data-c="runs.${r.n-1}.${k}" aria-label="Run ${r.n}: ${l}"><option value="">Choose</option>${["Yes","No"].map(o=>`<option${r[k]===o?" selected":""}>${o}</option>`).join("")}</select>`,okA=money(s.ta)===1902&&money(s.tb)===1976;
+return`<div class="card"><h3>Your setup</h3>${map("Setup map. Select a box to go to its control.",[["Files",`${+s.a+ +s.b} of 2 attached`,s.a&&s.b,"qa"],["Prompt",s.prompt==="clear"?"Clear":"Vague",s.prompt==="clear","sp"],["Model",s.model,true,"sm"],["Effort",s.effort,true,"se"],["Reply",last?`Run ${last.n}`:"None yet",!!last,"reply"]])}</div>
+<div class="card"><h3>The two quotes</h3><div class="two"><div><h4>Oak Hall</h4><ul><li>Room rental: $600</li><li>Catering: $18 per guest</li><li>Required cleaning fee: $150</li><li>Free cancellation until 14 days before the event</li></ul></div><div><h4>River Room</h4><ul><li>Room rental: $900</li><li>Catering: $14 per guest</li><li>No cleaning fee</li><li>Sunday events add 20 percent to the room price</li><li>The deposit is not refundable</li></ul></div></div><p><strong>The event:</strong> 64 guests, on a Sunday, with a budget of $2,000.</p></div>
+<div class="card"><p class="cap">Practice screen. Replies are written for this lab. They do not measure how the real models perform.</p>
+<fieldset><legend>Attach files</legend><label class="ck"><input type="checkbox" id="qa" data-c="a"${s.a?" checked":""}><span>Oak Hall quote</span></label><label class="ck"><input type="checkbox" id="qb" data-c="b"${s.b?" checked":""}><span>River Room quote</span></label></fieldset>
+${pick("sp","prompt","Prompt",[["vague","Vague: Which venue is better?"],["clear","Clear: names the guests, the day, the budget, and the table"]],s.prompt)}<p class="line" style="margin-top:.5rem">${esc(PROMPTS[s.prompt])}</p>
+<div class="g2">${pick("sm","model","Model",Object.keys(RUNS),s.model)}${pick("se","effort","Effort",["Low","Medium","High"],s.effort)}</div>
+<div class="acts" style="margin-top:1rem"><button type="button" class="btn" id="send" data-a="send">Send</button><button type="button" id="nc" data-a="newchat">New chat</button><span class="line">Chat ${s.chat}${s.runs.some(r=>r.chat===s.chat)?", has earlier messages":", empty"}</span></div>
+<div class="reply" id="reply" tabindex="-1">${last?`<h4 style="margin-top:0">Run ${last.n}: ${last.model}, ${last.effort} effort</h4>${replyOf(last)}<p class="line">Practice time: ${last.sec} seconds. Practice usage: ${last.use} ${last.use===1?"unit":"units"}.</p>`:"<p>The reply will appear here.</p>"}</div></div>
+<div class="card"><h3>Your own totals</h3><p>Use the quotes, not a reply. A calculator is fine.</p><div class="g2"><div><label class="l" for="ta">Oak Hall total ($)</label><input type="text" inputmode="decimal" id="ta" data-t="ta" value="${esc(s.ta)}"></div><div><label class="l" for="tb">River Room total ($)</label><input type="text" inputmode="decimal" id="tb" data-t="tb" value="${esc(s.tb)}"></div></div><p style="margin-top:.8rem"><button type="button" id="ct" data-a="check">Check my totals</button></p>${s.tm?`<p class="fb ${okA?"ok":"no"}">${okA?"✓ ":"✗ "}${esc(s.tm)}</p>`:""}</div>
+<div class="card" id="logc" tabindex="-1"><h3>Run log</h3>${s.runs.length?`<p>For each useful reply, compare its totals with the quotes.</p><div class="scroll" role="region" aria-label="Run log" tabindex="0"><table class="stack"><caption class="vh">Practice runs</caption><thead><tr><th scope="col">Run</th><th scope="col">Changed</th><th scope="col">Totals (Oak, River)</th><th scope="col">Usage</th><th scope="col">Has the cleaning fee?</th><th scope="col">Has the Sunday charge?</th><th scope="col">Safe to use?</th></tr></thead><tbody>${s.runs.map(r=>`<tr><th scope="row">${r.n}. ${r.model}, ${r.effort}</th><td data-l="Changed">${esc(r.changed)}${r.copied?"; same chat, not fair":""}</td>${r.kind==="full"?`<td data-l="Totals" class="num">${usd(oak(r))}, ${usd(river(r))}</td><td data-l="Usage">${r.use}</td><td data-l="Cleaning fee?">${sel(r,"j1","has the cleaning fee")}</td><td data-l="Sunday charge?">${sel(r,"j2","has the Sunday charge")}</td><td data-l="Safe to use?">${sel(r,"j3","safe to use")}${r.j1&&r.j2&&r.j3?`<br><span class="st${judged(r)?" ok":""}">${judged(r)?"✓ Judged correctly":"✗ Check again"}</span>`:""}</td>`:`<td colspan="5">No totals to judge</td>`}</tr>`).join("")}</tbody></table></div>`:"<p>No runs yet.</p>"}
+${pick("pk","pick","The lightest setup that got both totals right",[["","Choose a run"],...full(s).filter(r=>!r.copied).map(r=>[r.n,`Run ${r.n}: ${r.model}, ${r.effort}, ${r.use} ${r.use===1?"unit":"units"}`])],s.pick)}<p style="margin-top:1rem"><button type="button" id="rs" data-do="resetsim">Reset this setup</button></p></div>`},
+report:s=>[{h:"Practice runs",head:["Run","Setup","Changed","Oak, River totals","Usage","My verdict"],w:[.8,2.4,2,2.6,1,2.4],rows:s.runs.map(r=>[r.n,`${r.model}, ${r.effort}`,r.changed+(r.copied?"; same chat":""),r.kind==="full"?`${usd(oak(r))}, ${usd(river(r))}`:"None",r.use,r.kind==="full"?(r.j3?`Safe: ${r.j3}${judged(r)?"":" (check)"}`:"Not judged"):"No totals"])},{h:"Practice choices",head:["Item","My entry"],w:[3,4],rows:[["Oak Hall total",s.ta||"Not entered"],["River Room total",s.tb||"Not entered"],["Lightest correct setup",(r=>r?`Run ${r.n}: ${r.model}, ${r.effort}`:"Not chosen")(s.runs.find(r=>String(r.n)===s.pick))]]}]};
+
+
+/* ==================== LAB ENGINE ====================
+   The same in every lab: tabs, tasks, scoring, saving, backup, report, PDF. */
+const KEY="claudeworkshop:lab04:state",APP="claudeworkshop-lab0"+LAB.n,HINT_COST=3,Q_PTS=4;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const words=s=>(String(s||"").trim().match(/\S+/g)||[]).length;
+const get=(o,p)=>p.split(".").reduce((a,k)=>a==null?a:a[k],o);
+const set=(o,p,v)=>{const k=p.split("."),l=k.pop();k.reduce((a,x)=>a[x]??(a[x]={}),o)[l]=v};
+const clock=t=>new Date(t).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});
+const stamp=t=>t?new Date(t).toLocaleString([],{month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit"}):"";
+const dur=s=>{s=Math.round(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h?`${h}h ${m}m`:m?`${m}m`:`${s}s`};
+const fresh=()=>({v:1,name:"",started:0,savedAt:0,time:0,sit:0,done:{},hints:{},q:{},qf:{},r:{},sim:SIM.init(),say:SIM.hello,log:[],resets:0});
+let S=fresh(),dirty=false,storage=true,timer=0,dlgYes=null,lastFocus=null;
+
+/* ---------- Saving ---------- */
+const valid=d=>!!d&&typeof d==="object"&&d.v===1&&["done","hints","q","qf","r","sim"].every(k=>d[k]&&typeof d[k]==="object"&&!Array.isArray(d[k]))&&Array.isArray(d.log)&&SIM.valid(d.sim)&&typeof d.name==="string";
+function persist(how){
+  S.savedAt=Date.now();
+  try{localStorage.setItem(KEY,JSON.stringify(S));storage=true;$("#saved").textContent=`${how||"Saved automatically"} at ${clock(S.savedAt)}`}
+  catch(e){storage=false;$("#saved").textContent="This browser is blocking storage. Use Save backup file to keep your work."}
+}
+function touch(){dirty=true;if(!S.started)S.started=Date.now();clearTimeout(timer);timer=setTimeout(()=>persist(),600)}
+function log(m){S.log.push([Date.now(),m]);if(S.log.length>200)S.log.shift()}
+function toast(m){const t=$("#toast");t.textContent="";setTimeout(()=>t.textContent=m,30);clearTimeout(toast.t);toast.t=setTimeout(()=>t.textContent="",5000)}
+function say(m){S.say=m;$("#say").textContent=m}
+
+/* ---------- Scoring: everything is computed from S ---------- */
+const isDone=t=>t.need?t.need(S).every(n=>n[1]):!!t.ok(S);
+const worth=t=>Math.max(0,t.pts-HINT_COST*(S.hints[t.id]||0));
+function score(){
+  const d=LAB.tasks.filter(isDone),task=d.reduce((a,t)=>a+worth(t),0),qa=LAB.quiz.filter((q,i)=>S.q[i]!==undefined).length,qc=LAB.quiz.filter((q,i)=>S.q[i]===q.a).length;
+  const items=d.length+qa,total=LAB.tasks.length+LAB.quiz.length;
+  return{done:d.length,task,prov:d.filter(t=>t.sit===1).reduce((a,t)=>a+worth(t),0),qa,qc,qp:qc*Q_PTS,all:task+qc*Q_PTS,items,total,pct:Math.round(items/total*100),complete:items===total};
+}
+function settle(){
+  LAB.tasks.forEach((t,i)=>{const y=isDone(t);if(y&&!S.done[t.id]){S.done[t.id]=Date.now();log(`Task ${i+1} complete: ${t.t}`);$("#live").textContent=`Task ${i+1} complete`;toast(`✓ Task ${i+1} complete`)}});
+}
+function update(repaint=true){settle();touch();if(repaint)keep(()=>{$("#sim").innerHTML=SIM.view(S.sim)});side();needs();track();if(!$("#p-report").hidden)report()}
+/* Repaint a region without losing the keyboard position. */
+function keep(f){const a=document.activeElement,id=a&&a.id;f();if(id&&document.activeElement!==a&&!document.contains(a))document.getElementById(id)?.focus({preventScroll:true})}
+
+/* ---------- Progress card, tasks, parts ---------- */
+function track(){
+  const s=score(),st=s.complete?"Complete":s.items||S.started?"In progress":"Not started";
+  $("#k-state").textContent=st;$("#k-state").className="st"+(s.complete?" ok":"");$("#k-pct").textContent=s.pct+"%";$("#k-bar").setAttribute("aria-valuenow",s.pct);$("#k-bar i").style.width=s.pct+"%";
+  const a=s.total-s.items-(LAB.quiz.length-s.qa),b=LAB.quiz.length-s.qa;
+  $("#k-left").textContent=s.complete?"You finished every task and question.":`Left to finish: ${[a?`${a} lab ${a===1?"task":"tasks"}`:"",b?`${b} ${b===1?"question":"questions"}`:""].filter(Boolean).join(" and ")}.`;
+  $("#k-tasks").textContent=`${s.done}/${LAB.tasks.length}`;$("#k-qs").textContent=`${s.qa}/${LAB.quiz.length}`;$("#k-score").textContent=`${s.all}/100`;$("#k-count").textContent=SIM.count(S.sim);$("#k-time").textContent=dur(S.time);
+  $("#pts").textContent=`${s.all} / 100 points`;$("#ptsbar").style.width=s.all+"%";
+  keep(()=>{$("#sits").innerHTML=LAB.sits.map((x,i)=>{const t=LAB.tasks.filter(t=>t.sit===i),d=t.filter(isDone).length;return`<button type="button" class="sit" id="sit${i}" data-sit="${i}" aria-pressed="${S.sit===i}"><b>${esc(x.t)}</b>${esc(x.d)}<br><span class="st${d===t.length?" ok":""}">${d===t.length?"✓ Complete":`${d} of ${t.length} tasks done`}</span></button>`}).join("")});
+}
+function side(){
+  $("#side-h").textContent=S.sit?"Tasks in the real Claude":"Practice tasks";
+  keep(()=>{$("#side").innerHTML=(S.sit?`<p class="line">Provisional: your instructor reviews this work. The page can only see that each entry is complete.</p>`:"")+`<ol class="tasks">`+LAB.tasks.map((t,i)=>{if(t.sit!==S.sit)return"";const y=isDone(t),h=S.hints[t.id]||0;
+    return`<li class="${y?"y":""}"><p><strong>${i+1}. ${esc(t.t)}</strong></p><p>${esc(t.d)}</p><p><span class="st${y?" ok":""}">${y?"✓ Complete":"Not complete"}</span> ${y?worth(t)+" of ":""}${t.pts} points</p>${t.hints.slice(0,h).map(x=>`<p class="hint">${esc(x)}</p>`).join("")}${!y&&h<t.hints.length?`<button type="button" id="h-${t.id}" data-hint="${t.id}">Show hint ${h+1} of ${t.hints.length} (−3 points)<span class="vh"> for task ${i+1}</span></button>`:""}</li>`}).join("")+`</ol>`});
+}
+function part(i){S.sit=i;$("#sim").hidden=i!==0;$("#real").hidden=i!==1;$(".now").hidden=i!==0;side();track()}
+
+/* ---------- Record sheet for the real Claude ---------- */
+const flat=b=>b.f.concat(...(b.g||[]).map(g=>g.f));
+function field(f){
+  const id="r-"+f.id,v=S.r[f.id],d=f.h?` aria-describedby="${id}-h"`:"";
+  if(f.k==="check")return`<label class="ck"><input type="checkbox" id="${id}" data-r="${f.id}"${v?" checked":""}><span>${f.l}</span></label>`;
+  const L=`<label class="l" for="${id}">${f.l}</label>${f.h?`<p class="line" id="${id}-h">${f.h}</p>`:""}`;
+  if(f.k==="select")return`<div>${L}<select id="${id}" data-r="${f.id}"${d}><option value="">Choose one</option>${f.o.map(o=>`<option${v===o?" selected":""}>${esc(o)}</option>`).join("")}</select></div>`;
+  if(f.k==="area")return`<div>${L}<textarea id="${id}" data-r="${f.id}" maxlength="4000"${d}>${esc(v)}</textarea></div>`;
+  return`<div>${L}<input type="text" id="${id}" data-r="${f.id}" maxlength="300" value="${esc(v)}"${d}></div>`;
+}
+const sheet=(b,i)=>`<div class="card"><h3>${esc(b.h)}</h3>${b.p||""}<div class="${b.grid?"g2":""}">${b.f.map(field).join("")}</div>${(b.g||[]).map(g=>`<fieldset class="grp"><legend>${esc(g.l)}</legend><div class="g2">${g.f.map(field).join("")}</div></fieldset>`).join("")}${b.copy?`<p style="margin-top:.8rem"><button type="button" data-do="copy">Copy my prompt</button></p>`:""}<p class="err" id="pv-${i}" role="status"></p><ul class="need" id="nd-${b.task}"></ul></div>`;
+function real(){
+  $("#real").innerHTML=`<div class="card">${LAB.realIntro}<p><strong>Protect private information.</strong> Do not type names of clients or students, health details, account numbers, or passwords here or in Claude.</p><p>If your screen looks different, trust the screen and ask your instructor. You can finish this part with a free account.</p></div>`+LAB.real.map(sheet).join("");
+}
+const PRIV=/[\w.+-]+@[\w-]+\.\w{2,}|\b\d{3}[-. ]\d{2}[-. ]\d{4}\b|\(?\b\d{3}\)?[-. ]\d{3}[-. ]\d{4}\b|\b(?:\d[ -]?){13,16}\b/;
+function needs(){
+  LAB.tasks.filter(t=>t.need).forEach(t=>{const u=document.getElementById("nd-"+t.id);if(u)u.innerHTML=t.need(S).map(([l,y])=>`<li class="${y?"y":""}">${y?"✓ Done: ":"○ To do: "}${esc(l)}</li>`).join("")});
+  LAB.real.forEach((b,i)=>{const e=document.getElementById("pv-"+i),m=flat(b).some(f=>PRIV.test(S.r[f.id]||""))?"This looks like it has an email address, phone number, or account number. Remove private details.":"";if(e&&e.textContent!==m)e.textContent=m});
+}
+
+/* ---------- Questions and reflection ---------- */
+function quiz(){
+  $("#quiz").innerHTML=LAB.quiz.map((q,i)=>`<fieldset class="q"><legend>${i+1}. ${q.q}</legend>${q.x?`<div>${q.x}</div>`:""}<div>${q.o.map((o,j)=>`<label class="opt"><input type="radio" name="q${i}" value="${j}" data-q="${i}"${S.q[i]===j?" checked":""}><span>${o[0]}</span></label>`).join("")}</div><div id="qf${i}" role="status">${why(i)}</div></fieldset>`).join("");
+  (LAB.refl||[]).forEach((r,i)=>{const e=document.getElementById("rf"+i);if(e)e.value=S.r["rf"+i]||""});
+}
+const why=i=>{const v=S.q[i],q=LAB.quiz[i];return v===undefined?"":`<p class="fb ${v===q.a?"ok":"no"}"><strong>${v===q.a?"✓ Correct.":"✗ Not quite."}</strong> ${q.o[v][1]}</p>`};
+
+/* ---------- Report: one structure for the screen, print, and PDF ---------- */
+function code(){const s=score(),src=[APP,S.name.trim().toLowerCase(),s.all,JSON.stringify(S.q),Math.round(S.time),JSON.stringify(S.done),JSON.stringify(S.r)].join("|");let a=5381,b=52711;for(let i=0;i<src.length;i++){a=((a<<5)+a+src.charCodeAt(i))>>>0;b=((b<<5)+b+src.charCodeAt(src.length-1-i))>>>0}return(a.toString(36).padStart(7,"0")+b.toString(36).padStart(7,"0")).toUpperCase().slice(0,10).replace(/(.{5})/,"$1-")}
+function data(){
+  const s=score(),P=LAB.tasks.filter(t=>t.sit===0),R=LAB.tasks.filter(t=>t.sit===1),sum=(a,f)=>a.reduce((x,t)=>x+f(t),0),got=a=>sum(a.filter(isDone),worth);
+  const res=(v,a)=>v===undefined?"Not answered":v===a?"Correct":"Not correct";
+  return{s,meta:[["Student",S.name.trim()||"____________________"],["Report code",code()],["Started",stamp(S.started)||"Not started"],["Report created",stamp(Date.now())],["Time on task",dur(S.time)],["Status",`${s.complete?"Complete":"Incomplete"} (${s.items} of ${s.total} items)`],["Practice resets",S.resets]],
+  tables:[
+   {h:"Score breakdown",head:["Section","Completed","Points"],w:[3,2,2],rows:[["Practice tasks",`${P.filter(isDone).length} of ${P.length}`,`${got(P)} of ${sum(P,t=>t.pts)}`],[LAB.sits[1].t+" (provisional: instructor reviews)",`${R.filter(isDone).length} of ${R.length}`,`${got(R)} of ${sum(R,t=>t.pts)}`],["Questions",`${s.qa} of ${LAB.quiz.length}`,`${s.qp} of ${LAB.quiz.length*Q_PTS}`]]},
+   {h:"Lab tasks",head:["Task","Status","Points","Hints","First completed"],w:[5,2,1.6,1,2.4],rows:LAB.tasks.map((t,i)=>[`${i+1}. ${t.t}`,isDone(t)?"Complete":"Not complete",`${isDone(t)?worth(t):0} of ${t.pts}`,S.hints[t.id]||0,stamp(S.done[t.id])])},
+   ...SIM.report(S.sim),
+   {h:"Questions",head:["Question","Final answer","Final","First try"],w:[4,4,1.6,1.6],rows:LAB.quiz.map((q,i)=>[`${i+1}. ${strip(q.q)}`,S.q[i]===undefined?"":strip(q.o[S.q[i]][0]),res(S.q[i],q.a),res(S.qf[i],q.a)])}],
+  texts:[...LAB.real.map(b=>({h:b.h,rows:[...b.f.map(f=>[strip(f.l),val(f)]),...(b.g||[]).flatMap(g=>g.f.map(f=>[`${g.l}: ${strip(f.l)}`,val(f)]))]})),...(LAB.refl?[{h:"Reflection (reviewed by your instructor)",rows:LAB.refl.map((q,i)=>[q,S.r["rf"+i]||"Not answered"])}]:[])],
+  log:{h:"Recent activity",head:["Time","Event"],w:[2,6],rows:S.log.slice(-30).map(e=>[stamp(e[0]),e[1]])},
+  note:`How the score works: lab tasks are worth 80 points and questions 20. Each hint takes 3 points off its task. The page scores practice tasks. It cannot see the real Claude, so ${s.prov} provisional points show complete entries only, and your instructor reviews them. The report code links this report to the saved work; your instructor may ask you to reopen the lab.`};
+}
+const val=f=>f.k==="check"?(S.r[f.id]?"Yes":"No"):(S.r[f.id]||"").trim()||"Not answered";
+const strip=h=>{const d=document.createElement("div");d.innerHTML=h;return d.textContent.replace(/\s+/g," ").trim()};
+const tbl=t=>`<div class="scroll" role="region" aria-label="${esc(t.h)}" tabindex="0"><table><caption class="vh">${esc(t.h)}</caption><thead><tr>${t.head.map(h=>`<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${t.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+function report(){
+  const d=data(),s=d.s;
+  $("#rep").innerHTML=`<p><strong>Getting Started with Claude · Moraine Valley Community College</strong><br><span class="title" style="font-size:1.5rem">Lab 0${LAB.n}: ${esc(LAB.title)}</span></p><p>${d.meta.map(m=>`<strong>${esc(m[0])}:</strong> ${esc(m[1])}`).join(" &nbsp; ")}</p>
+  <div class="tiles"><div><b>${s.all} / 100</b>Overall score</div><div><b>${s.done} of ${LAB.tasks.length}</b>Lab tasks</div><div><b>${s.qc} of ${LAB.quiz.length}</b>Questions correct</div><div><b>${s.prov}</b>Provisional points included</div></div>`
+  +d.tables.map(t=>`<section><h3>${esc(t.h)}</h3>${t.rows.length?tbl(t):"<p>Nothing recorded yet.</p>"}</section>`).join("")
+  +d.texts.map(t=>`<section><h3>${esc(t.h)}</h3>${t.rows.map(r=>`<p class="pre"><strong>${esc(r[0])}</strong>\n${esc(r[1])}</p>`).join("")}</section>`).join("")
+  +`<section><h3>${d.log.h}</h3>${d.log.rows.length?tbl(d.log):"<p>Nothing recorded yet.</p>"}</section><p class="line" style="margin-top:1rem">${esc(d.note)}</p><div class="sig"><div>Student signature: I completed this lab myself.</div><div>Date</div></div>`;
+}
+function needName(btn){
+  if(S.name.trim())return false;const second=btn&&btn.closest("#p-report"),i=$(second?"#nm2":"#nm");
+  i.setAttribute("aria-invalid","true");$(second?"#nm2-e":"#nm-e").textContent="Enter your name before you download or print.";i.focus();return true;
+}
+const fileName=x=>`ClaudeWorkshop_Lab0${LAB.n}_${S.name.trim().replace(/[^A-Za-z0-9]+/g,"_").replace(/^_|_$/g,"")||"Student"}_${x}`;
+function loadPDF(){return window.jspdf?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";s.onload=()=>window.jspdf?ok():no();s.onerror=()=>{s.remove();no()};document.head.append(s)})}
+const plain=s=>String(s??"").replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[–—−]/g,"-").replace(/…/g,"...").replace(/→/g,"to").replace(/[✓✗○]/g,"").replace(/\u00a0/g," ").normalize("NFC").replace(/[^\n\x20-\xff]/g,"?");
+async function pdf(btn){
+  if(needName(btn))return;toast("Preparing your PDF");
+  try{await loadPDF()}catch(e){toast("The PDF tool could not load. In the print window, choose Save as PDF.");setTimeout(()=>print(),700);return}
+  const D=data(),doc=new window.jspdf.jsPDF({unit:"mm",format:"letter"}),L=16,W=184,B=262;let y=18;
+  const page=h=>{if(y+h>B){doc.addPage();y=18;return true}return false};
+  const text=(t,o={})=>{const{z=10,b=0,gap=1.5}=o;doc.setFont("helvetica",b?"bold":"normal");doc.setFontSize(z);const lh=z*.45;plain(t).split("\n").flatMap(p=>doc.splitTextToSize(p||" ",W)).forEach(l=>{page(lh);doc.setFont("helvetica",b?"bold":"normal");doc.setFontSize(z);doc.text(l,L,y);y+=lh});y+=gap};
+  const table=t=>{const sum=t.w.reduce((a,b)=>a+b,0),w=t.w.map(x=>x/sum*W),lh=4;
+    const row=(c,b)=>{doc.setFont("helvetica",b?"bold":"normal");doc.setFontSize(9);const cells=c.map((x,i)=>doc.splitTextToSize(plain(x)||" ",w[i]-3)),h=Math.max(...cells.map(x=>x.length))*lh+2.5;if(page(h)&&!b){row(t.head,1);doc.setFont("helvetica","normal")}
+      if(b){doc.setFillColor(230,238,250);doc.rect(L,y-3.6,W,h,"F")}let x=L;cells.forEach((l,i)=>{doc.text(l,x+1.5,y);x+=w[i]});doc.setDrawColor(190);doc.line(L,y+h-3.6,L+W,y+h-3.6);y+=h};
+    page(16);row(t.head,1);t.rows.forEach(r=>row(r,0));y+=4};
+  const head=h=>{page(20);y+=2;text(h,{z:12.5,b:1,gap:2})};
+  text("Getting Started with Claude | Moraine Valley Community College",{z:9,gap:4});text(`Lab 0${LAB.n}: ${LAB.title}`,{z:17,b:1,gap:3});
+  D.meta.forEach(m=>text(`${m[0]}: ${m[1]}`,{gap:.4}));y+=2;text(`Overall score: ${D.s.all} of 100`,{z:14,b:1});
+  D.tables.forEach(t=>{head(t.h);t.rows.length?table(t):text("Nothing recorded yet.")});
+  D.texts.forEach(t=>{head(t.h);t.rows.forEach(r=>{page(12);text(r[0],{b:1,gap:.3});text(r[1],{gap:2})})});
+  head(D.log.h);D.log.rows.length?table(D.log):text("Nothing recorded yet.");text(D.note,{z:9});page(24);y+=14;doc.setDrawColor(0);doc.line(L,y,L+115,y);doc.line(L+130,y,L+W,y);y+=5;doc.setFont("helvetica","normal");doc.setFontSize(9);doc.text("Student signature: I completed this lab myself.",L,y);doc.text("Date",L+130,y);
+  const n=doc.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);doc.setFontSize(8);doc.text(`Page ${i} of ${n}`,L+W,272,{align:"right"})}
+  doc.save(fileName("Results.pdf"));log("Downloaded results");persist();toast("Your PDF is ready. Look in your downloads.");
+}
+
+/* ---------- Dialog, backup, start ---------- */
+function ask(h,p,y,f){lastFocus=document.activeElement;$("#dlg-h").textContent=h;$("#dlg-p").textContent=p;$("#dlg-y").textContent=y;dlgYes=f;$("#dlg").showModal();$("#dlg-n").focus()}
+function load(d){const b=fresh();S={...b,...d,sim:{...b.sim,...d.sim},sit:d.sit===1?1:0};S.log=S.log.filter(e=>Array.isArray(e)&&e.length===2);paint()}
+function paint(){$("#nm").value=$("#nm2").value=S.name;$("#say").textContent=S.say;$("#sim").innerHTML=SIM.view(S.sim);real();quiz();part(S.sit);needs();report();$$(".flip").forEach(f=>flip(f,false))}
+const DO={
+  pdf,print:b=>{if(needName(b))return;persist();report();print()},
+  save:()=>{dirty=true;persist("Saved");toast(storage?"Progress saved in this browser.":"Storage is blocked. Use Save backup file.")},
+  start:()=>ask("Start over?","This erases all work for this lab, including your name.","Yes, start over",()=>{clearTimeout(timer);try{localStorage.removeItem(KEY)}catch(e){}S=fresh();dirty=false;$$("[aria-invalid]").forEach(e=>e.removeAttribute("aria-invalid"));$("#nm-e").textContent=$("#nm2-e").textContent="";paint();tab("prep",false);$("#saved").textContent="Lab reset. You are starting a new attempt.";setTimeout(()=>$("h1").focus(),50);return true}),
+  export:()=>{if(dirty)persist();const u=URL.createObjectURL(new Blob([JSON.stringify({app:APP,version:1,exported:new Date().toISOString(),data:S})],{type:"application/json"})),a=document.createElement("a");a.href=u;a.download=fileName("progress.json");document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);toast("Backup file saved. Load it on any computer to continue.")},
+  import:()=>$("#file").click(),
+  copy:async()=>{const t=LAB.copy(S.r);if(!t.trim())return toast("Write your prompt first.");try{await navigator.clipboard.writeText(t);toast("Prompt copied. Paste it into Claude.")}catch(e){toast("Copy was blocked. Select the text and copy it.")}},
+  resetsim:()=>ask("Reset this setup?","This starts the practice screen again. Your name, answers, record sheet, and activity log stay.","Reset the practice",()=>{S.sim=SIM.init();S.resets++;LAB.tasks.filter(t=>t.sit===0).forEach(t=>delete S.done[t.id]);log("Practice screen reset");say(SIM.hello);update()})
+};
+$("#file").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;let o;try{o=JSON.parse(await f.text());if(!o||o.app!==APP||!valid(o.data))throw 0}catch(x){return toast("That file is not a backup from this lab.")}
+  const go=()=>{try{load(o.data)}catch(x){S=fresh();paint();return toast("That file is not a backup from this lab.")}dirty=true;log("Progress loaded from a backup file");persist("Loaded and saved");toast("Progress loaded from your backup file.")};S.started?ask("Replace your work?","Loading this file replaces the work now on this page.","Load the file",go):go()});
+$("#dlg-n").addEventListener("click",()=>$("#dlg").close());
+$("#dlg-y").addEventListener("click",()=>{const f=dlgYes;dlgYes=null;$("#dlg").close();if(f&&f()===true)lastFocus=null});
+$("#dlg").addEventListener("close",()=>{if(!lastFocus)return;(document.contains(lastFocus)?lastFocus:lastFocus.id&&document.getElementById(lastFocus.id))?.focus?.()});
+
+/* ---------- Tabs, theme, events ---------- */
+const TABS=["prep","guide","lab","check","report"];
+function tab(k,focus){TABS.forEach(x=>{const y=x===k;$("#p-"+x).hidden=!y;$("#t-"+x).setAttribute("aria-selected",y);$("#t-"+x).tabIndex=y?0:-1});if(k==="report")report();scrollTo(0,0);if(focus)$("#p-"+k+" h2")?.focus()}
+const themeName=()=>{$("#theme").textContent=document.documentElement.dataset.mode==="dark"?"Light mode":"Dark mode"};
+const flip=(b,on)=>{b.setAttribute("aria-pressed",on);b.querySelector(".fr").hidden=on;b.querySelector(".bk").hidden=!on};
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button,a[data-to]");if(!b)return;const d=b.dataset;
+  if(b.getAttribute("role")==="tab")return tab(b.id.slice(2),false);
+  if(d.to){e.preventDefault();const t=document.getElementById(d.to);t?.focus();t?.scrollIntoView({block:"center"});return}
+  if(d.go)return tab(d.go,true);if(d.do)return DO[d.do](b);
+  if(d.sit!==undefined){part(+d.sit);touch();return}
+  if(d.hint){const t=LAB.tasks.find(t=>t.id===d.hint);S.hints[t.id]=(S.hints[t.id]||0)+1;log(`Hint ${S.hints[t.id]} opened: ${t.t}`);$("#live").textContent="Hint: "+t.hints[S.hints[t.id]-1];return update(false)}
+  if(b.classList.contains("flip"))return flip(b,b.getAttribute("aria-pressed")!=="true");
+  if(b.id==="theme"){const m=document.documentElement;m.dataset.mode=m.dataset.mode==="dark"?"light":"dark";try{localStorage.setItem("theme",m.dataset.mode)}catch(x){}return themeName()}
+  if(d.a){SIM.act[d.a](S.sim,b);update()}
+});
+document.addEventListener("input",e=>{const t=e.target,d=t.dataset;
+  if(t.id==="nm"||t.id==="nm2"){S.name=t.value;$("#nm").value=$("#nm2").value=t.value;if(t.value.trim()){["#nm","#nm2"].forEach(x=>$(x).removeAttribute("aria-invalid"));$("#nm-e").textContent=$("#nm2-e").textContent=""}touch();if(!$("#p-report").hidden)report();return}
+  if(d.r){S.r[d.r]=t.type==="checkbox"?t.checked:t.value;return update(false)}
+  if(d.t){set(S.sim,d.t,t.value);return update(false)}
+});
+document.addEventListener("change",e=>{const t=e.target,d=t.dataset;
+  if(d.c){set(S.sim,d.c,t.type==="checkbox"?t.checked:t.value);SIM.changed&&SIM.changed(S.sim,d.c);return update()}
+  if(d.q){const i=+d.q,v=+t.value,q=LAB.quiz[i];if(S.qf[i]===undefined)S.qf[i]=v;log(`Question ${i+1} answered: ${v===q.a?"correct":"not correct"}`);S.q[i]=v;$("#qf"+i).innerHTML=why(i);update(false)}
+});
+document.addEventListener("keydown",e=>{
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="s"){e.preventDefault();DO.save()}
+  const t=e.target.closest("[role=tab]");if(t&&["ArrowLeft","ArrowRight","Home","End"].includes(e.key)){e.preventDefault();const i=TABS.indexOf(t.id.slice(2)),n=e.key==="Home"?0:e.key==="End"?4:(i+(e.key==="ArrowRight"?1:4))%5;tab(TABS[n],false);$("#t-"+TABS[n]).focus({preventScroll:true})}
+});
+addEventListener("beforeprint",report);
+let active=Date.now(),ticks=0;["pointerdown","pointermove","keydown","scroll"].forEach(k=>addEventListener(k,()=>{active=Date.now()},{passive:true}));
+setInterval(()=>{if(document.visibilityState!=="visible"||!S.started||Date.now()-active>120000)return;S.time+=5;$("#k-time").textContent=dur(S.time);if(++ticks%6===0)persist()},5000);
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"&&dirty)persist()});
+addEventListener("pagehide",()=>{if(dirty)persist()});
+
+/* A status diagram whose boxes link to their controls. Boxes: [label, state, done, control id]. */
+function map(title,boxes){
+  const v=matchMedia("(max-width:36rem)").matches,n=boxes.length,w=v?300:880/n-16,h=62,cut=v?34:Math.floor(w/7.6);
+  return`<svg class="map" role="group" aria-label="${esc(title)}" viewBox="0 0 ${v?320:880} ${v?n*82:80}">`+boxes.map((b,i)=>{const x=v?10:i*(880/n)+2,y=v?i*82+4:8,s=b[1].length>cut?b[1].slice(0,cut-1)+"…":b[1];
+    return(i?`<path d="${v?`M160 ${y-20}v17m-5 -6l5 6l5 -6`:`M${x-15} ${y+h/2}h12m-5 -5l6 5l-6 5`}"/>`:"")+`<a href="#${b[3]}" data-to="${b[3]}" id="map${i}" class="${b[2]?"on":""}" aria-label="${esc(`${b[0]}: ${b[1]}${b[2]?", ready":""}. Go to this control.`)}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8"/><text class="h" x="${x+10}" y="${y+25}">${b[2]?"✓ ":""}${esc(b[0])}</text><text x="${x+10}" y="${y+47}">${esc(s)}</text></a>`}).join("")+`</svg>`;
+}
+const pick=(id,path,label,opts,cur)=>`<div><label class="l" for="${id}">${label}</label><select id="${id}" data-c="${path}">${opts.map(o=>{const[v,t]=Array.isArray(o)?o:[o,o];return`<option value="${esc(v)}"${String(cur)===String(v)?" selected":""}>${esc(t)}</option>`}).join("")}</select></div>`;
+matchMedia("(max-width:36rem)").addEventListener("change",()=>keep(()=>{$("#sim").innerHTML=SIM.view(S.sim)}));
+
+themeName();
+(()=>{let d=null;try{d=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+  if(valid(d)){try{load(d);dirty=true;$("#saved").textContent=`Your saved work from ${stamp(S.savedAt)} was restored.`;return}catch(e){S=fresh()}}paint()})();
+
+</script>
+</body>
+</html>
